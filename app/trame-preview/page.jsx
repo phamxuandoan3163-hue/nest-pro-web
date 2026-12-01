@@ -1,4 +1,6 @@
 "use client";
+import JsonLd from "../json-ld";
+import { TRAME_SCHEMA } from "../trame-product-schema";
 import SystemRequirements from "../system-requirements";
 import EffectsGallery from "./effects-gallery";
 import { TRAME_REQUIREMENTS } from "../system-requirements-data";
@@ -125,7 +127,7 @@ export default function TramePreviewPage() {
     setMuted(m => (m === id ? null : m));
   }
 
-  return <main className="tool-page trame-page">
+  return <main className="tool-page trame-page"><JsonLd data={TRAME_SCHEMA}/>
     <header className="nav-wrap"><nav className="nav shell"><a href="/" className="brand brand-mark-link" aria-label="Nova Nesting home" title="Nova Nesting"><img src="/media/nova-nesting-logo.webp" className="brand-mark-img" alt="NOVA NESTING AI logo" width={120} height={100}/></a><div className="nav-links"><a href="/#tools">Tools</a><a href="#features">Features</a><a href="#pricing">Pricing</a><a href="/guides">Guides</a></div></nav></header>
 
     <div className="tool-breadcrumb shell"><a href="/">All tools</a><span>/</span><span>NOVA Trame</span></div>
@@ -141,7 +143,7 @@ export default function TramePreviewPage() {
         <div className="tool-trust"><span><Check size={14}/> Built for DTF</span><span><Sparkles size={14}/> {data.styles.length} styles</span></div>
       </div>
       <div className="tool-preview tool-video-preview trame-video">
-        <div className="tool-video-frame"><video src="/trame/nova-trame-video.mp4" autoPlay muted loop playsInline controls preload="metadata" aria-label="NOVA Trame product video"/></div>
+        <div className="tool-video-frame"><video poster="/trame/nova-trame-video-poster.webp" src="/trame/nova-trame-video.mp4" autoPlay muted loop playsInline controls preload="metadata" aria-label="NOVA Trame product video"/></div>
       </div>
     </section>
 
@@ -212,7 +214,7 @@ export default function TramePreviewPage() {
       </div>
     </section>
 
-    <footer className="footer shell"><a href="/">Nova Nesting</a><nav className="footer-legal" aria-label="Footer"><a href="/tools/nest-pro">Nova Nesting</a><a href="/trame-preview">NOVA Trame</a><a href="/guides">Guides</a><a href="/policies#terms">Terms</a><a href="/policies#refunds">Refunds</a><a href="/policies#license">License</a><a href="/policies#privacy">Privacy</a><a href="/support">Support</a></nav><span>© 2026 Nova Nesting</span></footer>
+    <section className="shell tool-resources"><h2>Related DTF print preparation guides</h2><ul><li><a href="/guides/nova-trame-video-demo">Watch the NOVA Trame demo</a></li><li><a href="/guides/dtf-halftone-print-preparation">Preparing halftones for DTF printing</a></li><li><a href="/guides/black-shirt-halftones">Black shirt halftones</a></li><li><a href="/guides/white-shirt-halftones">White shirt halftones</a></li></ul></section><footer className="footer shell"><a href="/">Nova Nesting</a><nav className="footer-legal" aria-label="Footer"><a href="/tools/nest-pro">Nova Nesting</a><a href="/trame-preview">NOVA Trame</a><a href="/guides">Guides</a><a href="/policies#terms">Terms</a><a href="/policies#refunds">Refunds</a><a href="/policies#license">License</a><a href="/policies#privacy">Privacy</a><a href="/support">Support</a></nav><span>© 2026 Nova Nesting</span></footer>
 
     <style>{`
       .trame-video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}

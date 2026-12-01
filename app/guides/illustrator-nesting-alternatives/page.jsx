@@ -1,3 +1,5 @@
+import { ArticleSections } from "../seo-article";
+import { SEO_ARTICLES } from "../seo-articles";
 import NavLinks from "../../nav-links";
 import JsonLd from "../../json-ld";
 
@@ -54,6 +56,7 @@ export default function Comparison() {
       <p>If you already have a marker with pattern outlines and need to position matching jersey or sportswear artwork, test Nova Nesting. If you need to optimize a fabric roll from loose pieces, compare true-shape nesting or dedicated marker making applications using the same pattern set, material width, rotation and spacing. If you need automated player names and numbers, evaluate jersey order automation tools separately.</p>
       <h2>Try Nova Nesting on a real order</h2>
       <p>Use the seven-day free trial to compare your manual artwork placement time, verify matching accuracy and inspect every laser path before saving the file.</p>
+      <ArticleSections article={SEO_ARTICLES[0]}/>
       <div className="guides-hero-actions"><a className="button dark" href="/tools/nest-pro">Explore Nova Nesting</a><a className="button outline" href="/guides">All guides</a></div>
     </article>
     <footer className="footer shell"><a href="/">Nova Nesting</a><nav className="footer-legal" aria-label="Footer"><a href="/tools/nest-pro">Nova Nesting</a><a href="/trame-preview">NOVA Trame</a><a href="/guides">Guides</a><a href="/policies#terms">Terms</a><a href="/policies#refunds">Refunds</a><a href="/policies#license">License</a><a href="/policies#privacy">Privacy</a><a href="/support">Support</a></nav><a href="/">All tools</a></footer>

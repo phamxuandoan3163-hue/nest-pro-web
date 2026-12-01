@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
-import JsonLd from "../../json-ld";
 
-const SITE = "https://www.ainovanesting.pro";
+
+
 
 // `soon: true` pages are placeholders for tools that are not released yet. They stay reachable
 // but are kept out of search (noindex) and out of the sitemap until the tool launches.
@@ -23,33 +23,7 @@ const PRODUCTS = {
 };
 
 // Structured data for the Nova Nesting product page. Keep the offers in step with the plans on the page.
-const NEST_SCHEMA = {
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "SoftwareApplication",
-      name: "Nova Marker Making and Nesting",
-      applicationCategory: "DesignApplication",
-      operatingSystem: "Windows, macOS",
-      description: "Match apparel pattern pieces to artwork, align designs in place at 0° or 180° and add optional laser cut strokes in Adobe Illustrator.",
-      url: SITE + "/tools/nest-pro",
-      publisher: { "@id": SITE + "/#org" },
-      offers: [
-        { "@type": "Offer", name: "Free trial (7 days)", price: "0", priceCurrency: "USD" },
-        { "@type": "Offer", name: "Monthly (30 days)", price: "9.90", priceCurrency: "USD" },
-        { "@type": "Offer", name: "Annual (1 computer)", price: "63.90", priceCurrency: "USD" },
-        { "@type": "Offer", name: "Annual Pro (up to 2 computers)", price: "95.90", priceCurrency: "USD" }
-      ]
-    },
-    {
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
-        { "@type": "ListItem", position: 2, name: "Nova Nesting" }
-      ]
-    }
-  ]
-};
+
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
@@ -69,5 +43,5 @@ export default async function ToolLayout({ children, params }) {
   const { slug } = await params;
   // Unknown product slugs return a real 404 instead of a 200 "not found" page.
   if (!PRODUCTS[slug]) notFound();
-  return <>{slug === "nest-pro" && <JsonLd data={NEST_SCHEMA} />}{children}</>;
+  return children;
 }

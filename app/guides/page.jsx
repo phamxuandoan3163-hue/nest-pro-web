@@ -1,8 +1,11 @@
 "use client";
 import NavLinks from "../nav-links";
+import { VIDEO_DEMOS } from "./video-demos";
+import { SEO_ARTICLES } from "./seo-articles";
 import { ArrowRight, BookOpen, ScanLine, Scissors, Workflow } from "lucide-react";
 
 const guides = [
+  ...SEO_ARTICLES.filter(a => a.product === "nest" && !a.slug.endsWith("-alternatives")).map(a => ({category:"PRACTICAL GUIDE",title:a.title,description:a.description,href:"/guides/"+a.slug,icon:BookOpen})),
   {
     category: "START HERE",
     title: "Getting Started with Nova Nesting in Illustrator",
@@ -34,11 +37,13 @@ const guides = [
 ];
 
 const trameGuides = [
+  ...SEO_ARTICLES.filter(a => a.product === "trame" && !a.slug.endsWith("-alternatives")).map(a => ({category:"PRACTICAL GUIDE",title:a.title,description:a.description,href:"/guides/"+a.slug,icon:BookOpen})),
   { category: "INSTALLATION", title: "How to Install NOVA Trame in Photoshop (Windows & Mac)", description: "Install the plugin on Windows or macOS in about five minutes, without Creative Cloud.", href: "/trame-preview/install", icon: BookOpen },
   { category: "USAGE", title: "How to Use NOVA Trame: DTF Halftone Workflow", description: "Choose a shirt color, pick a halftone style, check the preview and export a transparent PNG for your RIP.", href: "/trame-preview/guide", icon: Workflow }
 ];
 
 const buyingGuides = [
+  ...VIDEO_DEMOS.map(a=>({category:"VIDEO DEMO",title:a.name,description:a.description,href:"/guides/"+a.slug,icon:Workflow})),
   { category: "BUYING GUIDE", title: "Illustrator nesting plugin alternatives for apparel", description: "Compare artwork placement, true-shape nesting and jersey production workflows.", href: "/guides/illustrator-nesting-alternatives", icon: BookOpen },
   { category: "BUYING GUIDE", title: "DTF halftone Photoshop plugin alternatives", description: "Compare halftone tools for black and white shirt printing.", href: "/guides/dtf-halftone-plugin-alternatives", icon: BookOpen }
 ];

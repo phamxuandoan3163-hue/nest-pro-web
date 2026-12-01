@@ -47,12 +47,12 @@ export default function EffectsGallery() {
           <p>{g.text}</p>
           <div className="fx-grid">
             {EFFECTS.filter(([n]) => n >= g.range[0] && n <= g.range[1]).map((e) => {
-              const [n, name, desc, pin] = e;
+              const [n, name, desc, pin, width, height] = e;
               const label = `${String(n).padStart(2, "0")}. ${name}`;
               return (
                 <figure key={n}>
                   <button type="button" className="fx-visual" aria-label={`View ${label} and its magnified detail`} onClick={() => open(e)} onPointerEnter={() => warm(n)} onFocus={() => warm(n)} onTouchStart={() => warm(n)}>
-                    <img className="fx-base" loading="lazy" decoding="async" src={`${BASE}/${String(n).padStart(2, "0")}.webp`} alt={`${label} on a ${g.id} shirt background`} />
+                    <img className="fx-base" width={width} height={height} loading="lazy" decoding="async" src={`${BASE}/${String(n).padStart(2, "0")}.webp`} alt={`${label} on a ${g.id} shirt background`} />
                     <svg className="fx-guide" viewBox="0 0 100 100" aria-hidden="true">
                       <path d={`M ${pin[0]} ${pin[1]} L ${lineEnd[0]} ${lineEnd[1]}`} stroke="#111" strokeWidth="1.1" />
                       <path d={`M ${pin[0]} ${pin[1]} L ${lineEnd[0]} ${lineEnd[1]}`} stroke="#fff" strokeWidth=".5" />
