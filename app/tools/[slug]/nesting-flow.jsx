@@ -1,292 +1,298 @@
-// Animated vector storyboard of the Nova Nesting tutorial video: pattern -> order -> scan -> nest -> output.
-// Pure SVG + CSS animation (no images, no JS timers). One shared 26 s loop; every scene is drawn in its final
-// state by default. It always plays (decorative marketing graphic), even when the OS asks to reduce motion.
+"use client";
+// Four large animated vector panels that tell the Nova Nesting tutorial video as a flow:
+// 01 pattern + sizes -> 02 scan -> 03 nest on the fabric width -> 04 export marker files + report.
+// Pure SVG driven by CSS keyframes (generated below). Every panel loops on its own clock, always plays,
+// and pauses while it is off screen. Numbers are sample figures.
+import { useEffect, useRef } from "react";
 
-const L = 26; // loop length in seconds
-const pct = (t) => +((t / L) * 100).toFixed(2);
+const INK = "#0b0b0b";
+const BLUE = "#3aa0ff";
+const PAPER = "#f6f6f4";
+const W = 1200, H = 340;
 
-// ---- pattern piece geometry (local units) -------------------------------------------------------------
 const PIECES = {
   front: { d: "M14 0 Q32 24 50 0 L62 5 Q58 28 67 42 L67 86 L-3 86 L-3 42 Q6 28 2 5 Z", x0: -3, y0: 0, w: 70, h: 86, grain: [44, 34, 74] },
   back: { d: "M14 0 Q32 8 50 0 L62 5 Q58 28 67 42 L67 86 L-3 86 L-3 42 Q6 28 2 5 Z", x0: -3, y0: 0, w: 70, h: 86, grain: [44, 22, 76] },
   sleeve: { d: "M0 14 Q19 -8 38 14 L34 52 L4 52 Z", x0: 0, y0: 3, w: 38, h: 49, grain: [27, 18, 46] }
 };
-const INK = "#0b0b0b";
-const BLUE = "#3aa0ff";
 
-// Place a piece by its top-left corner (x, y) at scale s, rotated about its own centre.
+// place a piece by its top-left corner at scale s, rotated about its own centre (grow > 1 inflates around the centre)
 function place(kind, x, y, s, rot = 0, grow = 1) {
   const p = PIECES[kind];
   const cx = (p.w * s) / 2, cy = (p.h * s) / 2;
-  const k = s * grow, off = (p.w * s * (grow - 1)) / 2, offY = (p.h * s * (grow - 1)) / 2;
-  return `translate(${x - off} ${y - offY}) rotate(${rot} ${cx * grow} ${cy * grow}) scale(${k}) translate(${-p.x0} ${-p.y0})`;
+  const k = s * grow, offX = (p.w * s * (grow - 1)) / 2, offY = (p.h * s * (grow - 1)) / 2;
+  return `translate(${x - offX} ${y - offY}) rotate(${rot} ${cx * grow} ${cy * grow}) scale(${k}) translate(${-p.x0} ${-p.y0})`;
 }
 
-export default function NestingFlow() {
-  // keyframe registry (rebuilt on every render so server and client markup match)
+function rng(seed) { let a = seed; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+
+// ---- animation helper: one loop of L seconds, keyframes generated on demand ------------------------------------
+function makeAnim(L, tag) {
   const reg = new Map();
   let n = 0;
+  const pc = (t) => +((t / L) * 100).toFixed(2);
   const kf = (type, t0, t1) => {
     const key = `${type}|${t0}|${t1}`;
     if (!reg.has(key)) {
-      const a = pct(t0), b = pct(t1), name = `nf${n++}`;
-      const R = 95; // everything resets while the wrapper is invisible
+      const a = pc(t0), b = pc(t1), name = `nf${tag}${n++}`, R = 95;
       let body;
       if (type === "fade") body = `0%,${a}%{opacity:0}${b}%,94%{opacity:1}${R}%,100%{opacity:0}`;
       else if (type === "pop") body = `0%,${a}%{opacity:0;transform:scale(.3)}${b}%,94%{opacity:1;transform:scale(1)}${R}%,100%{opacity:0;transform:scale(.3)}`;
       else if (type === "draw") body = `0%,${a}%{stroke-dashoffset:1}${b}%,94%{stroke-dashoffset:0}${R}%,100%{stroke-dashoffset:1}`;
       else if (type === "grow") body = `0%,${a}%{transform:scaleX(0)}${b}%,94%{transform:scaleX(1)}${R}%,100%{transform:scaleX(0)}`;
-      else if (type === "fly") body = `0%,${a}%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}${+(a + 1.2).toFixed(2)}%{opacity:1}${b}%,94%{opacity:1;transform:translate(0,0) rotate(0deg)}${R}%,100%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}`;
-      else if (type === "sweep") body = `0%,${a}%{opacity:0;transform:translateX(0)}${+(a + .6).toFixed(2)}%{opacity:1}${b}%{opacity:1;transform:translateX(var(--sx))}${+(b + 1).toFixed(2)}%,100%{opacity:0;transform:translateX(var(--sx))}`;
+      else if (type === "fly") body = `0%,${a}%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}${+(a + 0.8).toFixed(2)}%{opacity:1}${b}%,94%{opacity:1;transform:translate(0,0) rotate(0deg)}${R}%,100%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}`;
+      else if (type === "sweep") body = `0%,${a}%{opacity:0;transform:translateX(0)}${+(a + 0.4).toFixed(2)}%{opacity:1}${b}%{opacity:1;transform:translateX(var(--sx))}${+(b + 0.8).toFixed(2)}%,100%{opacity:0;transform:translateX(var(--sx))}`;
+      else if (type === "win") body = a <= 0 ? `0%,${b}%{opacity:1}${+(b + 0.01).toFixed(2)}%,100%{opacity:0}` : `0%,${a}%{opacity:0}${+(a + 0.01).toFixed(2)}%,${b}%{opacity:1}${+(b + 0.01).toFixed(2)}%,100%{opacity:0}`;
       reg.set(key, { name, css: `@keyframes ${name}{${body}}` });
     }
     return reg.get(key).name;
   };
   const an = (type, t0, t1) => ({ animation: `${kf(type, t0, t1)} ${L}s ${type === "fly" || type === "sweep" ? "ease-in-out" : "ease-out"} infinite` });
   const draw = (t0, t1) => ({ ...an("draw", t0, t1), strokeDasharray: 1, strokeDashoffset: 0 });
-  const fly = (t0, t1, fx, fy, fr = 0) => ({ ...an("fly", t0, t1), "--fx": `${fx}px`, "--fy": `${fy}px`, "--fr": `${fr}deg` });
+  const fly = (t0, t1, fx, fy, fr = 0) => ({ ...an("fly", t0, t1), "--fx": `${fx}px`, "--fy": `${fy}px`, "--fr": `${fr}deg`, transformBox: "fill-box", transformOrigin: "center" });
+  const css = () => `@keyframes nfw${tag}{0%{opacity:0}3%,92%{opacity:1}95%,100%{opacity:0}}.nf-w${tag}{animation:nfw${tag} ${L}s ease-in-out infinite}` + [...reg.values()].map((v) => v.css).join("");
+  return { L, an, draw, fly, css };
+}
 
-  // a black pattern piece, optionally with its outline drawing in first, then the black fill
-  const Piece = ({ key, kind, x, y, s, rot = 0, num, t0, grainline = true }) => {
-    const p = PIECES[kind];
-    const t = place(kind, x, y, s, rot);
-    return (
-      <g key={key} transform={t}>
-        {t0 !== undefined ? (
-          <>
-            <path d={p.d} fill="none" stroke={INK} strokeWidth={1.4 / s} pathLength="1" style={draw(t0, t0 + 0.9)} />
-            <path d={p.d} fill={INK} style={an("fade", t0 + 0.7, t0 + 1.3)} />
-          </>
-        ) : (
-          <path d={p.d} fill={INK} />
-        )}
-        {grainline && num !== undefined && (
-          <g style={t0 !== undefined ? an("fade", t0 + 1.2, t0 + 1.6) : undefined}>
-            <path d={`M${p.grain[0]} ${p.grain[1]} V${p.grain[2]} M${p.grain[0] - 3} ${p.grain[1] + 4} L${p.grain[0]} ${p.grain[1]} L${p.grain[0] + 3} ${p.grain[1] + 4} M${p.grain[0] - 3} ${p.grain[2] - 4} L${p.grain[0]} ${p.grain[2]} L${p.grain[0] + 3} ${p.grain[2] - 4}`} fill="none" stroke="#fff" strokeWidth={0.9 / s} />
-            <text x={p.x0 + p.w / 2 - (kind === "sleeve" ? 7 : 10)} y={p.y0 + p.h * 0.62} fill="#fff" fontSize={13 / s} fontWeight="700" textAnchor="middle" transform={`rotate(${-rot} ${p.x0 + p.w / 2 - (kind === "sleeve" ? 7 : 10)} ${p.y0 + p.h * 0.62 - 4 / s})`}>{num}</text>
-          </g>
-        )}
-      </g>
-    );
-  };
-
-  const Canvas = ({ children, artboard = true }) => (
-    <>
-      <rect width="280" height="220" rx="10" fill="#2a2d2f" />
-      {artboard && <rect x="14" y="14" width="252" height="192" fill="#f5f5f3" />}
-      {children}
-    </>
+// a black pattern piece; with t0 its outline draws in first, then the black fill and numbering appear
+function piece(A, { key, kind, x, y, s, rot = 0, num, t0 }) {
+  const p = PIECES[kind];
+  const animated = t0 !== undefined;
+  const tx = p.x0 + p.w / 2 - (kind === "sleeve" ? 7 : 10), ty = p.y0 + p.h * 0.62;
+  return (
+    <g key={key} transform={place(kind, x, y, s, rot)}>
+      {animated ? (
+        <>
+          <path d={p.d} fill="none" stroke={INK} strokeWidth={1.6 / s} pathLength="1" style={A.draw(t0, t0 + 0.8)} />
+          <path d={p.d} fill={INK} style={A.an("fade", t0 + 0.6, t0 + 1.1)} />
+        </>
+      ) : (
+        <path d={p.d} fill={INK} />
+      )}
+      {num !== undefined && (
+        <g style={animated ? A.an("fade", t0 + 1, t0 + 1.4) : undefined}>
+          <path d={`M${p.grain[0]} ${p.grain[1]} V${p.grain[2]} M${p.grain[0] - 3} ${p.grain[1] + 4} L${p.grain[0]} ${p.grain[1]} L${p.grain[0] + 3} ${p.grain[1] + 4} M${p.grain[0] - 3} ${p.grain[2] - 4} L${p.grain[0]} ${p.grain[2]} L${p.grain[0] + 3} ${p.grain[2] - 4}`} fill="none" stroke="#fff" strokeWidth={0.9 / s} />
+          <text x={tx} y={ty} fill="#fff" fontSize={14 / s} fontWeight="700" textAnchor="middle" transform={`rotate(${-rot} ${tx} ${ty - 4 / s})`}>{num}</text>
+        </g>
+      )}
+    </g>
   );
+}
 
-  // ---- 01 pattern ----------------------------------------------------------------------------------------
-  const s1 = (
-    <Canvas>
-      {Piece({ kind: "front", x: 28, y: 34, s: 1.12, num: "1", t0: 0.4 })}
-      {Piece({ kind: "back", x: 120, y: 34, s: 1.12, num: "2", t0: 0.9 })}
-      {Piece({ kind: "sleeve", x: 214, y: 34, s: 1.12, num: "3", t0: 1.4 })}
-      {Piece({ kind: "sleeve", x: 214, y: 100, s: 1.12, num: "4", t0: 1.9 })}
-      <g style={an("fade", 2.8, 3.4)}>
-        <line x1="28" y1="168" x2="258" y2="168" stroke="#bdbdb8" strokeWidth="1" />
-        <path d="M28 164 V172 M258 164 V172" stroke="#bdbdb8" />
-        <text x="143" y="188" fontSize="10" fill="#4a4a48" textAnchor="middle" fontWeight="600">PATTERN FILE · 4 PIECES</text>
-      </g>
-    </Canvas>
-  );
+const SIZES = [["S", 10], ["M", 25], ["L", 35], ["XL", 20], ["2XL", 10]];
 
-  // ---- 02 order ------------------------------------------------------------------------------------------
-  const ORDER = [["S", 10], ["M", 25], ["L", 35], ["XL", 20], ["2XL", 10]];
-  const s2 = (
+// ---- 01 pattern + sizes ------------------------------------------------------------------------------------------
+function ScenePattern() {
+  const A = makeAnim(10, "a");
+  const scales = [0.8, 0.9, 1.0, 1.1, 1.2];
+  const jsx = (
     <>
-      <rect width="280" height="220" rx="10" fill="#2a2d2f" />
-      <g style={an("fade", 4.2, 4.7)}>
-        <rect x="14" y="14" width="252" height="192" fill="#f5f5f3" />
-        <rect x="14" y="14" width="252" height="26" fill={INK} />
-        <g fill="#fff" fontSize="10" fontWeight="700"><text x="26" y="31">SIZE</text><text x="84" y="31">QTY</text><text x="132" y="31">SHARE</text></g>
-      </g>
-      {ORDER.map(([size, qty], i) => {
-        const y = 40 + i * 25, t = 4.8 + i * 0.45;
+      <text x="30" y="44" fontSize="22" fontWeight="700" letterSpacing="3" fill="#8a8a86" style={A.an("fade", 0.1, 0.5)}>PATTERN FILE · 5 SIZES</text>
+      <text x="1170" y="46" fontSize="30" fontWeight="800" textAnchor="end" fill={INK} style={A.an("fade", 6.2, 6.7)}>TOTAL 100 PCS</text>
+      {SIZES.map(([size, qty], i) => {
+        const s = scales[i], cx = 120 + i * 240, t0 = 0.5 + i * 1.0;
+        const total = 178 * s + 20, x0 = cx - total / 2, base = 252;
         return (
           <g key={size}>
-            <g style={an("fade", t, t + 0.4)}>
-              <line x1="14" x2="266" y1={y + 25} y2={y + 25} stroke="#dcdcd8" />
-              <text x="26" y={y + 17} fontSize="11" fontWeight="700" fill={INK}>{size}</text>
-              <text x="84" y={y + 17} fontSize="11" fill={INK}>{qty}</text>
-              <text x="254" y={y + 17} fontSize="10" fill="#6a6a66" textAnchor="end">{qty}%</text>
+            {piece(A, { key: "f", kind: "front", x: x0, y: base - 86 * s, s, num: "1", t0 })}
+            {piece(A, { key: "b", kind: "back", x: x0 + 70 * s + 10, y: base - 86 * s, s, num: "2", t0: t0 + 0.25 })}
+            {piece(A, { key: "s1", kind: "sleeve", x: x0 + 140 * s + 20, y: base - 49 * s, s, num: "3", t0: t0 + 0.5 })}
+            {piece(A, { key: "s2", kind: "sleeve", x: x0 + 140 * s + 20, y: base - 98 * s - 8, s, num: "4", t0: t0 + 0.7 })}
+            <g style={A.an("fade", t0 + 1.3, t0 + 1.7)}>
+              <text x={cx} y="296" fontSize="38" fontWeight="800" textAnchor="middle" fill={INK}>{size}</text>
+              <text x={cx} y="326" fontSize="24" fontWeight="600" textAnchor="middle" fill="#6a6a66">× {qty}</text>
             </g>
-            <rect x="132" y={y + 8} width={qty * 2.5} height="9" fill={INK} style={{ ...an("grow", t + 0.1, t + 0.8), transformBox: "fill-box", transformOrigin: "left center" }} />
           </g>
         );
       })}
-      <g style={an("fade", 7.2, 7.7)}>
-        <rect x="14" y="165" width="252" height="41" fill="#e8e8e4" />
-        <text x="26" y="190" fontSize="12" fontWeight="800" fill={INK}>TOTAL</text>
-        <text x="84" y="190" fontSize="12" fontWeight="800" fill={INK}>100 pcs</text>
-        <text x="254" y="190" fontSize="11" fontWeight="700" fill={INK} textAnchor="end">100%</text>
+    </>
+  );
+  return { jsx, css: A.css() };
+}
+
+// ---- 02 scan ---------------------------------------------------------------------------------------------------------
+function SceneScan() {
+  const A = makeAnim(11, "b");
+  const kinds = ["front", "back", "sleeve", "front", "sleeve", "back", "sleeve"];
+  const r = rng(7);
+  const items = [];
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 7; i++) {
+    const kind = kinds[(i + row * 3) % 7];
+    const s = kind === "sleeve" ? 1.15 : 1.0;
+    const p = PIECES[kind];
+    const cx = 100 + i * 166 + (row ? 40 : 0), cy = row ? 268 : 150;
+    items.push({ kind, s, rot: Math.round((r() - 0.5) * 16), x: cx - (p.w * s) / 2, y: cy - (p.h * s) / 2, cx, w: p.w * s, h: p.h * s, size: ["S", "M", "L", "XL", "2XL"][(i * 2 + row) % 5] });
+  }
+  const LINE0 = 30, LINE1 = 1170, T0 = 1.2, T1 = 8.0;
+  const timeAt = (x) => T0 + ((x - LINE0) / (LINE1 - LINE0)) * (T1 - T0);
+  const order = [...items].sort((a, b) => timeAt(a.cx) - timeAt(b.cx));
+  const jsx = (
+    <>
+      {items.map((it, i) => <g key={i} transform={place(it.kind, it.x, it.y, it.s, it.rot)}><path d={PIECES[it.kind].d} fill={INK} /></g>)}
+      {items.map((it, i) => {
+        const t = timeAt(it.cx);
+        const bx = it.x - 8, by = it.y - 8, bw = it.w + 16, bh = it.h + 16;
+        return (
+          <g key={`b${i}`}>
+            <rect x={bx} y={by} width={bw} height={bh} fill="none" stroke={BLUE} strokeWidth="2.4" strokeDasharray="9 6" style={A.an("fade", t, t + 0.35)} />
+            <g style={{ ...A.an("pop", t + 0.15, t + 0.5), transformBox: "fill-box", transformOrigin: "center" }}>
+              <rect x={bx} y={by - 30} width={it.size.length > 1 ? 52 : 38} height="28" rx="5" fill={BLUE} />
+              <text x={bx + (it.size.length > 1 ? 26 : 19)} y={by - 10} fontSize="18" fontWeight="800" textAnchor="middle" fill="#06121f">{it.size}</text>
+            </g>
+          </g>
+        );
+      })}
+      {Array.from({ length: items.length + 1 }, (_, k) => {
+        const a = k === 0 ? 0 : timeAt(order[k - 1].cx);
+        const b = k === items.length ? 10.3 : timeAt(order[k].cx);
+        return <text key={k} x="1170" y="46" fontSize="30" fontWeight="800" textAnchor="end" fill={INK} style={A.an("win", a, b)}>{k} PIECES DETECTED</text>;
+      })}
+      <text x="30" y="46" fontSize="22" fontWeight="700" letterSpacing="3" fill="#8a8a86">SCAN DESIGN</text>
+      <g style={{ ...A.an("sweep", T0, T1), "--sx": `${LINE1 - LINE0}px`, opacity: 0 }}>
+        <defs><linearGradient id="nf-trail" x1="1" x2="0"><stop offset="0" stopColor={BLUE} stopOpacity=".34" /><stop offset="1" stopColor={BLUE} stopOpacity="0" /></linearGradient></defs>
+        <rect x={LINE0 - 150} y="0" width="150" height={H} fill="url(#nf-trail)" />
+        <rect x={LINE0 - 2} y="0" width="4" height={H} fill={BLUE} />
       </g>
     </>
   );
+  return { jsx, css: A.css() };
+}
 
-  // ---- 03 scan -------------------------------------------------------------------------------------------
-  const BOX = [[24, 36, 70, 86, 9.0], [104, 36, 70, 86, 9.8], [184, 36, 40, 48, 10.5], [184, 92, 40, 48, 10.9]];
-  const s3 = (
-    <Canvas>
-      {Piece({ kind: "front", x: 28, y: 40, s: 0.92 })}
-      {Piece({ kind: "back", x: 108, y: 40, s: 0.92 })}
-      {Piece({ kind: "sleeve", x: 188, y: 40, s: 0.92 })}
-      {Piece({ kind: "sleeve", x: 188, y: 96, s: 0.92 })}
-      {BOX.map(([x, y, w, h, t], i) => (
-        <rect key={i} x={x} y={y} width={w} height={h} fill="none" stroke={BLUE} strokeWidth="1.3" strokeDasharray="4 3" style={an("fade", t, t + 0.4)} />
-      ))}
-      <g style={an("fade", 11.1, 11.5)}>
-        <text x="143" y="154" fontSize="9" fontWeight="700" fill="#2a6fb4" textAnchor="middle" letterSpacing="1">4 PIECES DETECTED</text>
-      </g>
-      {["S", "M", "L", "XL", "2XL"].map((sz, i) => (
-        <g key={sz} transform={`translate(${24 + i * 48} 168)`}>
-          <rect width="40" height="24" rx="4" fill="none" stroke="#9a9a96" />
-          <text x="20" y="16" fontSize="10" fontWeight="700" textAnchor="middle" fill="#4a4a48">{sz}</text>
-          {sz === "L" && (
-            <g style={an("fade", 11.4, 11.8)}>
-              <rect width="40" height="24" rx="4" fill={INK} />
-              <text x="20" y="16" fontSize="10" fontWeight="700" textAnchor="middle" fill="#fff">{sz}</text>
-            </g>
-          )}
-        </g>
-      ))}
-      <g style={{ ...an("sweep", 8.4, 10.8), "--sx": "236px", opacity: 0 }}>
-        <defs>
-          <linearGradient id="nf-trail" x1="1" x2="0"><stop offset="0" stopColor={BLUE} stopOpacity=".38" /><stop offset="1" stopColor={BLUE} stopOpacity="0" /></linearGradient>
-        </defs>
-        <rect x="-34" y="14" width="34" height="192" fill="url(#nf-trail)" transform="translate(14 0)" />
-        <rect x="12.5" y="14" width="3" height="192" fill={BLUE} />
-      </g>
-    </Canvas>
-  );
-
-  // ---- 04 nest (wide scene: a long marker) -----------------------------------------------------------------
-  const W2 = 440;
-  const NEST = [];
-  const cols = Array.from({ length: 8 }, (_, i) => 18 + i * 49.5);
-  cols.forEach((x, i) => NEST.push({ kind: i % 2 ? "back" : "front", x, y: 44, rot: i % 2 ? 180 : 0 }));
-  cols.forEach((x, i) => NEST.push({ kind: i % 2 ? "front" : "back", x, y: 100, rot: i % 2 ? 0 : 180 }));
-  for (let i = 0; i < 16; i++) NEST.push({ kind: "sleeve", x: 17 + i * 25.2, y: 158, rot: i % 2 ? 180 : 0, sleeve: true });
-  const s4 = (
+// ---- 03 nest on the fabric width ----------------------------------------------------------------------------------------
+function SceneNest() {
+  const A = makeAnim(12, "c");
+  const r = rng(21);
+  const list = [];
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 17; i++) list.push({ kind: (i + row) % 2 ? "back" : "front", x: 34 + i * 66.5, y: 70 + row * 81, s: 0.9, rot: (i + row) % 2 ? 180 : 0 });
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 30; i++) list.push({ kind: "sleeve", x: 34 + i * 37.6, y: 236 + row * 37, s: 0.7, rot: i % 2 ? 180 : 0 });
+  const steps = [[1.0, 0], [2.3, 15], [3.6, 31], [4.9, 46], [6.2, 58], [7.5, 69], [8.8, 75], [9.8, 79]];
+  const jsx = (
     <>
-      <rect width={W2} height="220" rx="10" fill="#2a2d2f" />
-      <text x="16" y="27" fontSize="9" fill="#cfd3d3" letterSpacing="1" fontWeight="700">EFFICIENCY</text>
-      <rect x="86" y="19" width="250" height="9" rx="2" fill="#3b3f41" />
-      <rect x="86" y="19" width="197" height="9" rx="2" fill={BLUE} style={{ ...an("grow", 13.2, 16.4), transformBox: "fill-box", transformOrigin: "left center" }} />
-      <text x={W2 - 16} y="28" fontSize="12" fontWeight="800" fill="#fff" textAnchor="end" style={an("fade", 16.2, 16.7)}>79%</text>
-      <rect x="14" y="38" width={W2 - 28} height="160" fill="#f5f5f3" />
-      {Array.from({ length: 35 }, (_, i) => <path key={i} d={`M${14 + i * 12} 38 v${i % 5 === 0 ? 7 : 4}`} stroke="#9a9a96" />)}
-      <text x={W2 - 20} y="207" fontSize="8" fill="#8f9597" textAnchor="end" letterSpacing="1">FABRIC WIDTH</text>
-      {NEST.map((pc, i) => {
-        const sc = pc.sleeve ? 0.5 : 0.62;
-        const t0 = 12.4 + i * 0.1;
+      <text x="30" y="40" fontSize="20" fontWeight="700" letterSpacing="3" fill="#8a8a86">EFFICIENCY</text>
+      <rect x="210" y="22" width="560" height="18" rx="4" fill="#dcdcd8" />
+      <rect x="210" y="22" width={560 * 0.79} height="18" rx="4" fill={BLUE} style={{ ...A.an("grow", 1.0, 9.8), transformBox: "fill-box", transformOrigin: "left center" }} />
+      {steps.map(([t, v], i) => <text key={v} x="796" y="40" fontSize="30" fontWeight="800" fill={INK} style={A.an("win", i === 0 ? 0 : t, i === steps.length - 1 ? 11.2 : steps[i + 1][0])}>{v}%</text>)}
+      <text x="1170" y="40" fontSize="20" fontWeight="700" letterSpacing="3" textAnchor="end" fill="#8a8a86">FABRIC WIDTH</text>
+      <rect x="24" y="60" width="1152" height="260" fill="#fff" stroke="#cfcfca" strokeWidth="1.5" />
+      {Array.from({ length: 49 }, (_, i) => <path key={i} d={`M${24 + i * 24} 60 v${i % 5 === 0 ? 9 : 5}`} stroke="#b8b8b3" />)}
+      {list.map((p, i) => {
+        const t0 = 1.0 + i * 0.075;
         const dir = i % 4;
-        const fx = [-170, 170, -100, 130][dir], fy = [-70, -90, 120, 100][dir], fr = [-50, 40, 70, -35][dir];
+        const fx = Math.round((r() - 0.5) * 520), fy = [-170, 170, -130, 150][dir] - Math.round(r() * 60), fr = Math.round((r() - 0.5) * 220);
         return (
-          <g key={i} transform={place(pc.kind, pc.x, pc.y, sc, pc.rot)}>
-            <g style={{ ...fly(t0, t0 + 1.1, fx, fy, fr), transformBox: "fill-box", transformOrigin: "center" }}>
-              <path d={PIECES[pc.kind].d} fill={INK} />
-            </g>
+          <g key={i} transform={place(p.kind, p.x, p.y, p.s, p.rot)}>
+            <g style={A.fly(t0, t0 + 1.0, fx, fy, fr)}><path d={PIECES[p.kind].d} fill={INK} /></g>
           </g>
         );
       })}
     </>
   );
+  return { jsx, css: A.css() };
+}
 
-  // ---- 05 output (wide scene) ------------------------------------------------------------------------------
-  const OUT = [];
-  [24, 76, 128, 180].forEach((x, i) => OUT.push(["front", x, 26, 0.62, 0], ["back", x, 84, 0.62, 180]));
-  for (let i = 0; i < 7; i++) { OUT.push(["sleeve", 24 + i * 34, 146, 0.56, i % 2 ? 180 : 0]); OUT.push(["sleeve", 24 + i * 34, 176, 0.56, i % 2 ? 0 : 180]); }
-  const files = [[302, 28, "AI"], [352, 28, "AI"], [302, 82, "AI"], [352, 82, "AI"], [327, 136, "CSV"]];
-  const s5 = (
-    <>
-      <rect width={W2} height="220" rx="10" fill="#2a2d2f" />
-      <rect x="14" y="14" width="262" height="192" fill="#f5f5f3" />
-      {OUT.map(([k, x, y, sc, r], i) => Piece({ key: `p${i}`, kind: k, x, y, s: sc, rot: r }))}
-      {OUT.map(([k, x, y, sc, r], i) => (
-        <path key={`o${i}`} d={PIECES[k].d} transform={place(k, x, y, sc, r, 1.1)} fill="none" stroke={BLUE} strokeWidth={1.6 / (sc * 1.1)} strokeLinejoin="round" pathLength="1" style={draw(17.3 + i * 0.1, 18.4 + i * 0.1)} />
-      ))}
-      <rect x="284" y="14" width="142" height="192" fill="#202426" />
-      {files.map(([x, y, label], i) => {
-        const t = 19.8 + i * 0.35;
-        const csv = label === "CSV";
-        return (
-          <g key={i} transform={`translate(${x} ${y})`}>
-            <g style={{ ...fly(t, t + 0.6, 0, -26), transformBox: "fill-box", transformOrigin: "center" }}>
-              <rect width="36" height="46" rx="4" fill={csv ? "#f5f5f3" : INK} stroke={csv ? INK : "#5b6063"} strokeWidth="1.2" />
-              <text x="18" y="29" fontSize="11" fontWeight="800" textAnchor="middle" fill={csv ? INK : "#fff"}>{label}</text>
-              <g style={an("pop", t + 0.55, t + 0.95)}>
-                <circle cx="33" cy="43" r="7" fill={BLUE} />
-                <path d="M29.5 43 l2.5 2.6 l4.5 -5" fill="none" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+// ---- 04 output ---------------------------------------------------------------------------------------------------------------
+function SceneOutput() {
+  const A = makeAnim(11, "d");
+  const list = [];
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 11; i++) list.push(["front", 34 + i * 61, 56 + row * 76, 0.82, (i + row) % 2 ? 180 : 0]);
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 17; i++) list.push(["sleeve", 34 + i * 40.2, 212 + row * 40, 0.66, i % 2 ? 180 : 0]);
+  const rep = [["S", 78.9], ["M", 76.9], ["L", 81.2], ["XL", 79.4], ["2XL", 77.8]];
+  const lane = "M30 52 H730 V132 H30 V210 H730 V250 H30 V290 H730";
+  return {
+    jsx: (
+      <>
+        <rect x="24" y="24" width="716" height="292" fill="#fff" stroke="#cfcfca" strokeWidth="1.5" />
+        {list.map(([k, x, y, s, r], i) => <g key={i} transform={place(k, x, y, s, r)}><path d={PIECES[k].d} fill={INK} /></g>)}
+        {list.map(([k, x, y, s, r], i) => (
+          <path key={`o${i}`} d={PIECES[k].d} transform={place(k, x, y, s, r, 1.1)} fill="none" stroke={BLUE} strokeWidth={2 / (s * 1.1)} strokeLinejoin="round" pathLength="1" style={A.draw(0.8 + i * 0.07, 1.8 + i * 0.07)} />
+        ))}
+        <g style={A.an("fade", 0.8, 1.2)}>
+          <circle r="16" fill={BLUE} opacity=".25"><animateMotion dur="5.5s" repeatCount="indefinite" path={lane} /></circle>
+          <circle r="6" fill={BLUE}><animateMotion dur="5.5s" repeatCount="indefinite" path={lane} /></circle>
+        </g>
+        <rect x="756" y="24" width="420" height="292" fill="#202426" />
+        <text x="780" y="62" fontSize="22" fontWeight="800" letterSpacing="3" fill="#cfd3d3" style={A.an("fade", 4.6, 5.0)}>MARKER REPORT</text>
+        {rep.map(([size, v], i) => {
+          const y = 84 + i * 34, t = 5.0 + i * 0.4;
+          return (
+            <g key={size}>
+              <g style={A.an("fade", t, t + 0.3)}>
+                <text x="780" y={y + 20} fontSize="22" fontWeight="800" fill="#fff">{size}</text>
+                <text x="1152" y={y + 20} fontSize="22" fontWeight="700" textAnchor="end" fill="#fff">{v}%</text>
+              </g>
+              <rect x="850" y={y + 6} width={(v / 100) * 230} height="14" rx="3" fill={BLUE} style={{ ...A.an("grow", t + 0.1, t + 0.9), transformBox: "fill-box", transformOrigin: "left center" }} />
+            </g>
+          );
+        })}
+        {["AI", "AI", "AI", "AI", "CSV"].map((label, i) => {
+          const t = 7.6 + i * 0.35, csv = label === "CSV";
+          return (
+            <g key={i} transform={`translate(${782 + i * 76} 254)`}>
+              <g style={A.fly(t, t + 0.6, 0, -30)}>
+                <rect width="52" height="56" rx="6" fill={csv ? "#f6f6f4" : INK} stroke={csv ? INK : "#6b7174"} strokeWidth="1.5" />
+                <text x="26" y="35" fontSize="17" fontWeight="800" textAnchor="middle" fill={csv ? INK : "#fff"}>{label}</text>
+                <g style={{ ...A.an("pop", t + 0.55, t + 0.95), transformBox: "fill-box", transformOrigin: "center" }}>
+                  <circle cx="48" cy="52" r="10" fill={BLUE} />
+                  <path d="M43 52 l3.5 3.6 l6.2 -7" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
+                </g>
               </g>
             </g>
-          </g>
-        );
-      })}
-      <text x="355" y="201" fontSize="8.5" fill="#cfd3d3" textAnchor="middle" fontWeight="600" style={an("fade", 21.6, 22.1)}>MARKER FILES + REPORT</text>
-    </>
-  );
+          );
+        })}
+      </>
+    ),
+    css: A.css()
+  };
+}
 
-  const STAGES = [
-    ["01", "Pattern", "Pattern pieces ready in Illustrator, one file per garment.", s1, [0, 4]],
-    ["02", "Order", "Quantity per size comes straight from your order sheet.", s2, [4, 8]],
-    ["03", "Scan", "Scan the design and detect every piece and size.", s3, [8, 12]],
-    ["04", "Nest", "Pieces are packed tightly across the fabric width.", s4, [12, 17], true],
-    ["05", "Output", "Marker files and a fabric report, with optional laser strokes.", s5, [17, 23], true]
-  ];
+const STEPS = [
+  ["01", "Load your pattern and sizes", "Open the pattern file in Illustrator and set the quantity for each size from your order sheet.", ScenePattern],
+  ["02", "Scan the design", "Nova Nesting detects every pattern piece and design silhouette, then matches them size by size.", SceneScan],
+  ["03", "Nest on the fabric width", "Pieces are packed tightly across the fabric width, with the efficiency shown for the marker.", SceneNest],
+  ["04", "Export marker files and report", "Get one marker file per size and a CSV report. Laser strokes are optional.", SceneOutput]
+];
 
-  const actCss = STAGES.map(([, , , , [a, b]], i) => {
-    const pa = pct(a), pb = pct(b);
-    const on = "border-color:#3aa0ff;box-shadow:0 0 0 1px #3aa0ff55,0 0 36px #3aa0ff22";
-    const off = "border-color:#2a2f31;box-shadow:none";
-    const head = pa === 0 ? `0%{${on}}` : `0%,${pa}%{${off}}${+(pa + 0.4).toFixed(2)}%{${on}}`;
-    return `@keyframes nfact${i}{${head}${pb}%{${on}}${+(pb + 0.4).toFixed(2)}%,100%{${off}}}`;
-  }).join("");
-  const numCss = STAGES.map(([, , , , [a, b]], i) => {
-    const pa = pct(a), pb = pct(b);
-    const on = "background:#3aa0ff;color:#06121f";
-    const off = "background:#1d2123;color:#9aa1a3";
-    const head = pa === 0 ? `0%{${on}}` : `0%,${pa}%{${off}}${+(pa + 0.4).toFixed(2)}%{${on}}`;
-    return `@keyframes nfnum${i}{${head}${pb}%{${on}}${+(pb + 0.4).toFixed(2)}%,100%{${off}}}`;
-  }).join("");
-
-  const css = `
-.nf{width:min(1480px,calc(100% - 64px));margin:0 auto;padding:60px 0 30px}
-.nf-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px 22px}.nf-card:nth-child(-n+3){grid-column:span 2}.nf-card:nth-child(n+4){grid-column:span 3}
-.nf-card{position:relative;display:flex;flex-direction:column;gap:12px;background:#121516;border:1px solid #2a2f31;border-radius:18px;padding:16px 16px 18px}
-.nf-card:not(:last-child):not(:nth-child(3))::after{content:"";position:absolute;right:-17px;top:50%;width:14px;height:14px;margin-top:-7px;border-top:2px solid #5b6366;border-right:2px solid #5b6366;transform:rotate(45deg);opacity:.8}
-.nf-head{display:flex;align-items:center;gap:10px}
-.nf-num{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-size:11px;font-weight:800;letter-spacing:.5px;background:#1d2123;color:#9aa1a3}
-.nf-head h3{margin:0;font-size:21px;letter-spacing:-.4px;color:#f2f2ef}
-.nf-svg{display:block;width:100%;height:auto;border-radius:10px}
-.nf-card p{margin:0;font-size:14px;line-height:1.6;color:#9aa1a3}
-.nf-wrap{animation:nfwrap ${L}s ease-in-out infinite}
-.nf-bar{height:3px;margin-top:22px;border-radius:2px;background:#202426;overflow:hidden}
-.nf-bar i{display:block;height:100%;background:#3aa0ff;transform-origin:left;animation:nfbar ${L}s linear infinite}
-.nf-note{margin:12px 0 0;font-size:11px;color:#6f777a}
-@keyframes nfwrap{0%{opacity:0}1.5%,92%{opacity:1}95%,100%{opacity:0}}
-@keyframes nfbar{0%{transform:scaleX(0)}${pct(23)}%{transform:scaleX(1)}95%,100%{transform:scaleX(1)}}
-${STAGES.map((_, i) => `.nf-card:nth-child(${i + 1}){animation:nfact${i} ${L}s linear infinite}.nf-card:nth-child(${i + 1}) .nf-num{animation:nfnum${i} ${L}s linear infinite}`).join("")}
-${actCss}${numCss}
-${[...reg.values()].map((v) => v.css).join("")}
-@media(max-width:1100px){.nf{width:min(640px,calc(100% - 32px));overflow:hidden}.nf-card{min-width:0}.nf-grid{grid-template-columns:minmax(0,1fr);gap:26px}.nf-card:nth-child(n){grid-column:auto}.nf-card:not(:last-child):not(.nf-x)::after{content:"";right:50%;top:auto;bottom:-19px;margin:0 -7px 0 0;transform:rotate(135deg)}}
+const BASE_CSS = `
+.nf{width:min(1480px,calc(100% - 64px));margin:0 auto;padding:60px 0 30px;display:grid;gap:30px}
+.nf-panel{border:1px solid #2a2f31;border-radius:22px;background:#121516;overflow:hidden}
+.nf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding:26px 30px 22px;background:linear-gradient(110deg,#17202b 0%,#131718 55%)}
+.nf-head h3{margin:10px 0 0;font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-1.2px;color:#f2f2ef}
+.nf-chip{display:inline-block;padding:5px 11px;border:1px solid #2b6aa8;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1.6px;color:#6db8ff;background:#0f2234}
+.nf-head p{margin:0;max-width:430px;font-size:14px;line-height:1.65;color:#a3abae}
+.nf-stage{display:block;width:calc(100% - 32px);height:auto;margin:0 16px 16px;border-radius:14px;background:${PAPER}}
+.nf-note{margin:2px 0 0;font-size:11px;color:#6f777a}
+.nf-panel[data-paused="true"] *{animation-play-state:paused!important}
+@media(max-width:1100px){.nf{width:min(760px,calc(100% - 32px))}.nf-head{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 20px 16px}.nf-head p{max-width:none}}
 `;
 
+export default function NestingFlow() {
+  const ref = useRef(null);
+  const scenes = STEPS.map(([, , , Scene]) => Scene());
+  const css = BASE_CSS + scenes.map((s) => s.css).join("");
+
+  // pause the loops of panels that are scrolled out of view
+  useEffect(() => {
+    const root = ref.current;
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => { e.target.dataset.paused = e.isIntersecting ? "false" : "true"; }), { rootMargin: "160px" });
+    root.querySelectorAll(".nf-panel").forEach((p) => io.observe(p));
+    return () => io.disconnect();
+  }, []);
+
   return (
-    <section className="nf" aria-label="Nova Nesting flow, from pattern file to marker output">
+    <section className="nf" ref={ref} aria-label="Nova Nesting flow: pattern and sizes, scan, nest, export">
       <style>{css}</style>
-      <div className="nf-grid" role="img" aria-label="Animated storyboard of the Nova Nesting tutorial: pattern file, order quantities, design scan, nesting on the fabric width, and marker file output.">
-        {STAGES.map(([num, title, text, scene, , wide]) => (
-          <div className="nf-card" key={num}>
-            <div className="nf-head"><span className="nf-num">{num}</span><h3>{title}</h3></div>
-            <svg className="nf-svg" viewBox={wide ? "0 0 440 220" : "0 0 280 220"} aria-hidden="true" focusable="false"><g className="nf-wrap">{scene}</g></svg>
+      {STEPS.map(([num, title, text], i) => (
+        <article className="nf-panel" key={num}>
+          <header className="nf-head">
+            <div><span className="nf-chip">STEP {num}</span><h3>{title}</h3></div>
             <p>{text}</p>
-          </div>
-        ))}
-      </div>
-      <div className="nf-bar" aria-hidden="true"><i /></div>
+          </header>
+          <svg className="nf-stage" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}. ${text}`} focusable="false">
+            <g className={`nf-w${"abcd"[i]}`}>{scenes[i].jsx}</g>
+          </svg>
+        </article>
+      ))}
       <p className="nf-note">Illustration of the workflow shown in the video. Sizes, quantities and efficiency are sample figures.</p>
     </section>
   );
