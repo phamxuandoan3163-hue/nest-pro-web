@@ -1,6 +1,6 @@
 // Animated vector storyboard of the Nova Nesting tutorial video: pattern -> order -> scan -> nest -> output.
 // Pure SVG + CSS animation (no images, no JS timers). One shared 26 s loop; every scene is drawn in its final
-// state by default, so with prefers-reduced-motion the animation is off and the finished picture shows.
+// state by default. It always plays (decorative marketing graphic), even when the OS asks to reduce motion.
 
 const L = 26; // loop length in seconds
 const pct = (t) => +((t / L) * 100).toFixed(2);
@@ -272,7 +272,6 @@ ${STAGES.map((_, i) => `.nf-card:nth-child(${i + 1}){animation:nfact${i} ${L}s l
 ${actCss}${numCss}
 ${[...reg.values()].map((v) => v.css).join("")}
 @media(max-width:1100px){.nf{width:min(640px,calc(100% - 32px));overflow:hidden}.nf-card{min-width:0}.nf-grid{grid-template-columns:minmax(0,1fr);gap:26px}.nf-card:nth-child(n){grid-column:auto}.nf-card:not(:last-child):not(.nf-x)::after{content:"";right:50%;top:auto;bottom:-19px;margin:0 -7px 0 0;transform:rotate(135deg)}}
-@media(prefers-reduced-motion:reduce){.nf *{animation:none!important}}
 `;
 
   return (
