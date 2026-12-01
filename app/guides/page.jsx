@@ -38,6 +38,11 @@ const trameGuides = [
   { category: "USAGE", title: "How to Use NOVA Trame: DTF Halftone Workflow", description: "Choose a shirt color, pick a halftone style, check the preview and export a transparent PNG for your RIP.", href: "/trame-preview/guide", icon: Workflow }
 ];
 
+const buyingGuides = [
+  { category: "BUYING GUIDE", title: "Illustrator nesting plugin alternatives for apparel", description: "Compare artwork placement, true-shape nesting and jersey production workflows.", href: "/guides/illustrator-nesting-alternatives", icon: BookOpen },
+  { category: "BUYING GUIDE", title: "DTF halftone Photoshop plugin alternatives", description: "Compare halftone tools for black and white shirt printing.", href: "/guides/dtf-halftone-plugin-alternatives", icon: BookOpen }
+];
+
 export default function GuidesPage() {
   return (
     <main className="guides-page">
@@ -97,6 +102,23 @@ export default function GuidesPage() {
         </div>
         <div className="guides-library-grid">
           {trameGuides.map((guide) => {
+            const Icon = guide.icon;
+            return (
+              <a className="guides-card" key={guide.href} href={guide.href}>
+                <div className="guides-card-top"><span className="guides-card-tag">{guide.category}</span><span className="guides-card-icon"><Icon size={17}/></span></div>
+                <h3>{guide.title}</h3>
+                <p>{guide.description}</p>
+                <strong>Read guide <ArrowRight size={14}/></strong>
+              </a>
+            );
+          })}
+        </div>
+        <div className="guides-section-head" style={{marginTop:56}}>
+          <div><p className="eyebrow">BUYING GUIDES</p><h2>Choosing the right tool.</h2></div>
+          <p>Plain comparisons of what each type of tool does, so you can test the right one on your own files.</p>
+        </div>
+        <div className="guides-library-grid">
+          {buyingGuides.map((guide) => {
             const Icon = guide.icon;
             return (
               <a className="guides-card" key={guide.href} href={guide.href}>

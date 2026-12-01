@@ -1,0 +1,61 @@
+import NavLinks from "../../nav-links";
+import JsonLd from "../../json-ld";
+
+const SITE = "https://www.ainovanesting.pro";
+
+export const metadata = {
+  title: "DTF Halftone Photoshop Plugin Alternatives",
+  description: "Compare NOVA Trame, DTPrep, ToneSmith, Chromalith and Halftone+ for DTF halftones, garment color, live preview and print preparation.",
+  alternates: { canonical: "/guides/dtf-halftone-plugin-alternatives" },
+  openGraph: {
+    title: "DTF Halftone Photoshop Plugin Alternatives for T-Shirt Printing",
+    description: "A practical buying guide to halftone effects for T-shirt printing.",
+    url: "/guides/dtf-halftone-plugin-alternatives",
+    type: "article",
+    images: [{ url: "/media/og-home.png", width: 1200, height: 630, alt: "DTF halftone Photoshop plugin alternatives" }]
+  },
+  twitter: { card: "summary_large_image", title: "DTF Halftone Photoshop Plugin Alternatives for T-Shirt Printing", description: "A practical buying guide to halftone effects for T-shirt printing.", images: ["/media/og-home.png"] }
+};
+
+// Competitor descriptions come from each supplier's own published product page, not from independent tests.
+// Re-check the links and wording before each update of this page.
+const options = [
+  ["NOVA Trame", "/trame-preview", "130 halftone styles, black and white shirt modes, print-size LPI, live preview and adjustable white underbase choke."],
+  ["DTPrep", "https://lightningplugins.com/dtprep/", "DTF and DTG artwork preparation, knockout and halftones."],
+  ["ToneSmith", "https://tonesmith.makerfoundryco.com/", "Halftone controls, garment-color knockout and preview."],
+  ["Chromalith", "https://chromalith.com/", "Garment-color knockout, screening and print-aware analysis."],
+  ["Halftone+", "https://sesohq.com/products/halftone", "Creative halftone styles and editable effects in Photoshop."]
+];
+
+const CRUMBS = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: SITE + "/" },
+    { "@type": "ListItem", position: 2, name: "Guides", item: SITE + "/guides" },
+    { "@type": "ListItem", position: 3, name: "DTF halftone plugin alternatives" }
+  ]
+};
+
+export default function Comparison() {
+  return <main className="guides-page">
+    <JsonLd data={CRUMBS} />
+    <header className="nav-wrap"><nav className="nav shell"><a href="/" className="brand brand-mark-link" aria-label="Nova Nesting home" title="Nova Nesting"><img src="/media/nova-nesting-logo.webp" alt="Nova Nesting" className="brand-mark-img" width={120} height={100}/></a><NavLinks/></nav></header>
+    <article className="shell" style={{padding:"60px 0",maxWidth:900}}>
+      <p className="eyebrow">BUYING GUIDE · DTF PRINTING</p>
+      <h1>DTF halftone Photoshop plugin alternatives for T-shirt printing</h1>
+      <p className="guides-lead">Looking for a DTPrep alternative, ToneSmith alternative or creative halftone plugin? Compare the workflow and the final print before choosing.</p>
+      <h2>What does a DTF halftone plugin do?</h2>
+      <p>A halftone converts tonal areas into a pattern of dots, lines or shapes. For direct-to-film printing, the print size, shirt color and transparency of the resulting artwork matter. The best practical test is to prepare the same image at the same physical dimensions and check the result in your RIP and on fabric.</p>
+      <h2>Compare five Photoshop halftone tools</h2>
+      <div className="guides-library-grid">{options.map(([name,href,description])=><section className="guides-card" key={name}><h3><a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{name}</a></h3><p>{description}</p></section>)}</div>
+      <p>Descriptions reflect published product information, not an independent comparison of print durability, speed or quality.</p>
+      <h2>Halftone artwork for black and white shirts</h2>
+      <p>NOVA Trame offers separate modes for black and white shirts, with adjustable white underbase choke in black-shirt mode. Choose from dot, line, shape, pattern, grunge, vintage and color styles, check the live preview at actual print size, then apply the effect and export a transparent PNG for your RIP workflow.</p>
+      <h2>Test the effect before printing</h2>
+      <p>Explore the effect gallery, compare the black and white shirt examples, and use the seven-day free trial with your own artwork. Review fine detail, transparency and the printer's minimum reproducible dot size before production.</p>
+      <div className="guides-hero-actions"><a className="button dark" href="/trame-preview">Explore NOVA Trame effects</a><a className="button outline" href="/trame-preview/guide">Read the usage guide</a></div>
+    </article>
+    <footer className="footer shell"><a href="/">Nova Nesting</a><nav className="footer-legal" aria-label="Footer"><a href="/tools/nest-pro">Nova Nesting</a><a href="/trame-preview">NOVA Trame</a><a href="/guides">Guides</a><a href="/policies#terms">Terms</a><a href="/policies#refunds">Refunds</a><a href="/policies#license">License</a><a href="/policies#privacy">Privacy</a><a href="/support">Support</a></nav><a href="/">All tools</a></footer>
+  </main>;
+}
