@@ -1,0 +1,58 @@
+BRIEF: INDEX www.ainovanesting.pro ON GOOGLE
+
+Site: https://www.ainovanesting.pro (Next.js on Vercel, production)
+Live sitemap (already published, auto-generated): https://www.ainovanesting.pro/sitemap.xml
+robots.txt: https://www.ainovanesting.pro/robots.txt  (points to the sitemap)
+Preferred host: https://www.ainovanesting.pro (non-www redirects to www)
+
+TASKS (Google Search Console)
+1. Add/verify the property (Domain property via DNS, or URL-prefix https://www.ainovanesting.pro).
+2. Sitemaps > submit: sitemap.xml
+3. URL Inspection > "Request indexing" for each priority URL below (limit about 10 per day).
+4. Check Pages report after 3-7 days for "Discovered/Crawled - not indexed" and report any errors.
+
+PRIORITY URLS (request indexing first)
+https://www.ainovanesting.pro/
+https://www.ainovanesting.pro/tools/nest-pro
+https://www.ainovanesting.pro/trame-preview
+https://www.ainovanesting.pro/faq
+https://www.ainovanesting.pro/guides
+https://www.ainovanesting.pro/tools/nest-pro/articles/nesting-workflow
+https://www.ainovanesting.pro/tools/nest-pro/articles/getting-started
+https://www.ainovanesting.pro/trame-preview/styles
+https://www.ainovanesting.pro/changelog
+https://www.ainovanesting.pro/about
+
+ALL 24 URLS IN THE SITEMAP
+https://www.ainovanesting.pro/
+https://www.ainovanesting.pro/tools/nest-pro
+https://www.ainovanesting.pro/trame-preview
+https://www.ainovanesting.pro/guides
+https://www.ainovanesting.pro/tools/nest-pro/articles/getting-started
+https://www.ainovanesting.pro/trame-preview/install
+https://www.ainovanesting.pro/trame-preview/guide
+https://www.ainovanesting.pro/guides/nova-nesting-video-demo
+https://www.ainovanesting.pro/guides/nova-trame-video-demo
+https://www.ainovanesting.pro/guides/sportswear-production-workflow
+https://www.ainovanesting.pro/guides/marker-making-and-nesting-illustrator
+https://www.ainovanesting.pro/guides/dtf-halftone-print-preparation
+https://www.ainovanesting.pro/guides/black-shirt-halftones
+https://www.ainovanesting.pro/guides/white-shirt-halftones
+https://www.ainovanesting.pro/guides/dtf-dtg-screen-printing-halftones
+https://www.ainovanesting.pro/guides/illustrator-nesting-alternatives
+https://www.ainovanesting.pro/guides/dtf-halftone-plugin-alternatives
+https://www.ainovanesting.pro/tools/nest-pro/articles/nesting-workflow
+https://www.ainovanesting.pro/trame-preview/styles
+https://www.ainovanesting.pro/faq
+https://www.ainovanesting.pro/changelog
+https://www.ainovanesting.pro/support
+https://www.ainovanesting.pro/about
+https://www.ainovanesting.pro/policies
+
+DO NOT INDEX (already noindex or redirected, ignore if flagged)
+/tools/sticker-layout, /tools/production-tools (Coming soon, noindex)
+/license, /scan-modes and removed guides (308 redirects)
+
+NOTES
+- Do not change page content, URLs or canonical tags.
+- Only the site owner can verify Search Console ownership.
