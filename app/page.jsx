@@ -38,21 +38,16 @@ const TRUST=[
 ];
 // Workflow tab.
 const NESTING_STEPS=[
-  ["01","Prepare the file","Put the pattern outlines inside the active artboard and the designs outside it. Set the matching tolerance (the default is 2 cm)."],
-  ["02","Run Nova Nesting","Each design is matched to a pattern piece, kept at 0° or turned 180°, and aligned in place."],
-  ["03","Add laser strokes (optional)","Turn on Laser Cut for inside and outside strokes on their own layer. It stays off unless you enable it."],
-  ["04","Review and save","Check the summary of placed designs and any failures, inspect the artboard, then save the file yourself."]
+  ["01","Load your pattern and sizes","Open the pattern file in Illustrator and set the quantity for each size from your order sheet."],
+  ["02","Scan the design","Nova Nesting detects every pattern piece and design silhouette, then matches them size by size."],
+  ["03","Nest on the fabric width","Pieces are packed across the fabric width, and the marker shows its efficiency as it fills."],
+  ["04","Check and export","Review the marker and its report, then export the marker files. Laser strokes are optional."]
 ];
 const TRAME_STEPS=[
   ["01","Open the artwork","Set the real print size in the document and choose a black or white shirt."],
   ["02","Pick a style","Choose from 130 halftone styles. The frequency is set from your print size."],
   ["03","Check the preview","Adjust the settings and watch the live preview, in full view or at 100% close-up."],
   ["04","Apply and export","Apply the halftone, hide the preview layer and export a transparent PNG for your RIP."]
-];
-const SCREENSHOTS=[
-  {src:"/nest-pro-workflow/step-01.webp",title:"Before",text:"Pattern outlines inside the artboard, designs outside it, and the Nova Nesting panel.",alt:"Pattern pieces and matching artwork in Illustrator with the Nova Nesting panel open."},
-  {src:"/nest-pro-workflow/step-02.webp",title:"After",text:"Designs matched to their pattern pieces and aligned on the artboard.",alt:"Garment artwork matched to the pattern pieces and aligned on the artboard."},
-  {src:"/nest-pro-workflow/step-03.webp",title:"Optional laser strokes",text:"Inside and outside stroke paths on the LASER CUT layer, with the stroke settings.",alt:"Laser Cut stroke paths around a design with the Laser Cut settings visible."}
 ];
 // Resources tab.
 const GUIDES=[
@@ -108,13 +103,11 @@ function FeaturesTab(){return <>
 function WorkflowTab(){return <>
   <ProductVideo/>
   <section id="workflow" className="landing-workflow"><div className="shell">
-    <Head eyebrow="NOVA NESTING · IN ADOBE ILLUSTRATOR" title={<>Four steps.<br/><em>You check the last one.</em></>}>
-      <p>Nova Nesting runs inside Illustrator, on the file you already have open.</p>
+    <Head eyebrow="NOVA NESTING · IN ADOBE ILLUSTRATOR" title={<>From pattern file<br/><em>to marker, in four steps.</em></>}>
+      <p>Nova Nesting runs inside Illustrator, on the pattern file you already have open. Load the sizes, scan, nest, then check the result before you export.</p>
       <a className="feature-link" href="/tools/nest-pro/articles/nesting-workflow">Read the full workflow <ArrowRight size={15}/></a>
     </Head>
     <StepGrid steps={NESTING_STEPS}/>
-    <p className="eyebrow" style={{marginTop:48}}>WHAT IT LOOKS LIKE</p>
-    <div style={{display:"grid",gridTemplateColumns:"repeat(auto-fit,minmax(250px,1fr))",gap:14}}>{SCREENSHOTS.map(s=><figure key={s.src} style={{margin:0,border:"1px solid #2a3031",background:"#15191a",borderRadius:18,overflow:"hidden"}}><img src={s.src} alt={s.alt} width={450} loading="lazy" style={{display:"block",width:"100%",height:"auto"}}/><figcaption style={{padding:"14px 18px 18px",fontSize:12,lineHeight:1.7,color:"#989f9f"}}><b style={{display:"block",color:"#f2f2ef",fontSize:13,marginBottom:2}}>{s.title}</b>{s.text}</figcaption></figure>)}</div>
   </div></section>
   <section className="landing-workflow"><div className="shell">
     <Head eyebrow="NOVA TRAME · IN ADOBE PHOTOSHOP" title={<>From artwork<br/><em>to a RIP-ready file.</em></>}>

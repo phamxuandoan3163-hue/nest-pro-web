@@ -9,7 +9,8 @@ import { useEffect, useRef, useState } from "react";
 const W = 1280, H = 600;
 const INK = "#0b0b0b", CY = "#22B8F0", PAPER = "#f6f6f4", GRAY = "#8a8a86", LINE = "#cfcfca";
 const FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
-const L = 37; // loop length in seconds
+const L = 37; // length of the story in its own time (seconds)
+const RUN = 19; // real loop length in seconds: the story is played ~2x faster
 
 // Garment pieces. x0/y0/w/h describe the unrotated bounding box.
 const SHAPES = {
@@ -275,7 +276,7 @@ function Stage({ onPhase }) {
     const frame = (now) => {
       raf = 0;
       if (!visible) return;
-      const t = ((now - start) / 1000) % L, k = cv.width / W;
+      const t = (((now - start) / 1000) % RUN) * (L / RUN), k = cv.width / W;
       g.setTransform(k, 0, 0, k, 0, 0);
       g.clearRect(0, 0, W, H);
       g.fillStyle = "#101416"; g.fillRect(0, 0, W, H);
