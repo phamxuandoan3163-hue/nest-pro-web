@@ -261,6 +261,7 @@ export default function TramePreviewPage() {
       .trame-plan-text{opacity:.75;font-size:.92rem;line-height:1.5;min-height:66px}
       .trame-plan ul{list-style:none;padding:0;margin:14px 0 20px;display:grid;gap:8px;flex:1}
       .trame-plan li{display:flex;gap:8px;font-size:.9rem;align-items:flex-start}
+      .trame-plan li svg{flex-shrink:0;margin-top:3px;color:#35d07f;stroke:#35d07f}
       .trame-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;width:100%;box-sizing:border-box;text-align:center;border:1px solid #8fd4a8;color:#cdeace;background:transparent;border-radius:999px;padding:12px;margin-top:4px;font:inherit;font-weight:600;cursor:pointer;text-decoration:none;transition:background .15s,color .15s}
       .trame-cta:hover{background:#8fd4a8;color:#0d1f16}
       .trame-plan-pro .trame-cta{background:#b9ecd0;color:#0d1f16;border-color:#b9ecd0}
