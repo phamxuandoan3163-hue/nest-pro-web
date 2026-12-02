@@ -36,9 +36,9 @@ const groupPlans = (id) => PLAN_ORDER.filter(name => planRank(name) >= planRank(
 
 const PLANS = [
   { kicker: "START HERE", name: "Free trial", price: "$0", period: "for 7 days", text: "Test NOVA Trame with 21 classic styles on your own artwork before you commit.", features: ["21 halftone styles", "Classic dot and grain halftones", "7-day trial period", "Live preview"] },
-  { kicker: "FLEXIBLE", name: "Monthly", price: "$5", period: "per month", priceId: priceFor("monthly"), text: "75 styles for a production run, a busy month, or occasional jobs.", features: ["75 halftone styles", "Adds streetwear, special dots and line patterns", "30 days of licensed access", "Print-size LPI"] },
-  { kicker: "STANDARD", name: "Yearly", price: "$50", period: "per year", priceId: priceFor("yearly"), text: "94 styles for everyday halftone work, with a full year of access at a lower price than monthly.", features: ["94 halftone styles", "Adds trending tee effects", "12 months of licensed access", "Print-size LPI"] },
-  { kicker: "PRO TIER", name: "Yearly Pro", price: "$60", period: "per year", recommended: true, priceId: priceFor("yearly_pro"), text: "All 130 styles, for demanding production and longer work sessions.", features: ["130 halftone styles", "Adds vintage styles and CMYK / spot colors", "Everything in Yearly", "Built for demanding production"] }
+  { kicker: "FLEXIBLE", name: "Monthly", price: "$5", period: "per month", priceId: priceFor("monthly"), text: "75 styles for a production run, a busy month, or occasional jobs.", features: ["75 halftone styles", "Adds streetwear, special dots and line patterns", "30 days of licensed access", "Print-size LPI", "Continuous updates to new versions"] },
+  { kicker: "STANDARD", name: "Yearly", price: "$50", period: "per year", priceId: priceFor("yearly"), text: "94 styles for everyday halftone work, with a full year of access at a lower price than monthly.", features: ["94 halftone styles", "Adds trending tee effects", "12 months of licensed access", "Print-size LPI", "Continuous updates to new versions"] },
+  { kicker: "PRO TIER", name: "Yearly Pro", price: "$60", period: "per year", recommended: true, priceId: priceFor("yearly_pro"), text: "All 130 styles, for demanding production and longer work sessions.", features: ["130 halftone styles", "Adds vintage styles and CMYK / spot colors", "Everything in Yearly", "Built for demanding production", "Continuous updates to new versions"] }
 ];
 
 const FEATURES = [
