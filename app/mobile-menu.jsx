@@ -9,6 +9,8 @@ const LINKS = [
   ["Features", "/#features"],
   ["Resources", "/#resources"],
   ["Guides", "/guides"],
+  ["FAQ", "/faq"],
+  ["Changelog", "/changelog"],
   ["Support", "/support"]
 ];
 

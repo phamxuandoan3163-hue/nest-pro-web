@@ -80,7 +80,7 @@ export default function CookieConsent() {
       <label style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 16, padding: "9px 0", borderBottom: "1px solid #2b3031", cursor: locked ? "default" : "pointer" }}>
         <span>
           <span style={{ display: "block", color: "#f2f2ef", fontWeight: 650, fontSize: 13 }}>{title}</span>
-          <span style={{ display: "block", color: "#999f9f", fontSize: 11, lineHeight: 1.65, marginTop: 3 }}>{description}</span>
+          <span style={{ display: "block", color: "#999f9f", fontSize: 12, lineHeight: 1.65, marginTop: 3 }}>{description}</span>
         </span>
         <span style={{ position: "relative", display: "inline-flex" }}>
           <input
@@ -142,7 +142,7 @@ export default function CookieConsent() {
             <Cookie size={22} strokeWidth={1.8} />
           </div>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ margin: "1px 0 6px", color: "#929999", fontSize: 9, fontWeight: 800, letterSpacing: "2px" }}>YOUR PRIVACY</p><h2 id="cookie-title" style={{ margin: "0", fontSize: 23, lineHeight: 1.05, letterSpacing: "-.8px", fontWeight: 750, color: "#f2f2ef" }}>
+            <p style={{ margin: "1px 0 6px", color: "#929999", fontSize: 12, fontWeight: 800, letterSpacing: "2px" }}>YOUR PRIVACY</p><h2 id="cookie-title" style={{ margin: "0", fontSize: 23, lineHeight: 1.05, letterSpacing: "-.8px", fontWeight: 750, color: "#f2f2ef" }}>
               Your data. Your choice.
             </h2>
             <p id="cookie-description" style={{ margin: "12px 0 0", fontSize: 12, lineHeight: 1.6, color: "#a1a7a7" }}>
@@ -167,16 +167,16 @@ export default function CookieConsent() {
           </div>
         ) : (
           <>
-            <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 14, padding: "7px 12px", border: "1px solid #303637", borderRadius: 11, color: "#c5c9c6", fontSize: 10, lineHeight: 1.5 }}><ShieldCheck size={15} color="#b9c3bd" /> Essential cookies only unless you choose otherwise.</div><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 10 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, marginTop: 14, padding: "7px 12px", border: "1px solid #303637", borderRadius: 11, color: "#c5c9c6", fontSize: 12, lineHeight: 1.5 }}><ShieldCheck size={15} color="#b9c3bd" /> Essential cookies only unless you choose otherwise.</div><div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 10 }}>
               <button type="button" onClick={() => saveConsent({ necessary: true, analytics: true, marketing: true }, "accepted")} style={{ ...buttonBase, border: 0, background: "#f2f2ef", color: "#111415" }}>Accept all <ArrowRight size={14} /></button>
               <button type="button" onClick={() => saveConsent(initialPreferences, "rejected")} style={{ ...buttonBase, border: "1px solid #454c4d", background: "transparent", color: "#f2f2ef" }}>Reject optional</button>
             </div>
-            <button type="button" onClick={() => setSettingsOpen(true)} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, width: "100%", marginTop: 6, padding: "6px 12px", border: 0, background: "transparent", color: "#a7adad", fontSize: 11, fontWeight: 650, cursor: "pointer" }}>
+            <button type="button" onClick={() => setSettingsOpen(true)} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 7, width: "100%", marginTop: 6, padding: "6px 12px", border: 0, background: "transparent", color: "#a7adad", fontSize: 12, fontWeight: 650, cursor: "pointer" }}>
               <Settings2 size={15} /> Customize preferences
             </button>
           </>
         )}
-        <p style={{ margin: "10px 0 0", paddingTop: 9, borderTop: "1px solid #2b3031", color: "#777f80", fontSize: 10, lineHeight: 1.5 }}>
+        <p style={{ margin: "10px 0 0", paddingTop: 9, borderTop: "1px solid #2b3031", color: "#777f80", fontSize: 12, lineHeight: 1.5 }}>
           Your choice is saved on this browser.
         </p>
       </div>

@@ -23,6 +23,10 @@ const PAGES = [
   ["/tools/nest-pro/articles/nesting-workflow", "monthly", 0.7, "2026-12-02"],
   ["/trame-preview/install", "monthly", 0.8, "2026-11-28"],
   ["/trame-preview/guide", "monthly", 0.8, "2026-11-28"],
+  ["/trame-preview/styles", "monthly", 0.7, "2026-12-02"],
+  ["/faq", "monthly", 0.7, "2026-12-02"],
+  ["/changelog", "weekly", 0.6, "2026-12-02"],
+  ["/about", "yearly", 0.4, "2026-12-02"],
   ["/support", "yearly", 0.5, "2026-11-20"],
   ["/policies", "yearly", 0.3, "2026-11-20"]
 ];

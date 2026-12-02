@@ -159,7 +159,7 @@ export default function TramePreviewPage() {
     </div></section>
 
     <section id="styles" className="tool-resources shell">
-      <div className="tool-section-head"><p className="eyebrow">STYLE LIBRARY</p><h2>Browse every style.</h2><p>Hover a group to preview its styles, click to keep it open, or search by name. The boxes on each group show every plan that includes it.</p></div>
+      <div className="tool-section-head"><p className="eyebrow">STYLE LIBRARY</p><h2>Browse every style.</h2><p>Hover a group to preview its styles, click to keep it open, or search by name. The boxes on each group show every plan that includes it. <a href="/trame-preview/styles" style={{textDecoration:"underline",textUnderlineOffset:3}}>See the plain list of all 130 styles.</a></p></div>
       <div className="trame-toolbar">
         <p className="trame-count">{searching ? `${shownCount} of ${data.styles.length} styles match` : `${data.styles.length} styles in ${groups.length} groups`}</p>
         <div className="trame-toolbar-right">
@@ -214,7 +214,7 @@ export default function TramePreviewPage() {
       </div>
     </section>
 
-    <section className="shell tool-resources"><h2>Related DTF print preparation guides</h2><ul><li><a href="/guides/nova-trame-video-demo">Watch the NOVA Trame demo</a></li><li><a href="/guides/dtf-halftone-print-preparation">Preparing halftones for DTF printing</a></li><li><a href="/guides/black-shirt-halftones">Black shirt halftones</a></li><li><a href="/guides/white-shirt-halftones">White shirt halftones</a></li></ul></section><footer className="footer shell"><a href="/">Nova Nesting</a><nav className="footer-legal" aria-label="Footer"><a href="/tools/nest-pro">Nova Nesting</a><a href="/trame-preview">NOVA Trame</a><a href="/guides">Guides</a><a href="/policies#terms">Terms</a><a href="/policies#refunds">Refunds</a><a href="/policies#license">License</a><a href="/policies#privacy">Privacy</a><a href="/support">Support</a></nav><span>© 2026 Nova Nesting</span></footer>
+    <section className="shell tool-resources"><h2>Related DTF print preparation guides</h2><ul><li><a href="/guides/nova-trame-video-demo">Watch the NOVA Trame demo</a></li><li><a href="/guides/dtf-halftone-print-preparation">Preparing halftones for DTF printing</a></li><li><a href="/guides/black-shirt-halftones">Black shirt halftones</a></li><li><a href="/guides/white-shirt-halftones">White shirt halftones</a></li></ul></section><footer className="footer shell"><a href="/">Nova Nesting</a><nav className="footer-legal" aria-label="Footer"><a href="/tools/nest-pro">Nova Nesting</a><a href="/trame-preview">NOVA Trame</a><a href="/guides">Guides</a><a href="/faq">FAQ</a><a href="/changelog">Changelog</a><a href="/about">About</a><a href="/policies#terms">Terms</a><a href="/policies#refunds">Refunds</a><a href="/policies#license">License</a><a href="/policies#privacy">Privacy</a><a href="/support">Support</a></nav><span>© 2026 Nova Nesting</span></footer>
 
     <style>{`
       .trame-video video{width:100%;height:100%;display:block;object-fit:contain;background:#000}

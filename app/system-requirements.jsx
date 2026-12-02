@@ -18,7 +18,7 @@ export default function SystemRequirements({ data }) {
             <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: 14 }}>
               {tier.items.map(([label, value]) => (
                 <li key={label} style={{ display: "grid", gap: 3, paddingTop: 14, borderTop: "1px solid #2a3031" }}>
-                  <span style={{ fontSize: 11, letterSpacing: ".4px", color: "#8a9292" }}>{label}</span>
+                  <span style={{ fontSize: 12, letterSpacing: ".4px", color: "#8a9292" }}>{label}</span>
                   <b style={{ fontSize: 14, fontWeight: 600, color: "#f2f2ef", lineHeight: 1.5 }}>{value}</b>
                 </li>
               ))}
