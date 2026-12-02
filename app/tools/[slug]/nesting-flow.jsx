@@ -60,10 +60,10 @@ function rrect(g, x, y, w, h, r) {
 
 // ---- the story ---------------------------------------------------------------------------------------------------------------
 const STEPS = [
-  ["01", "Load your pattern and sizes", "Open the pattern file in Illustrator and set the quantity for each size from your order sheet.", "Load pattern and sizes"],
-  ["02", "Scan the design", "Nova Nesting detects every pattern piece and design silhouette, then matches them size by size.", "Scan the design"],
-  ["03", "Nest on the fabric width", "Pieces are packed tightly across the fabric width, with the efficiency shown for the marker.", "Nest on the fabric"],
-  ["04", "Export marker files and report", "Get one marker file per size and a CSV report. Laser strokes are optional.", "Export marker + report"]
+  ["01", "Load your pattern and sizes", "Select the pieces of each size in Illustrator, scan them and enter the quantity for each size.", "Load pattern and sizes"],
+  ["02", "Scan and pair the sizes", "Nova Nesting reads every pattern piece and its design, then pairs the sizes into the fewest markers.", "Scan and pair sizes"],
+  ["03", "Nest on the fabric width", "Sparrow nests each marker across your fabric width and shows its length and efficiency.", "Nest on the fabric"],
+  ["04", "Check and export", "Review the markers in Illustrator, check them, then export the .ai files with a CSV report.", "Check + export"]
 ];
 // phase boundaries (seconds): each step owns a time window; the pieces glide between them
 const PH = [0, 9.6, 17.6, 27.4, L];

@@ -38,10 +38,10 @@ const TRUST=[
 ];
 // Workflow tab.
 const NESTING_STEPS=[
-  ["01","Load your pattern and sizes","Open the pattern file in Illustrator and set the quantity for each size from your order sheet."],
-  ["02","Scan the design","Nova Nesting detects every pattern piece and design silhouette, then matches them size by size."],
-  ["03","Nest on the fabric width","Pieces are packed across the fabric width, and the marker shows its efficiency as it fills."],
-  ["04","Check and export","Review the marker and its report, then export the marker files. Laser strokes are optional."]
+  ["01","Load your pattern and sizes","Select the pieces of each size in Illustrator, scan them and enter the quantity for each size."],
+  ["02","Scan and pair the sizes","Nova Nesting reads every pattern piece and its design, then pairs the sizes into the fewest markers."],
+  ["03","Nest on the fabric width","Sparrow nests each marker across your fabric width and shows its length and efficiency."],
+  ["04","Check and export","Review the markers in Illustrator, check them, then export the .ai files with a CSV report."]
 ];
 const TRAME_STEPS=[
   ["01","Open the artwork","Set the real print size in the document and choose a black or white shirt."],
@@ -53,7 +53,7 @@ const TRAME_STEPS=[
 const GUIDES=[
   {href:"/tools/nest-pro/articles/getting-started",tag:"START HERE",kind:"GUIDE",title:"Getting Started with Nova Nesting in Illustrator",text:"Prepare an Illustrator file, set tolerance, decide whether to use Laser Cut, and review the output."},
   {href:"/tools/nest-pro/articles/how-silhouette-matching-works",tag:"MATCHING",kind:"GUIDE",title:"How Silhouette Matching Works in Nova Nesting",text:"Understand the main matching concepts and what to check if a design is paired with the wrong pattern."},
-  {href:"/tools/nest-pro/articles/nesting-workflow",tag:"WORKFLOW",kind:"GUIDE",title:"Nesting + Laser Cut Workflow in Illustrator, Step by Step",text:"Follow the practical order from preparing the source file through checking the result and saving."},
+  {href:"/tools/nest-pro/articles/nesting-workflow",tag:"WORKFLOW",kind:"GUIDE",title:"Nova Nesting Workflow: Scan, Pair, Nest, Check and Export",text:"From scanning each size and pairing sizes to nesting, checking and exporting the marker files with a CSV report."},
   {href:"/tools/nest-pro/articles/laser-stroke-output",tag:"LASER CUT",kind:"GUIDE",title:"Set Inside and Outside Laser Strokes in Illustrator",text:"Choose stroke widths and colors, manage the LASER CUT layer, and review the paths before cutting."},
   {href:"/trame-preview/install",tag:"INSTALLATION",kind:"GUIDE",title:"How to install NOVA Trame",text:"Install the plugin on Windows or macOS, without Creative Cloud."},
   {href:"/trame-preview/guide",tag:"USAGE",kind:"GUIDE",title:"How to use NOVA Trame",text:"From artwork to a RIP-ready file: shirt color, styles, preview and export."}
@@ -135,8 +135,9 @@ function ResourcesTab(){return <>
 
 const FAQ=[
   ["What is Nova Nesting?","Nova Nesting is a set of production tools for apparel makers. It includes Nova Marker Making and Nesting for Adobe Illustrator and NOVA Trame for Adobe Photoshop."],
-  ["What does Nova Nesting do in Illustrator?","It compares each design on your artboard with the pattern outlines, finds the matching pattern piece, keeps the design at 0° or turns it exactly 180°, and aligns it in place. The existing artwork is moved, not copied. Laser cut strokes are optional."],
-  ["Does Nova Nesting save or export my file automatically?","No. Nova Nesting never saves or exports on its own. Review the placement and the summary, then save the file yourself."],
+  ["What does Nova Nesting do in Illustrator?","Nova Nesting is a marker making and nesting panel for Adobe Illustrator. You scan the pattern pieces of each size and enter the quantity per size. It pairs the sizes into the fewest markers, nests each marker across your fabric width with the Sparrow engine, checks the result and exports the marker files with a CSV report."],
+  ["Does Nova Nesting save or export my file automatically?","It never overwrites your pattern file. When you scan a size, the design is saved in the Nova Nest library, so you can close the pattern file afterwards. If a file has unsaved changes, it is saved as a new file instead of being overwritten. The marker files and the CSV report are exported only when you click Export and choose a folder."],
+  ["What does the Check step do?","After nesting, the markers open in Illustrator for you to review. The panel checks the piece count, the gaps and the marker scale, and that every piece still carries the design that was scanned. Errors stop the export until you fix them; warnings tell you what to inspect."],
   ["What is NOVA Trame?","NOVA Trame is a Photoshop plugin with 130 halftone styles for DTF printing on black and white shirts. The dot frequency (LPI) is set from your print size, and a live preview shows the result before you apply it."],
   ["Can I try the tools before I buy?","Yes. Both tools start with a 7-day free trial, so you can test them on your own patterns and artwork."],
   ["How do I get help?","Read the step-by-step guides, or email support@ainovanesting.pro. License periods, prices, refund policy and terms are listed on the site."]

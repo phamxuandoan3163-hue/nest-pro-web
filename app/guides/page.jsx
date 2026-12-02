@@ -22,8 +22,8 @@ const guides = [
   },
   {
     category: "WORKFLOW",
-    title: "Nesting + Laser Cut Workflow in Illustrator, Step by Step",
-    description: "Follow the practical order from preparing the source file through checking the result and saving.",
+    title: "Nova Nesting Workflow: Scan, Pair, Nest, Check and Export",
+    description: "From scanning each size and pairing sizes to nesting, checking and exporting the marker files with a CSV report.",
     href: "/tools/nest-pro/articles/nesting-workflow",
     icon: Workflow
   },
