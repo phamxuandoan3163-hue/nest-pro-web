@@ -1,298 +1,285 @@
 "use client";
-// Four large animated vector panels that tell the Nova Nesting tutorial video as a flow:
-// 01 pattern + sizes -> 02 scan -> 03 nest on the fabric width -> 04 export marker files + report.
-// Pure SVG driven by CSS keyframes (generated below). Every panel loops on its own clock, always plays,
-// and pauses while it is off screen. Numbers are sample figures.
+// Four animated cards that tell the Nova Nesting tutorial as a flow:
+// 01 load pattern + sizes -> 02 scan the design -> 03 nest on the fabric width -> 04 export marker files + report.
+// Each card is one <canvas> drawn from a function of time, so counters, sweeps and packing stay in sync.
+// Every scene always shows something meaningful (no empty start), loops by itself, and pauses while off screen.
+// All numbers (quantities, efficiency) are sample figures, as the note under the cards says.
 import { useEffect, useRef } from "react";
 
-const INK = "#0b0b0b";
-const BLUE = "#3aa0ff";
-const PAPER = "#f6f6f4";
-const W = 1200, H = 340;
+const W = 800, H = 450;
+const INK = "#0b0b0b", CY = "#22B8F0", PAPER = "#f6f6f4", GRAY = "#8a8a86", LINE = "#cfcfca";
+const FONT = "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif";
 
-const PIECES = {
-  front: { d: "M14 0 Q32 24 50 0 L62 5 Q58 28 67 42 L67 86 L-3 86 L-3 42 Q6 28 2 5 Z", x0: -3, y0: 0, w: 70, h: 86, grain: [44, 34, 74] },
-  back: { d: "M14 0 Q32 8 50 0 L62 5 Q58 28 67 42 L67 86 L-3 86 L-3 42 Q6 28 2 5 Z", x0: -3, y0: 0, w: 70, h: 86, grain: [44, 22, 76] },
-  sleeve: { d: "M0 14 Q19 -8 38 14 L34 52 L4 52 Z", x0: 0, y0: 3, w: 38, h: 49, grain: [27, 18, 46] }
+// Garment pieces (same outlines as before). x0/y0/w/h describe the unrotated bounding box.
+const SHAPES = {
+  front: { d: "M14 0 Q32 24 50 0 L62 5 Q58 28 67 42 L67 86 L-3 86 L-3 42 Q6 28 2 5 Z", x0: -3, y0: 0, w: 70, h: 86 },
+  back: { d: "M14 0 Q32 8 50 0 L62 5 Q58 28 67 42 L67 86 L-3 86 L-3 42 Q6 28 2 5 Z", x0: -3, y0: 0, w: 70, h: 86 },
+  sleeve: { d: "M0 14 Q19 -8 38 14 L34 52 L4 52 Z", x0: 0, y0: 3, w: 38, h: 49 }
 };
+let PATHS = null;
+const paths = () => PATHS || (PATHS = Object.fromEntries(Object.entries(SHAPES).map(([k, v]) => [k, new Path2D(v.d)])));
 
-// place a piece by its top-left corner at scale s, rotated about its own centre (grow > 1 inflates around the centre)
-function place(kind, x, y, s, rot = 0, grow = 1) {
-  const p = PIECES[kind];
-  const cx = (p.w * s) / 2, cy = (p.h * s) / 2;
-  const k = s * grow, offX = (p.w * s * (grow - 1)) / 2, offY = (p.h * s * (grow - 1)) / 2;
-  return `translate(${x - offX} ${y - offY}) rotate(${rot} ${cx * grow} ${cy * grow}) scale(${k}) translate(${-p.x0} ${-p.y0})`;
-}
-
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+const easeInOut = (x) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
 function rng(seed) { let a = seed; return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-// ---- animation helper: one loop of L seconds, keyframes generated on demand ------------------------------------
-function makeAnim(L, tag) {
-  const reg = new Map();
-  let n = 0;
-  const pc = (t) => +((t / L) * 100).toFixed(2);
-  const kf = (type, t0, t1) => {
-    const key = `${type}|${t0}|${t1}`;
-    if (!reg.has(key)) {
-      const a = pc(t0), b = pc(t1), name = `nf${tag}${n++}`, R = 95;
-      let body;
-      if (type === "fade") body = `0%,${a}%{opacity:0}${b}%,94%{opacity:1}${R}%,100%{opacity:0}`;
-      else if (type === "pop") body = `0%,${a}%{opacity:0;transform:scale(.3)}${b}%,94%{opacity:1;transform:scale(1)}${R}%,100%{opacity:0;transform:scale(.3)}`;
-      else if (type === "draw") body = `0%,${a}%{stroke-dashoffset:1}${b}%,94%{stroke-dashoffset:0}${R}%,100%{stroke-dashoffset:1}`;
-      else if (type === "grow") body = `0%,${a}%{transform:scaleX(0)}${b}%,94%{transform:scaleX(1)}${R}%,100%{transform:scaleX(0)}`;
-      else if (type === "fly") body = `0%,${a}%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}${+(a + 0.8).toFixed(2)}%{opacity:1}${b}%,94%{opacity:1;transform:translate(0,0) rotate(0deg)}${R}%,100%{opacity:0;transform:translate(var(--fx),var(--fy)) rotate(var(--fr))}`;
-      else if (type === "sweep") body = `0%,${a}%{opacity:0;transform:translateX(0)}${+(a + 0.4).toFixed(2)}%{opacity:1}${b}%{opacity:1;transform:translateX(var(--sx))}${+(b + 0.8).toFixed(2)}%,100%{opacity:0;transform:translateX(var(--sx))}`;
-      else if (type === "win") body = a <= 0 ? `0%,${b}%{opacity:1}${+(b + 0.01).toFixed(2)}%,100%{opacity:0}` : `0%,${a}%{opacity:0}${+(a + 0.01).toFixed(2)}%,${b}%{opacity:1}${+(b + 0.01).toFixed(2)}%,100%{opacity:0}`;
-      reg.set(key, { name, css: `@keyframes ${name}{${body}}` });
-    }
-    return reg.get(key).name;
-  };
-  const an = (type, t0, t1) => ({ animation: `${kf(type, t0, t1)} ${L}s ${type === "fly" || type === "sweep" ? "ease-in-out" : "ease-out"} infinite` });
-  const draw = (t0, t1) => ({ ...an("draw", t0, t1), strokeDasharray: 1, strokeDashoffset: 0 });
-  const fly = (t0, t1, fx, fy, fr = 0) => ({ ...an("fly", t0, t1), "--fx": `${fx}px`, "--fy": `${fy}px`, "--fr": `${fr}deg`, transformBox: "fill-box", transformOrigin: "center" });
-  const css = () => `@keyframes nfw${tag}{0%{opacity:0}3%,92%{opacity:1}95%,100%{opacity:0}}.nf-w${tag}{animation:nfw${tag} ${L}s ease-in-out infinite}` + [...reg.values()].map((v) => v.css).join("");
-  return { L, an, draw, fly, css };
+// ---- drawing helpers -------------------------------------------------------------------------------------------
+// Draw a piece by the top-left corner of its unrotated box. mode: fill | ghost | outline.
+function piece(g, kind, x, y, s, rot, o = {}) {
+  const sh = SHAPES[kind], p = paths()[kind];
+  const grow = o.grow || 1;
+  g.save();
+  g.globalAlpha *= o.alpha === undefined ? 1 : o.alpha;
+  g.translate(x + (sh.w * s) / 2, y + (sh.h * s) / 2);
+  g.rotate((rot * Math.PI) / 180);
+  g.scale(s * grow, s * grow);
+  g.translate(-(sh.x0 + sh.w / 2), -(sh.y0 + sh.h / 2));
+  if (o.fill !== false) { g.fillStyle = o.color || INK; g.fill(p); }
+  if (o.stroke) {
+    g.lineWidth = (o.lw || 2) / (s * grow); g.strokeStyle = o.stroke; g.lineJoin = "round";
+    g.setLineDash(o.dash ? o.dash.map((d) => d / (s * grow)) : []);
+    g.stroke(p);
+  }
+  g.restore();
 }
-
-// a black pattern piece; with t0 its outline draws in first, then the black fill and numbering appear
-function piece(A, { key, kind, x, y, s, rot = 0, num, t0 }) {
-  const p = PIECES[kind];
-  const animated = t0 !== undefined;
-  const tx = p.x0 + p.w / 2 - (kind === "sleeve" ? 7 : 10), ty = p.y0 + p.h * 0.62;
-  return (
-    <g key={key} transform={place(kind, x, y, s, rot)}>
-      {animated ? (
-        <>
-          <path d={p.d} fill="none" stroke={INK} strokeWidth={1.6 / s} pathLength="1" style={A.draw(t0, t0 + 0.8)} />
-          <path d={p.d} fill={INK} style={A.an("fade", t0 + 0.6, t0 + 1.1)} />
-        </>
-      ) : (
-        <path d={p.d} fill={INK} />
-      )}
-      {num !== undefined && (
-        <g style={animated ? A.an("fade", t0 + 1, t0 + 1.4) : undefined}>
-          <path d={`M${p.grain[0]} ${p.grain[1]} V${p.grain[2]} M${p.grain[0] - 3} ${p.grain[1] + 4} L${p.grain[0]} ${p.grain[1]} L${p.grain[0] + 3} ${p.grain[1] + 4} M${p.grain[0] - 3} ${p.grain[2] - 4} L${p.grain[0]} ${p.grain[2]} L${p.grain[0] + 3} ${p.grain[2] - 4}`} fill="none" stroke="#fff" strokeWidth={0.9 / s} />
-          <text x={tx} y={ty} fill="#fff" fontSize={14 / s} fontWeight="700" textAnchor="middle" transform={`rotate(${-rot} ${tx} ${ty - 4 / s})`}>{num}</text>
-        </g>
-      )}
-    </g>
-  );
+function text(g, str, x, y, size, weight, color, align = "left", spacing = 0) {
+  g.save();
+  g.font = `${weight} ${size}px ${FONT}`; g.fillStyle = color; g.textAlign = align; g.textBaseline = "alphabetic";
+  if (spacing && "letterSpacing" in g) g.letterSpacing = `${spacing}px`;
+  g.fillText(str, x, y);
+  g.restore();
 }
-
-const SIZES = [["S", 10], ["M", 25], ["L", 35], ["XL", 20], ["2XL", 10]];
+function rrect(g, x, y, w, h, r) {
+  g.beginPath();
+  g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+// the white artboard every scene sits on
+function artboard(g, x = 20, y = 20, w = W - 40, h = H - 40) {
+  g.save(); g.fillStyle = PAPER; rrect(g, x, y, w, h, 14); g.fill(); g.restore();
+}
 
 // ---- 01 pattern + sizes ------------------------------------------------------------------------------------------
-function ScenePattern() {
-  const A = makeAnim(10, "a");
-  const scales = [0.8, 0.9, 1.0, 1.1, 1.2];
-  const jsx = (
-    <>
-      <text x="30" y="44" fontSize="22" fontWeight="700" letterSpacing="3" fill="#8a8a86" style={A.an("fade", 0.1, 0.5)}>PATTERN FILE · 5 SIZES</text>
-      <text x="1170" y="46" fontSize="30" fontWeight="800" textAnchor="end" fill={INK} style={A.an("fade", 6.2, 6.7)}>TOTAL 100 PCS</text>
-      {SIZES.map(([size, qty], i) => {
-        const s = scales[i], cx = 120 + i * 240, t0 = 0.5 + i * 1.0;
-        const total = 178 * s + 20, x0 = cx - total / 2, base = 252;
-        return (
-          <g key={size}>
-            {piece(A, { key: "f", kind: "front", x: x0, y: base - 86 * s, s, num: "1", t0 })}
-            {piece(A, { key: "b", kind: "back", x: x0 + 70 * s + 10, y: base - 86 * s, s, num: "2", t0: t0 + 0.25 })}
-            {piece(A, { key: "s1", kind: "sleeve", x: x0 + 140 * s + 20, y: base - 49 * s, s, num: "3", t0: t0 + 0.5 })}
-            {piece(A, { key: "s2", kind: "sleeve", x: x0 + 140 * s + 20, y: base - 98 * s - 8, s, num: "4", t0: t0 + 0.7 })}
-            <g style={A.an("fade", t0 + 1.3, t0 + 1.7)}>
-              <text x={cx} y="296" fontSize="38" fontWeight="800" textAnchor="middle" fill={INK}>{size}</text>
-              <text x={cx} y="326" fontSize="24" fontWeight="600" textAnchor="middle" fill="#6a6a66">× {qty}</text>
-            </g>
-          </g>
-        );
-      })}
-    </>
-  );
-  return { jsx, css: A.css() };
+const SIZES = [["S", 10, 0.58], ["M", 25, 0.67], ["L", 35, 0.76], ["XL", 20, 0.85], ["2XL", 10, 0.94]];
+function scene1(g, t) {
+  artboard(g);
+  text(g, "PATTERN FILE · 5 SIZES", 44, 62, 17, 700, GRAY, "left", 2.4);
+  let total = 0;
+  SIZES.forEach(([, qty], i) => { total += qty * easeOut(seg(t, 0.8 + i * 1.05 + 1.1, 0.8 + i * 1.05 + 1.6)); });
+  text(g, `TOTAL ${Math.round(total)} PCS`, W - 44, 64, 26, 800, INK, "right");
+  SIZES.forEach(([size, qty, s], i) => {
+    const t0 = 0.8 + i * 1.05, cx = 116 + i * 142;
+    const fw = SHAPES.front.w * s, fh = SHAPES.front.h * s, sw = SHAPES.sleeve.w * s, sh = SHAPES.sleeve.h * s;
+    const x0 = cx - (2 * fw + 8) / 2, top = 150 + (0.94 - s) * 40;
+    const parts = [
+      ["front", x0, top, 0], ["back", x0 + fw + 8, top, 0.22],
+      ["sleeve", cx - sw - 5, top + fh + 14, 0.44], ["sleeve", cx + 5, top + fh + 14, 0.62]
+    ];
+    parts.forEach(([kind, x, y, d]) => {
+      // dashed ghost first so the card is never empty, then the solid piece pops in
+      piece(g, kind, x, y, s, 0, { fill: false, stroke: "#b9b9b4", lw: 1.6, dash: [5, 4] });
+      const a = easeOut(seg(t, t0 + d, t0 + d + 0.5));
+      if (a > 0) piece(g, kind, x, y, s * (0.9 + 0.1 * a), 0, { alpha: a });
+    });
+    const la = easeOut(seg(t, t0 + 1.0, t0 + 1.4));
+    g.save(); g.globalAlpha *= la;
+    text(g, size, cx, 336, 34, 800, INK, "center");
+    text(g, `× ${qty}`, cx, 366, 22, 600, "#6a6a66", "center");
+    g.fillStyle = CY; g.fillRect(cx - 22 * la, 380, 44 * la, 4);
+    g.restore();
+  });
 }
 
-// ---- 02 scan ---------------------------------------------------------------------------------------------------------
-function SceneScan() {
-  const A = makeAnim(11, "b");
-  const kinds = ["front", "back", "sleeve", "front", "sleeve", "back", "sleeve"];
-  const r = rng(7);
-  const items = [];
+// ---- 02 scan ------------------------------------------------------------------------------------------------------
+const SCAN = (() => {
+  const kinds = ["front", "back", "sleeve", "front", "sleeve", "back", "sleeve"], r = rng(7), out = [];
   for (let row = 0; row < 2; row++) for (let i = 0; i < 7; i++) {
-    const kind = kinds[(i + row * 3) % 7];
-    const s = kind === "sleeve" ? 1.15 : 1.0;
-    const p = PIECES[kind];
-    const cx = 100 + i * 166 + (row ? 40 : 0), cy = row ? 268 : 150;
-    items.push({ kind, s, rot: Math.round((r() - 0.5) * 16), x: cx - (p.w * s) / 2, y: cy - (p.h * s) / 2, cx, w: p.w * s, h: p.h * s, size: ["S", "M", "L", "XL", "2XL"][(i * 2 + row) % 5] });
+    const kind = kinds[(i + row * 3) % 7], s = kind === "sleeve" ? 0.95 : 0.8, sh = SHAPES[kind];
+    const cx = 100 + i * 100 + (row ? 40 : 0), cy = row ? 330 : 190;
+    out.push({ kind, s, rot: Math.round((r() - 0.5) * 18), x: cx - (sh.w * s) / 2, y: cy - (sh.h * s) / 2, cx, w: sh.w * s, h: sh.h * s, size: ["S", "M", "L", "XL", "2XL"][(i * 2 + row) % 5] });
   }
-  const LINE0 = 30, LINE1 = 1170, T0 = 1.2, T1 = 8.0;
-  const timeAt = (x) => T0 + ((x - LINE0) / (LINE1 - LINE0)) * (T1 - T0);
-  const order = [...items].sort((a, b) => timeAt(a.cx) - timeAt(b.cx));
-  const jsx = (
-    <>
-      {items.map((it, i) => <g key={i} transform={place(it.kind, it.x, it.y, it.s, it.rot)}><path d={PIECES[it.kind].d} fill={INK} /></g>)}
-      {items.map((it, i) => {
-        const t = timeAt(it.cx);
-        const bx = it.x - 8, by = it.y - 8, bw = it.w + 16, bh = it.h + 16;
-        return (
-          <g key={`b${i}`}>
-            <rect x={bx} y={by} width={bw} height={bh} fill="none" stroke={BLUE} strokeWidth="2.4" strokeDasharray="9 6" style={A.an("fade", t, t + 0.35)} />
-            <g style={{ ...A.an("pop", t + 0.15, t + 0.5), transformBox: "fill-box", transformOrigin: "center" }}>
-              <rect x={bx} y={by - 30} width={it.size.length > 1 ? 52 : 38} height="28" rx="5" fill={BLUE} />
-              <text x={bx + (it.size.length > 1 ? 26 : 19)} y={by - 10} fontSize="18" fontWeight="800" textAnchor="middle" fill="#06121f">{it.size}</text>
-            </g>
-          </g>
-        );
-      })}
-      {Array.from({ length: items.length + 1 }, (_, k) => {
-        const a = k === 0 ? 0 : timeAt(order[k - 1].cx);
-        const b = k === items.length ? 10.3 : timeAt(order[k].cx);
-        return <text key={k} x="1170" y="46" fontSize="30" fontWeight="800" textAnchor="end" fill={INK} style={A.an("win", a, b)}>{k} PIECES DETECTED</text>;
-      })}
-      <text x="30" y="46" fontSize="22" fontWeight="700" letterSpacing="3" fill="#8a8a86">SCAN DESIGN</text>
-      <g style={{ ...A.an("sweep", T0, T1), "--sx": `${LINE1 - LINE0}px`, opacity: 0 }}>
-        <defs><linearGradient id="nf-trail" x1="1" x2="0"><stop offset="0" stopColor={BLUE} stopOpacity=".34" /><stop offset="1" stopColor={BLUE} stopOpacity="0" /></linearGradient></defs>
-        <rect x={LINE0 - 150} y="0" width="150" height={H} fill="url(#nf-trail)" />
-        <rect x={LINE0 - 2} y="0" width="4" height={H} fill={BLUE} />
-      </g>
-    </>
-  );
-  return { jsx, css: A.css() };
+  return out;
+})();
+function scene2(g, t) {
+  artboard(g);
+  const X0 = 44, X1 = W - 44, T0 = 1.0, T1 = 6.6;
+  const at = (cx) => T0 + ((cx - X0) / (X1 - X0)) * (T1 - T0);
+  text(g, "SCAN DESIGN", 44, 62, 17, 700, GRAY, "left", 2.4);
+  const n = SCAN.filter((p) => at(p.cx) <= t).length;
+  text(g, `${n} PIECES DETECTED`, W - 44, 64, 26, 800, INK, "right");
+  SCAN.forEach((p) => piece(g, p.kind, p.x, p.y, p.s, p.rot));
+  SCAN.forEach((p) => {
+    const a = easeOut(seg(t, at(p.cx), at(p.cx) + 0.35));
+    if (a <= 0) return;
+    g.save(); g.globalAlpha *= a;
+    g.strokeStyle = CY; g.lineWidth = 2.2; g.setLineDash([7, 5]);
+    g.strokeRect(p.x - 7, p.y - 7, p.w + 14, p.h + 14);
+    g.setLineDash([]);
+    const tw = p.size.length > 1 ? 40 : 30;
+    g.fillStyle = CY; rrect(g, p.x - 7, p.y - 31, tw, 22, 5); g.fill();
+    text(g, p.size, p.x - 7 + tw / 2, p.y - 15, 14, 800, "#06121f", "center");
+    g.restore();
+  });
+  const sx = X0 + (X1 - X0) * easeInOut(seg(t, T0, T1));
+  const la = seg(t, T0 - 0.1, T0 + 0.2) * (1 - seg(t, T1, T1 + 0.5));
+  if (la > 0) {
+    g.save(); g.globalAlpha *= la;
+    const gr = g.createLinearGradient(sx - 130, 0, sx, 0);
+    gr.addColorStop(0, "rgba(34,184,240,0)"); gr.addColorStop(1, "rgba(34,184,240,.35)");
+    g.fillStyle = gr; g.fillRect(sx - 130, 26, 130, H - 52);
+    g.fillStyle = CY; g.fillRect(sx - 2, 26, 4, H - 52);
+    g.restore();
+  }
 }
 
-// ---- 03 nest on the fabric width ----------------------------------------------------------------------------------------
-function SceneNest() {
-  const A = makeAnim(12, "c");
-  const r = rng(21);
-  const list = [];
-  for (let row = 0; row < 2; row++) for (let i = 0; i < 17; i++) list.push({ kind: (i + row) % 2 ? "back" : "front", x: 34 + i * 66.5, y: 70 + row * 81, s: 0.9, rot: (i + row) % 2 ? 180 : 0 });
-  for (let row = 0; row < 2; row++) for (let i = 0; i < 30; i++) list.push({ kind: "sleeve", x: 34 + i * 37.6, y: 236 + row * 37, s: 0.7, rot: i % 2 ? 180 : 0 });
-  const steps = [[1.0, 0], [2.3, 15], [3.6, 31], [4.9, 46], [6.2, 58], [7.5, 69], [8.8, 75], [9.8, 79]];
-  const jsx = (
-    <>
-      <text x="30" y="40" fontSize="20" fontWeight="700" letterSpacing="3" fill="#8a8a86">EFFICIENCY</text>
-      <rect x="210" y="22" width="560" height="18" rx="4" fill="#dcdcd8" />
-      <rect x="210" y="22" width={560 * 0.79} height="18" rx="4" fill={BLUE} style={{ ...A.an("grow", 1.0, 9.8), transformBox: "fill-box", transformOrigin: "left center" }} />
-      {steps.map(([t, v], i) => <text key={v} x="796" y="40" fontSize="30" fontWeight="800" fill={INK} style={A.an("win", i === 0 ? 0 : t, i === steps.length - 1 ? 11.2 : steps[i + 1][0])}>{v}%</text>)}
-      <text x="1170" y="40" fontSize="20" fontWeight="700" letterSpacing="3" textAnchor="end" fill="#8a8a86">FABRIC WIDTH</text>
-      <rect x="24" y="60" width="1152" height="260" fill="#fff" stroke="#cfcfca" strokeWidth="1.5" />
-      {Array.from({ length: 49 }, (_, i) => <path key={i} d={`M${24 + i * 24} 60 v${i % 5 === 0 ? 9 : 5}`} stroke="#b8b8b3" />)}
-      {list.map((p, i) => {
-        const t0 = 1.0 + i * 0.075;
-        const dir = i % 4;
-        const fx = Math.round((r() - 0.5) * 520), fy = [-170, 170, -130, 150][dir] - Math.round(r() * 60), fr = Math.round((r() - 0.5) * 220);
-        return (
-          <g key={i} transform={place(p.kind, p.x, p.y, p.s, p.rot)}>
-            <g style={A.fly(t0, t0 + 1.0, fx, fy, fr)}><path d={PIECES[p.kind].d} fill={INK} /></g>
-          </g>
-        );
-      })}
-    </>
-  );
-  return { jsx, css: A.css() };
+// ---- 03 nest on the fabric width ------------------------------------------------------------------------------------------
+const NEST = (() => {
+  const list = [], r = rng(21);
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 12; i++) list.push({ kind: (i + row) % 2 ? "back" : "front", x: 40 + i * 58, y: 112 + row * 76, s: 0.78, rot: (i + row) % 2 ? 180 : 0 });
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 25; i++) list.push({ kind: "sleeve", x: 40 + i * 28.2, y: 274 + row * 36, s: 0.6, rot: i % 2 ? 180 : 0 });
+  list.forEach((p, i) => { p.fx = (r() - 0.5) * 700; p.fy = (i % 2 ? 1 : -1) * (220 + r() * 120); p.fr = (r() - 0.5) * 240; });
+  return list;
+})();
+function scene3(g, t) {
+  artboard(g);
+  const per = 0.1, T0 = 0.9, dur = 0.9;
+  const placed = NEST.reduce((s, p, i) => s + easeOut(seg(t, T0 + i * per, T0 + i * per + dur)), 0) / NEST.length;
+  text(g, "EFFICIENCY", 44, 62, 17, 700, GRAY, "left", 2.4);
+  g.fillStyle = "#dcdcd8"; rrect(g, 176, 46, 270, 16, 8); g.fill();
+  g.fillStyle = CY; if (placed > 0.01) { rrect(g, 176, 46, Math.max(16, 270 * 0.79 * placed), 16, 8); g.fill(); }
+  text(g, `${Math.round(79 * placed)}%`, 464, 64, 26, 800, INK, "left");
+  text(g, "FABRIC WIDTH", W - 44, 62, 17, 700, GRAY, "right", 2.4);
+  // the fabric strip with a ruler along the top edge
+  g.fillStyle = "#fff"; g.fillRect(34, 84, W - 68, 330);
+  g.strokeStyle = LINE; g.lineWidth = 1.5; g.strokeRect(34, 84, W - 68, 330);
+  g.strokeStyle = "#b8b8b3"; g.lineWidth = 1;
+  for (let i = 0; i <= 30; i++) { g.beginPath(); g.moveTo(34 + i * ((W - 68) / 30), 84); g.lineTo(34 + i * ((W - 68) / 30), 84 + (i % 5 === 0 ? 9 : 5)); g.stroke(); }
+  NEST.forEach((p, i) => {
+    const a = easeOut(seg(t, T0 + i * per, T0 + i * per + dur));
+    if (a <= 0) return;
+    piece(g, p.kind, p.x + p.fx * (1 - a), p.y + p.fy * (1 - a), p.s, p.rot + p.fr * (1 - a), { alpha: Math.min(1, a * 2.2) });
+  });
 }
 
-// ---- 04 output ---------------------------------------------------------------------------------------------------------------
-function SceneOutput() {
-  const A = makeAnim(11, "d");
+// ---- 04 export ------------------------------------------------------------------------------------------------------------------
+const OUT = (() => {
   const list = [];
-  for (let row = 0; row < 2; row++) for (let i = 0; i < 11; i++) list.push(["front", 34 + i * 61, 56 + row * 76, 0.82, (i + row) % 2 ? 180 : 0]);
-  for (let row = 0; row < 2; row++) for (let i = 0; i < 17; i++) list.push(["sleeve", 34 + i * 40.2, 212 + row * 40, 0.66, i % 2 ? 180 : 0]);
-  const rep = [["S", 78.9], ["M", 76.9], ["L", 81.2], ["XL", 79.4], ["2XL", 77.8]];
-  const lane = "M30 52 H730 V132 H30 V210 H730 V250 H30 V290 H730";
-  return {
-    jsx: (
-      <>
-        <rect x="24" y="24" width="716" height="292" fill="#fff" stroke="#cfcfca" strokeWidth="1.5" />
-        {list.map(([k, x, y, s, r], i) => <g key={i} transform={place(k, x, y, s, r)}><path d={PIECES[k].d} fill={INK} /></g>)}
-        {list.map(([k, x, y, s, r], i) => (
-          <path key={`o${i}`} d={PIECES[k].d} transform={place(k, x, y, s, r, 1.1)} fill="none" stroke={BLUE} strokeWidth={2 / (s * 1.1)} strokeLinejoin="round" pathLength="1" style={A.draw(0.8 + i * 0.07, 1.8 + i * 0.07)} />
-        ))}
-        <g style={A.an("fade", 0.8, 1.2)}>
-          <circle r="16" fill={BLUE} opacity=".25"><animateMotion dur="5.5s" repeatCount="indefinite" path={lane} /></circle>
-          <circle r="6" fill={BLUE}><animateMotion dur="5.5s" repeatCount="indefinite" path={lane} /></circle>
-        </g>
-        <rect x="756" y="24" width="420" height="292" fill="#202426" />
-        <text x="780" y="62" fontSize="22" fontWeight="800" letterSpacing="3" fill="#cfd3d3" style={A.an("fade", 4.6, 5.0)}>MARKER REPORT</text>
-        {rep.map(([size, v], i) => {
-          const y = 84 + i * 34, t = 5.0 + i * 0.4;
-          return (
-            <g key={size}>
-              <g style={A.an("fade", t, t + 0.3)}>
-                <text x="780" y={y + 20} fontSize="22" fontWeight="800" fill="#fff">{size}</text>
-                <text x="1152" y={y + 20} fontSize="22" fontWeight="700" textAnchor="end" fill="#fff">{v}%</text>
-              </g>
-              <rect x="850" y={y + 6} width={(v / 100) * 230} height="14" rx="3" fill={BLUE} style={{ ...A.an("grow", t + 0.1, t + 0.9), transformBox: "fill-box", transformOrigin: "left center" }} />
-            </g>
-          );
-        })}
-        {["AI", "AI", "AI", "AI", "CSV"].map((label, i) => {
-          const t = 7.6 + i * 0.35, csv = label === "CSV";
-          return (
-            <g key={i} transform={`translate(${782 + i * 76} 254)`}>
-              <g style={A.fly(t, t + 0.6, 0, -30)}>
-                <rect width="52" height="56" rx="6" fill={csv ? "#f6f6f4" : INK} stroke={csv ? INK : "#6b7174"} strokeWidth="1.5" />
-                <text x="26" y="35" fontSize="17" fontWeight="800" textAnchor="middle" fill={csv ? INK : "#fff"}>{label}</text>
-                <g style={{ ...A.an("pop", t + 0.55, t + 0.95), transformBox: "fill-box", transformOrigin: "center" }}>
-                  <circle cx="48" cy="52" r="10" fill={BLUE} />
-                  <path d="M43 52 l3.5 3.6 l6.2 -7" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" />
-                </g>
-              </g>
-            </g>
-          );
-        })}
-      </>
-    ),
-    css: A.css()
-  };
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 7; i++) list.push(["front", 44 + i * 63, 62 + row * 76, 0.78, (i + row) % 2 ? 180 : 0]);
+  for (let row = 0; row < 2; row++) for (let i = 0; i < 11; i++) list.push(["sleeve", 44 + i * 40, 232 + row * 44, 0.66, i % 2 ? 180 : 0]);
+  return list;
+})();
+const REPORT = [["S", 78.9], ["M", 76.9], ["L", 81.2], ["XL", 79.4], ["2XL", 77.8]];
+function scene4(g, t) {
+  artboard(g);
+  g.save(); g.fillStyle = "#fff"; g.fillRect(34, 34, 472, 382); g.strokeStyle = LINE; g.lineWidth = 1.5; g.strokeRect(34, 34, 472, 382); g.restore();
+  text(g, "MARKER · SIZE M", 46, 52, 12, 700, GRAY, "left", 1.6);
+  OUT.forEach(([k, x, y, s, r]) => piece(g, k, x, y + 6, s, r));
+  OUT.forEach(([k, x, y, s, r], i) => {
+    const a = easeOut(seg(t, 0.6 + i * 0.07, 1.4 + i * 0.07));
+    if (a > 0) piece(g, k, x, y + 6, s, r, { fill: false, stroke: CY, lw: 2.2, grow: 1.05, alpha: a });
+  });
+  // report panel
+  g.save(); g.fillStyle = "#202426"; rrect(g, 522, 34, 244, 382, 12); g.fill(); g.restore();
+  g.save(); g.globalAlpha *= easeOut(seg(t, 3.6, 4.0));
+  text(g, "MARKER REPORT", 542, 66, 15, 800, "#cfd3d3", "left", 2);
+  g.restore();
+  REPORT.forEach(([size, v], i) => {
+    const t0 = 4.0 + i * 0.35, a = easeOut(seg(t, t0, t0 + 0.4)), y = 92 + i * 42;
+    if (a <= 0) return;
+    g.save(); g.globalAlpha *= a;
+    text(g, size, 542, y + 22, 17, 800, "#fff", "left");
+    g.fillStyle = "#3a4043"; rrect(g, 590, y + 10, 92, 10, 5); g.fill();
+    g.fillStyle = CY; rrect(g, 590, y + 10, Math.max(10, 92 * (v / 100) * easeOut(seg(t, t0 + 0.1, t0 + 0.9))), 10, 5); g.fill();
+    text(g, `${v}%`, 748, y + 22, 16, 700, "#fff", "right");
+    g.restore();
+  });
+  ["AI", "AI", "AI", "AI", "CSV"].forEach((label, i) => {
+    const t0 = 6.6 + i * 0.3, a = easeOut(seg(t, t0, t0 + 0.5)), csv = label === "CSV";
+    if (a <= 0) return;
+    const x = 540 + i * 43, y = 340 - 12 * (1 - a);
+    g.save(); g.globalAlpha *= a;
+    g.fillStyle = csv ? PAPER : INK; g.strokeStyle = csv ? INK : "#6b7174"; g.lineWidth = 1.2;
+    rrect(g, x, y, 37, 46, 5); g.fill(); g.stroke();
+    text(g, label, x + 18, y + 28, 12, 800, csv ? INK : "#fff", "center");
+    g.fillStyle = CY; g.beginPath(); g.arc(x + 32, y + 42, 8, 0, 7); g.fill();
+    g.strokeStyle = "#fff"; g.lineWidth = 2; g.lineCap = "round"; g.beginPath(); g.moveTo(x + 28, y + 42); g.lineTo(x + 31, y + 45); g.lineTo(x + 36, y + 39); g.stroke();
+    g.restore();
+  });
 }
 
 const STEPS = [
-  ["01", "Load your pattern and sizes", "Open the pattern file in Illustrator and set the quantity for each size from your order sheet.", ScenePattern],
-  ["02", "Scan the design", "Nova Nesting detects every pattern piece and design silhouette, then matches them size by size.", SceneScan],
-  ["03", "Nest on the fabric width", "Pieces are packed tightly across the fabric width, with the efficiency shown for the marker.", SceneNest],
-  ["04", "Export marker files and report", "Get one marker file per size and a CSV report. Laser strokes are optional.", SceneOutput]
+  ["01", "Load your pattern and sizes", "Open the pattern file in Illustrator and set the quantity for each size from your order sheet.", scene1, 9],
+  ["02", "Scan the design", "Nova Nesting detects every pattern piece and design silhouette, then matches them size by size.", scene2, 9],
+  ["03", "Nest on the fabric width", "Pieces are packed tightly across the fabric width, with the efficiency shown for the marker.", scene3, 11],
+  ["04", "Export marker files and report", "Get one marker file per size and a CSV report. Laser strokes are optional.", scene4, 10]
 ];
 
-const BASE_CSS = `
-.nf{width:min(1480px,calc(100% - 64px));margin:0 auto;padding:60px 0 30px;display:grid;gap:30px}
-.nf-panel{border:1px solid #2a2f31;border-radius:22px;background:#121516;overflow:hidden}
-.nf-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;padding:26px 30px 22px;background:linear-gradient(110deg,#17202b 0%,#131718 55%)}
-.nf-head h3{margin:10px 0 0;font-size:clamp(26px,3vw,38px);line-height:1.08;letter-spacing:-1.2px;color:#f2f2ef}
-.nf-chip{display:inline-block;padding:5px 11px;border:1px solid #2b6aa8;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:1.6px;color:#6db8ff;background:#0f2234}
-.nf-head p{margin:0;max-width:430px;font-size:14px;line-height:1.65;color:#a3abae}
-.nf-stage{display:block;width:calc(100% - 32px);height:auto;margin:0 16px 16px;border-radius:14px;background:${PAPER}}
-.nf-note{margin:2px 0 0;font-size:11px;color:#6f777a}
-.nf-panel[data-paused="true"] *{animation-play-state:paused!important}
-@media(max-width:1100px){.nf{width:min(760px,calc(100% - 32px))}.nf-head{flex-direction:column;align-items:flex-start;gap:12px;padding:20px 20px 16px}.nf-head p{max-width:none}}
+function Stage({ scene, L, label }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const cv = ref.current;
+    if (!cv) return;
+    const g = cv.getContext("2d");
+    let raf = 0, visible = false, start = performance.now();
+    const fit = () => {
+      const dpr = Math.min(2, window.devicePixelRatio || 1), cw = cv.clientWidth || W;
+      cv.width = Math.round(cw * dpr); cv.height = Math.round((cw * H / W) * dpr);
+    };
+    const frame = (now) => {
+      raf = 0;
+      if (!visible) return;
+      const t = ((now - start) / 1000) % L;
+      const k = cv.width / W;
+      g.setTransform(k, 0, 0, k, 0, 0);
+      g.clearRect(0, 0, W, H);
+      g.fillStyle = "#101416"; g.fillRect(0, 0, W, H);
+      g.save();
+      g.globalAlpha = seg(t, 0, 0.35) * (1 - seg(t, L - 0.45, L));
+      scene(g, t);
+      g.restore();
+      raf = requestAnimationFrame(frame);
+    };
+    const go = () => { if (!raf && visible) raf = requestAnimationFrame(frame); };
+    fit();
+    const ro = new ResizeObserver(() => { fit(); go(); });
+    ro.observe(cv);
+    const io = new IntersectionObserver((es) => { visible = es[0].isIntersecting; if (visible) go(); }, { rootMargin: "120px" });
+    io.observe(cv);
+    return () => { ro.disconnect(); io.disconnect(); cancelAnimationFrame(raf); };
+  }, [scene, L]);
+  return <canvas ref={ref} className="nf-stage" role="img" aria-label={label} />;
+}
+
+const CSS = `
+.nf{width:min(1240px,calc(100% - 64px));margin:0 auto;padding:56px 0 30px}
+.nf-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.nf-card{border:1px solid #2a2f31;border-radius:22px;background:#121516;overflow:hidden;display:flex;flex-direction:column}
+.nf-head{padding:22px 24px 16px}
+.nf-chip{display:inline-block;padding:5px 11px;border:1px solid #1d6f93;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:1.4px;color:#5fd0ff;background:#0d2230}
+.nf-head h3{margin:12px 0 6px;font-size:clamp(22px,2.2vw,28px);line-height:1.12;letter-spacing:-.8px;color:#f2f2ef}
+.nf-head p{margin:0;font-size:14px;line-height:1.6;color:#a3abae}
+.nf-stage{display:block;width:calc(100% - 24px);aspect-ratio:16/9;height:auto;margin:auto 12px 12px;border-radius:14px;background:#101416}
+.nf-note{margin:16px 0 0;font-size:12px;color:#8a9294}
+@media(max-width:900px){.nf{width:calc(100% - 32px)}.nf-grid{grid-template-columns:1fr}}
 `;
 
 export default function NestingFlow() {
-  const ref = useRef(null);
-  const scenes = STEPS.map(([, , , Scene]) => Scene());
-  const css = BASE_CSS + scenes.map((s) => s.css).join("");
-
-  // pause the loops of panels that are scrolled out of view
-  useEffect(() => {
-    const root = ref.current;
-    if (!root || typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver((entries) => entries.forEach((e) => { e.target.dataset.paused = e.isIntersecting ? "false" : "true"; }), { rootMargin: "160px" });
-    root.querySelectorAll(".nf-panel").forEach((p) => io.observe(p));
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <section className="nf" ref={ref} aria-label="Nova Nesting flow: pattern and sizes, scan, nest, export">
-      <style>{css}</style>
-      {STEPS.map(([num, title, text], i) => (
-        <article className="nf-panel" key={num}>
-          <header className="nf-head">
-            <div><span className="nf-chip">STEP {num}</span><h3>{title}</h3></div>
-            <p>{text}</p>
-          </header>
-          <svg className="nf-stage" viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${title}. ${text}`} focusable="false">
-            <g className={`nf-w${"abcd"[i]}`}>{scenes[i].jsx}</g>
-          </svg>
-        </article>
-      ))}
+    <section className="nf" aria-label="Nova Nesting flow: pattern and sizes, scan, nest, export">
+      <style>{CSS}</style>
+      <div className="nf-grid">
+        {STEPS.map(([num, title, copy, scene, L]) => (
+          <article className="nf-card" key={num}>
+            <header className="nf-head">
+              <span className="nf-chip">STEP {num}</span>
+              <h3>{title}</h3>
+              <p>{copy}</p>
+            </header>
+            <Stage scene={scene} L={L} label={`${title}. ${copy}`} />
+          </article>
+        ))}
+      </div>
       <p className="nf-note">Illustration of the workflow shown in the video. Sizes, quantities and efficiency are sample figures.</p>
     </section>
   );
