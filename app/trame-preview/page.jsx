@@ -199,8 +199,8 @@ export default function TramePreviewPage() {
         <p className="trame-plan-text">{p.text}</p>
         <ul>{p.features.map(f => <li key={f}><Check size={14}/>{f}</li>)}</ul>
         {p.priceId
-          ? <button className="trame-cta" onClick={() => buy(p.priceId)}>Buy {p.name} <ArrowRight size={15}/></button>
-          : <a className="trame-cta" href="/trame/NOVA-NESTING-TRAME-SET_UP.zip" download>Get the 7-day trial <ArrowRight size={15}/></a>}
+          ? <button className="trame-cta" onClick={() => buy(p.priceId)}>Purchase <ArrowRight size={15}/></button>
+          : <a className="trame-cta" href="/trame/NOVA-NESTING-TRAME-SET_UP.zip" download>Free Trial <ArrowRight size={15}/></a>}
       </article>)}</div>
       {notice && <p className="trame-notice">{notice}</p>}
       <p className="trame-note">After payment, your license key is emailed to you. Paste it into the NOVA Trame panel in Photoshop to activate. The 7-day trial starts from inside the plugin — no payment needed.</p>
