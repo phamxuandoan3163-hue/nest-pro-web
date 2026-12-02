@@ -3,10 +3,8 @@ import JsonLd from "../../../../json-ld";
 
 const ARTICLES = {
   "nest-pro": {
-    "getting-started": ["Getting Started with Nova Nesting in Illustrator","Prepare the artboard, set the 2 cm matching tolerance, choose whether to use Laser Cut and review the result before you save."],
-    "how-silhouette-matching-works": ["How Silhouette Matching Works in Nova Nesting", "How Nova Nesting pairs designs with pattern pieces: geometry filters, shape fingerprints, perimeter comparison and 0°/180° orientation."],
-    "nesting-workflow": ["Nova Nesting Workflow: Scan, Pair, Nest, Check and Export", "Follow the five steps in the Nova Nesting panel: scan each size, pair sizes, nest with Sparrow, check the markers and export .ai files with a CSV report."],
-    "laser-stroke-output": ["Set Inside and Outside Laser Strokes in Illustrator", "Enable Laser Cut, set inside and outside stroke widths and colors, and manage the LASER CUT layer before you send the file to cut."]
+    "getting-started": ["Getting Started with Nova Nesting in Illustrator","Install the Nova Nesting panel, activate your license or the free trial, and run your first marker in Illustrator."],
+    "nesting-workflow": ["Nova Nesting Workflow: Scan, Pair, Nest, Check and Export", "Follow the five steps in the Nova Nesting panel: scan each size, pair sizes, nest with Sparrow, check the markers and export .ai files with a CSV report."]
   },
   "sticker-layout": {
     "sticker-layout-overview": ["Sticker Layout overview", "A first look at sheet setup, object sizing, spacing and cut-margin planning."]

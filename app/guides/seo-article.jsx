@@ -9,9 +9,7 @@ const names = {
   "/trame-preview#effects": "View 24 halftone examples",
   "/trame-preview/guide": "NOVA Trame usage guide",
   "/tools/nest-pro/articles/getting-started": "Getting started with Nova Nesting",
-  "/tools/nest-pro/articles/how-silhouette-matching-works": "How silhouette matching works",
-  "/tools/nest-pro/articles/nesting-workflow": "Nesting and Laser Cut workflow",
-  "/tools/nest-pro/articles/laser-stroke-output": "Inside and outside laser strokes",
+  "/tools/nest-pro/articles/nesting-workflow": "Nova Nesting workflow: scan to export",
   ...Object.fromEntries(SEO_ARTICLES.map(a => ["/guides/" + a.slug, a.title]))
 };
 export function ArticleLinks({ article }) {

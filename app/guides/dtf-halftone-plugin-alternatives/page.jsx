@@ -56,7 +56,7 @@ export default function Comparison() {
       <p>NOVA Trame offers separate modes for black and white shirts, with adjustable white underbase choke in black-shirt mode. Choose from dot, line, shape, pattern, grunge, vintage and color styles, check the live preview at actual print size, then apply the effect and export a transparent PNG for your RIP workflow.</p>
       <h2>Test the effect before printing</h2>
       <p>Explore the effect gallery, compare the black and white shirt examples, and use the seven-day free trial with your own artwork. Review fine detail, transparency and the printer's minimum reproducible dot size before production.</p>
-      <ArticleSections article={SEO_ARTICLES[5]}/>
+      <ArticleSections article={SEO_ARTICLES.find((a) => a.slug === "dtf-halftone-plugin-alternatives")}/>
       <div className="guides-hero-actions"><a className="button dark" href="/trame-preview">Explore NOVA Trame effects</a><a className="button outline" href="/trame-preview/guide">Read the usage guide</a></div>
     </article>
     <footer className="footer shell"><a href="/">Nova Nesting</a><nav className="footer-legal" aria-label="Footer"><a href="/tools/nest-pro">Nova Nesting</a><a href="/trame-preview">NOVA Trame</a><a href="/guides">Guides</a><a href="/policies#terms">Terms</a><a href="/policies#refunds">Refunds</a><a href="/policies#license">License</a><a href="/policies#privacy">Privacy</a><a href="/support">Support</a></nav><a href="/">All tools</a></footer>

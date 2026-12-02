@@ -7,7 +7,7 @@ export const NEST_SCHEMA = {
       name: "Nova Marker Making and Nesting",
       applicationCategory: "DesignApplication",
       operatingSystem: "Windows, macOS",
-      description: "Match apparel pattern pieces to artwork, align designs in place at 0° or 180° and add optional laser cut strokes in Adobe Illustrator.",
+      description: "Scan each size, pair sizes into the fewest markers, nest each marker on your fabric width and export marker .ai files with a CSV report in Adobe Illustrator.",
       url: SITE + "/tools/nest-pro",
       publisher: { "@id": SITE + "/#org" },
       offers: [

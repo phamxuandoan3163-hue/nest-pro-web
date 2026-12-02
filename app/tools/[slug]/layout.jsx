@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 const PRODUCTS = {
   "nest-pro": {
     title: "Illustrator Marker Making & Nesting Tool",
-    description: "Match apparel pattern pieces to your artwork, align designs in place at 0° or 180° and add optional laser cut strokes in Adobe Illustrator. 7-day free trial."
+    description: "Scan each size, pair sizes into the fewest markers, nest on your fabric width and export marker .ai files with a CSV report in Illustrator. 7-day free trial."
   },
   "sticker-layout": {
     soon: true,

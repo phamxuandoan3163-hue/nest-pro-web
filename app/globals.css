@@ -1648,3 +1648,28 @@ body{
 .product-card ul{margin-bottom:28px}
 .product-card .card-action{margin-top:auto}
 @media(min-width:901px){.footer{grid-template-columns:auto minmax(0,1fr) auto!important;gap:24px!important}.footer-legal{justify-content:center!important}}
+
+/* Mobile menu: only shown where the header links are hidden */
+.mm{display:none}
+@media(max-width:950px){
+  .mm{display:block}
+  .mm-btn{position:fixed;top:14px;right:14px;z-index:2000;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;border:1px solid #2e3537;background:rgba(16,20,22,.92);color:#f2f2ef;cursor:pointer;backdrop-filter:blur(6px)}
+  .mm-panel{position:fixed;top:66px;right:14px;left:14px;z-index:1999;display:grid;gap:2px;padding:10px;border:1px solid #2e3537;border-radius:16px;background:rgba(16,20,22,.98);box-shadow:0 18px 50px rgba(0,0,0,.55)}
+  .mm-panel a{display:block;padding:13px 14px;border-radius:10px;font-size:16px;font-weight:600;color:#e8eae8}
+  .mm-panel a:hover{background:#1b2123}
+  .mm-panel a.mm-cta{margin-top:6px;text-align:center;background:#f2f2ef;color:#111415}
+}
+
+/* Home hero: product picture instead of the jersey render */
+.hero-product{text-decoration:none}
+.directory-hero-visual.hero-product img{width:min(100%,700px);max-width:100%;aspect-ratio:auto;object-fit:cover;border-radius:16px;border:1px solid #2a3031;filter:none;box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.hero-play{position:absolute;left:18px;bottom:18px;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;background:#f2f2ef;color:#111415;font-size:14px;font-weight:700}
+.hero-product:hover .hero-play{background:#fff}
+
+.hero-frame{position:relative;display:block;width:min(100%,700px)}
+.directory-hero-visual.hero-product img{width:100%}
+.hero-play{left:16px;bottom:16px}
+/* keep the trial buttons near the top of the first screen */
+.hero-tagline{font-size:clamp(40px,4.6vw,62px);letter-spacing:-2.4px;margin:0 0 18px}
+.directory-hero h1.hero-h1-seo{margin-bottom:14px}
+@media(max-width:600px){.hero-tagline{font-size:42px;letter-spacing:-1.8px}}

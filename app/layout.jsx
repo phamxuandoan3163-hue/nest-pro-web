@@ -2,6 +2,7 @@ import "./globals.css";
 import ActiveNavMarker from "./active-nav-marker";
 import CookieConsent from "./cookie-consent";
 import SiteTracker from "./site-tracker";
+import MobileMenu from "./mobile-menu";
 import JsonLd from "./json-ld";
 
 const SITE = "https://www.ainovanesting.pro";
@@ -45,5 +46,5 @@ export const metadata = {
 };
 
 export default function RootLayout({ children }) {
-  return <html lang="en"><body><JsonLd data={SITE_SCHEMA} /><a className="skip-link" href="#main-content">Skip to main content</a><div id="main-content">{children}</div><ActiveNavMarker /><CookieConsent /><SiteTracker /></body></html>;
+  return <html lang="en"><body><JsonLd data={SITE_SCHEMA} /><a className="skip-link" href="#main-content">Skip to main content</a><div id="main-content">{children}</div><ActiveNavMarker /><MobileMenu /><CookieConsent /><SiteTracker /></body></html>;
 }

@@ -107,6 +107,27 @@ export default function CookieConsent() {
     transition: "transform 120ms ease, background 120ms ease",
   };
 
+  // Compact bar: it sits at the bottom edge and never covers the page heading or the main buttons.
+  if (!settingsOpen) {
+    return (
+      <div
+        role="dialog"
+        aria-modal="false"
+        aria-label="Cookie notice"
+        style={{ position: "fixed", zIndex: 9999, left: 12, right: 12, bottom: 12, maxWidth: 880, margin: "0 auto", background: "#141819", color: "#f2f2ef", border: "1px solid #303637", borderRadius: 16, boxShadow: "0 12px 40px rgba(0,0,0,.45)", padding: "12px 14px", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px 14px" }}
+      >
+        <p style={{ margin: 0, flex: "1 1 260px", fontSize: 12.5, lineHeight: 1.5, color: "#b4bbba" }}>
+          We use essential storage to keep this site working. With your permission, optional cookies help us understand site usage.
+        </p>
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flex: "0 0 auto", flexWrap: "wrap" }}>
+          <button type="button" onClick={() => setSettingsOpen(true)} style={{ border: 0, background: "transparent", color: "#a7adad", fontSize: 12.5, textDecoration: "underline", cursor: "pointer", padding: "6px 4px" }}>Customize</button>
+          <button type="button" onClick={() => saveConsent(initialPreferences, "rejected")} style={{ ...buttonBase, minHeight: 36, border: "1px solid #454c4d", background: "transparent", color: "#f2f2ef" }}>Reject optional</button>
+          <button type="button" onClick={() => saveConsent({ necessary: true, analytics: true, marketing: true }, "accepted")} style={{ ...buttonBase, minHeight: 36, border: 0, background: "#f2f2ef", color: "#111415" }}>Accept all</button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div
       role="dialog"

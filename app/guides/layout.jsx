@@ -1,6 +1,6 @@
 export const metadata = {
   title: "Nova Nesting and NOVA Trame Guides",
-  description: "Step-by-step guides: prepare your Illustrator file, match designs to patterns, set laser cut strokes, and install and use NOVA Trame in Photoshop.",
+  description: "Step-by-step guides: scan sizes, pair them, nest on the fabric width and export markers in Illustrator, and install and use NOVA Trame in Photoshop.",
   alternates: { canonical: "/guides" },
   openGraph: {
     title: "Nova Nesting and NOVA Trame Guides",

@@ -7,7 +7,12 @@ module.exports = {
   // Permanent redirects keep old links and search results working after a URL is renamed.
   async redirects() {
     return [
-      { source: "/tools/nest-pro/articles/scan-modes", destination: "/tools/nest-pro/articles/how-silhouette-matching-works", permanent: true },
+      // Articles that described the old matching and laser workflow now point to the current workflow guide.
+      { source: "/tools/nest-pro/articles/scan-modes", destination: "/tools/nest-pro/articles/nesting-workflow", permanent: true },
+      { source: "/tools/nest-pro/articles/how-silhouette-matching-works", destination: "/tools/nest-pro/articles/nesting-workflow", permanent: true },
+      { source: "/tools/nest-pro/articles/laser-stroke-output", destination: "/tools/nest-pro/articles/nesting-workflow", permanent: true },
+      { source: "/guides/jersey-artwork-placement", destination: "/guides/marker-making-and-nesting-illustrator", permanent: true },
+      { source: "/guides/apparel-laser-cut-preparation", destination: "/guides/marker-making-and-nesting-illustrator", permanent: true },
       { source: "/license", destination: "/tools/nest-pro#licensing", permanent: true }
     ];
   },

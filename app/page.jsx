@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { ArrowRight, BadgeCheck, BookOpen, Check, ClipboardCheck, FileText, Grid3x3, Layers3, Move, RotateCw, Ruler, ScanLine, Scissors, ShieldCheck, Shirt, Sparkles, Workflow, Zap } from "lucide-react";
+import { ArrowRight, BadgeCheck, BookOpen, Check, ClipboardCheck, FileText, Grid3x3, Layers3, Move, RotateCw, Ruler, ScanLine, Scissors, ShieldCheck, Shirt, Sparkles, Workflow, Zap, Download, Play } from "lucide-react";
 import { defaultContent } from "./content";
 
 const STORAGE="nestpro-cms-v1";
 const TABS=["tools","features","workflow","resources"];
 function renameBrand(value){if(typeof value==="string")return value.replace(/NEST-PRO/g,"NOVA NESTING").replace(/Nest-Pro/g,"Nova Nesting").replace(/Nest Pro/g,"Nova Nesting");if(Array.isArray(value))return value.map(renameBrand);if(value&&typeof value==="object")return Object.fromEntries(Object.entries(value).map(([key,item])=>[key,renameBrand(item)]));return value;}
-const SLUGS={"Nova Marker Making and Nesting":"nest-pro","Nova Nesting V2.5 + Laser Cut":"nest-pro","Nova Nesting V2.0":"nest-pro","Sticker Layout":"sticker-layout","Production Tools":"production-tools"};
+const SLUGS={"Nova Marker Making and Nesting":"nest-pro","Nova Nesting V2.0":"nest-pro","Sticker Layout":"sticker-layout","Production Tools":"production-tools"};
 
 /* ---------------------------------------------------------------------------
    Copy for the home page tabs. Every claim below comes from the product pages,
@@ -16,12 +16,12 @@ const SLUGS={"Nova Marker Making and Nesting":"nest-pro","Nova Nesting V2.5 + La
 
 // Features tab: Nova Nesting (Adobe Illustrator).
 const NESTING_FEATURES=[
-  [ScanLine,"MATCH","Finds the right pattern for each design","Compares size, proportions, area and outline shape for every design against the pattern pieces on your artboard, so you don’t pair them by eye."],
-  [Move,"ALIGN","Aligns your artwork in place","Moves the artwork you already have so its center sits on the pattern’s center. The design is moved, not copied."],
-  [RotateCw,"ORIENT","Handles 0° and 180°","Keeps a design as it is, or turns it exactly 180° when its shape fits the pattern better that way."],
-  [Layers3,"NO DOUBLES","Never uses a piece twice","Each pattern piece is marked as used during a run, so two designs can’t be matched to the same one."],
-  [Scissors,"LASER CUT","Laser strokes when you need them","Optional. Turn on Laser Cut for inside and outside strokes with your own widths and colors, on a dedicated LASER CUT layer. It is off by default."],
-  [ClipboardCheck,"SUMMARY","Tells you what to check","A summary reports placed designs, failures and stroke counts, so you know where to look before production."]
+  [ScanLine,"SCAN","Scans each size and keeps the design","Select the pieces of a size and scan them. The design is saved in the Nova Nest library, so you can close the pattern file afterwards."],
+  [Layers3,"PAIR","Pairs sizes into the fewest markers","Enter the quantity per size and the panel looks for the pairing with the fewest markers and the highest efficiency. You can edit the pairs by hand."],
+  [Move,"NEST","Nests across the fabric width","The Sparrow engine nests each marker in parallel and shows its length, its efficiency and the fabric consumption per garment."],
+  [ClipboardCheck,"CHECK","Checks before you export","Piece count, gaps and marker scale are checked, and every piece must still carry the design that was scanned. Errors stop the export."],
+  [FileText,"EXPORT","Exports marker files and a report","Marker .ai files, with one layer per size, plus a CSV report of the fabric consumption."],
+  [BookOpen,"LANGUAGES","English, Vietnamese, Thai and Spanish","Switch the whole panel, the log and the CSV report between four languages."]
 ];
 // Features tab: NOVA Trame (Adobe Photoshop).
 const TRAME_FEATURES=[
@@ -31,9 +31,9 @@ const TRAME_FEATURES=[
 ];
 // Features tab: what makes the tools safe to rely on.
 const TRUST=[
-  [ShieldCheck,"You stay in control","Nova Nesting never saves or exports on its own. Review the placement, then save the file yourself."],
+  [ShieldCheck,"You stay in control","The markers open in Illustrator for you to review and edit. Nothing is exported until you choose a folder."],
   [BadgeCheck,"Try it on your own files","Both tools start with a 7-day free trial, so you can judge them on real patterns and artwork."],
-  [BookOpen,"Written guides for every step","Setup, matching and laser output are explained step by step, with every default spelled out."],
+  [BookOpen,"Written guides for every step","Setup, scanning, pairing, nesting and export are explained step by step."],
   [FileText,"Prices and terms up front","License periods, computer limits and prices are on one page, with public terms and a refund policy."]
 ];
 // Workflow tab.
@@ -51,10 +51,8 @@ const TRAME_STEPS=[
 ];
 // Resources tab.
 const GUIDES=[
-  {href:"/tools/nest-pro/articles/getting-started",tag:"START HERE",kind:"GUIDE",title:"Getting Started with Nova Nesting in Illustrator",text:"Prepare an Illustrator file, set tolerance, decide whether to use Laser Cut, and review the output."},
-  {href:"/tools/nest-pro/articles/how-silhouette-matching-works",tag:"MATCHING",kind:"GUIDE",title:"How Silhouette Matching Works in Nova Nesting",text:"Understand the main matching concepts and what to check if a design is paired with the wrong pattern."},
+  {href:"/tools/nest-pro/articles/getting-started",tag:"START HERE",kind:"GUIDE",title:"Getting Started with Nova Nesting in Illustrator",text:"Install the panel, activate your license or the free trial, and run your first marker."},
   {href:"/tools/nest-pro/articles/nesting-workflow",tag:"WORKFLOW",kind:"GUIDE",title:"Nova Nesting Workflow: Scan, Pair, Nest, Check and Export",text:"From scanning each size and pairing sizes to nesting, checking and exporting the marker files with a CSV report."},
-  {href:"/tools/nest-pro/articles/laser-stroke-output",tag:"LASER CUT",kind:"GUIDE",title:"Set Inside and Outside Laser Strokes in Illustrator",text:"Choose stroke widths and colors, manage the LASER CUT layer, and review the paths before cutting."},
   {href:"/trame-preview/install",tag:"INSTALLATION",kind:"GUIDE",title:"How to install NOVA Trame",text:"Install the plugin on Windows or macOS, without Creative Cloud."},
   {href:"/trame-preview/guide",tag:"USAGE",kind:"GUIDE",title:"How to use NOVA Trame",text:"From artwork to a RIP-ready file: shirt color, styles, preview and export."}
 ];
@@ -62,7 +60,7 @@ const GUIDES=[
 function Brand(){return <a href="/" className="brand brand-mark-link" aria-label="Nova Nesting home" title="Nova Nesting"><img src="/media/nova-nesting-logo.webp" className="brand-mark-img" alt="NOVA NESTING AI logo" width={120} height={100}/></a>}
 function Nav(){return <header className="nav-wrap"><nav className="nav shell"><Brand/><div className="nav-links"><a href="#tools">Tools</a><a href="#features">Features</a><a href="/trame-preview">NOVA Trame</a><a href="#resources">Resources</a><a href="/guides">Guides</a></div></nav></header>}
 function ProductCard({p,index}){const slug=SLUGS[p.name]||"production-tools";const hi=index===0||!!p.available;const card=<><div className="product-card-top"><div className="product-tag-stack" style={{display:"flex",flexDirection:"column",alignItems:"flex-start",gap:8}}><span className={hi?"product-status-active":""}>{p.tag}</span>{p.platform&&<small className="product-platform" style={{fontSize:13,fontWeight:600,color:"#4b5254"}}>{p.platform}</small>}</div><div className={"product-icon "+(hi?"product-icon-active":"")}>{hi?<Zap size={18}/>:<Sparkles size={18}/>}</div></div><h3>{p.name}</h3><p>{p.description}</p><ul>{p.features.slice(0,4).map(x=><li key={x}><Check size={13}/>{x}</li>)}</ul></>;if(p.href)return <a href={p.href} className={"product-card"+(hi?" product-primary":"")} aria-label={"Open "+p.name}>{card}<span className="card-action">{p.cta||"Explore"} <ArrowRight size={14}/></span></a>;return index===0?<a href={"/tools/"+slug} className="product-card product-primary" aria-label={"Open "+p.name}>{card}<span className="card-action">Explore features <ArrowRight size={14}/></span></a>:<article className="product-card">{card}</article>}
-function JerseyCollectionVisual(){return <div className="directory-hero-visual"><img src="/media/hero-jersey-collection.webp" srcSet="/media/hero-jersey-collection-800.webp 800w, /media/hero-jersey-collection.webp 1600w" sizes="(max-width: 950px) 100vw, 50vw" alt="Photorealistic 3D jersey collection showing five coordinated colorways from the front and back" width={1600} height={800} fetchPriority="high" decoding="async"/></div>}
+function ProductHeroVisual(){return <a href="#product-video" className="directory-hero-visual hero-product" aria-label="Watch the Nova Nesting tutorial video"><span className="hero-frame"><img src="/media/nova-nesting-tutorial-poster.webp" alt="The Nova Nesting panel open in Adobe Illustrator, next to the pattern pieces to scan" width={1280} height={699} fetchPriority="high" decoding="async"/><span className="hero-play"><Play size={16}/> Watch the 2:45 tutorial</span></span></a>}
 
 // Section heading used by the Features, Workflow and Resources tabs.
 function Head({eyebrow,title,children}){return <div className="landing-section-heading"><div><p className="eyebrow">{eyebrow}</p><h2>{title}</h2></div><div>{children}</div></div>}
@@ -160,11 +158,12 @@ function Home(){
         <p className="eyebrow">PRODUCTION SOFTWARE FOR ADOBE ILLUSTRATOR AND PHOTOSHOP</p>
         <h1 className="hero-h1-seo">Apparel nesting and DTF halftone tools for Illustrator and Photoshop</h1>
         <p className="hero-tagline">Less manual work.<br/><em>Full control.</em></p>
-        <p className="directory-lead">Nova Nesting matches each design to its pattern piece in Illustrator and aligns it in place. NOVA Trame turns artwork into DTF-ready halftones in Photoshop. Try either one free for 7 days, on your own files.</p>
-        <div className="directory-actions"><a className="button dark" href="#tools">Explore tools <ArrowRight size={16}/></a><a className="button outline" href="#workflow"><Workflow size={15}/> See the workflow</a></div>
+        <p className="directory-lead">Nova Nesting makes your markers in Illustrator: scan each size, pair sizes, nest on the fabric width and export the files. NOVA Trame turns artwork into DTF-ready halftones in Photoshop. Try either one free for 7 days, on your own files.</p>
+        <div className="directory-actions"><a className="button dark" href="/nest-pro/NOVA-NESTING-AI-Setup_v2.6.16.zip" download><Download size={16}/> Free trial for Illustrator</a><a className="button outline" href="/trame/NOVA-NESTING-TRAME-SET_UP.zip" download><Download size={15}/> Free trial for Photoshop</a></div>
+        <p style={{margin:"16px 0 0",fontSize:14,color:"#9a9f9f"}}><a href="#tools" style={{textDecoration:"underline",textUnderlineOffset:3}}>Explore tools</a> &nbsp;·&nbsp; <a href="#workflow" style={{textDecoration:"underline",textUnderlineOffset:3}}>See the workflow</a></p>
         <ul style={{display:"flex",flexWrap:"wrap",gap:"8px 22px",listStyle:"none",padding:0,margin:"26px 0 0",fontSize:12,color:"#9a9f9f"}}>{["7-day free trial","Works on your own files","Email support"].map(t=><li key={t} style={{display:"flex",alignItems:"center",gap:7}}><Check size={14} color="#35d07f"/>{t}</li>)}</ul>
       </div>
-      <JerseyCollectionVisual/>
+      <ProductHeroVisual/>
     </section>
     <div id="panel" style={{scrollMarginTop:78}}>
       <div className="home-panel"><ToolsTab c={c}/></div>

@@ -2,23 +2,16 @@
 import NavLinks from "../nav-links";
 import { VIDEO_DEMOS } from "./video-demos";
 import { SEO_ARTICLES } from "./seo-articles";
-import { ArrowRight, BookOpen, ScanLine, Scissors, Workflow } from "lucide-react";
+import { ArrowRight, BookOpen, Workflow } from "lucide-react";
 
 const guides = [
   ...SEO_ARTICLES.filter(a => a.product === "nest" && !a.slug.endsWith("-alternatives")).map(a => ({category:"PRACTICAL GUIDE",title:a.title,description:a.description,href:"/guides/"+a.slug,icon:BookOpen})),
   {
     category: "START HERE",
     title: "Getting Started with Nova Nesting in Illustrator",
-    description: "Prepare an Illustrator file, set tolerance, decide whether to use Laser Cut, and review the output.",
+    description: "Install the panel, activate your license or the free trial, and run your first marker.",
     href: "/tools/nest-pro/articles/getting-started",
     icon: BookOpen
-  },
-  {
-    category: "MATCHING GUIDE",
-    title: "How Silhouette Matching Works in Nova Nesting",
-    description: "Understand the main matching concepts and what to check if a design is paired with the wrong pattern.",
-    href: "/tools/nest-pro/articles/how-silhouette-matching-works",
-    icon: ScanLine
   },
   {
     category: "WORKFLOW",
@@ -26,13 +19,6 @@ const guides = [
     description: "From scanning each size and pairing sizes to nesting, checking and exporting the marker files with a CSV report.",
     href: "/tools/nest-pro/articles/nesting-workflow",
     icon: Workflow
-  },
-  {
-    category: "LASER CUT",
-    title: "Set Inside and Outside Laser Strokes in Illustrator",
-    description: "Choose stroke widths and colors, manage the LASER CUT layer, and review generated paths safely.",
-    href: "/tools/nest-pro/articles/laser-stroke-output",
-    icon: Scissors
   }
 ];
 
@@ -44,7 +30,7 @@ const trameGuides = [
 
 const buyingGuides = [
   ...VIDEO_DEMOS.map(a=>({category:"VIDEO DEMO",title:a.name,description:a.description,href:"/guides/"+a.slug,icon:Workflow})),
-  { category: "BUYING GUIDE", title: "Illustrator nesting plugin alternatives for apparel", description: "Compare artwork placement, true-shape nesting and jersey production workflows.", href: "/guides/illustrator-nesting-alternatives", icon: BookOpen },
+  { category: "BUYING GUIDE", title: "Illustrator nesting plugin alternatives for apparel", description: "Compare marker making, true-shape nesting and jersey production workflows.", href: "/guides/illustrator-nesting-alternatives", icon: BookOpen },
   { category: "BUYING GUIDE", title: "DTF halftone Photoshop plugin alternatives", description: "Compare halftone tools for black and white shirt printing.", href: "/guides/dtf-halftone-plugin-alternatives", icon: BookOpen }
 ];
 
@@ -61,7 +47,7 @@ export default function GuidesPage() {
       <section className="guides-hero shell">
         <p className="eyebrow">HELP CENTER / TOOL GUIDES</p>
         <h1>Learn the tool.<br/><em>Use it with confidence.</em></h1>
-        <p className="guides-lead">Find practical guides for setting up your Illustrator file, running Nova Nesting, configuring optional Laser Cut output, and checking the result before production.</p>
+        <p className="guides-lead">Find practical guides for installing Nova Nesting, scanning your sizes, pairing and nesting markers, and checking the result before you export.</p>
         <div className="guides-hero-actions">
           <a className="button dark" href="/tools/nest-pro/articles/getting-started">Start with the basics <ArrowRight size={15}/></a>
           <a className="button outline" href="#guide-library"><BookOpen size={15}/> Browse all guides</a>
@@ -71,12 +57,12 @@ export default function GuidesPage() {
       <section className="guides-start shell">
         <div className="guides-section-head">
           <div><p className="eyebrow">RECOMMENDED ORDER</p><h2>Three steps to get going.</h2></div>
-          <p>Start with the setup guide, run the workflow in order, then use the laser guide only when your job needs laser output.</p>
+          <p>Start with the setup guide, then follow the workflow in order: scan, pair, nest, check and export.</p>
         </div>
         <div className="guides-steps">
-          <article className="guides-step"><span>01 / PREPARE</span><h3>Set up the source file</h3><p>Open the right Illustrator document and prepare the artboard and artwork before running.</p></article>
-          <article className="guides-step"><span>02 / RUN</span><h3>Follow the workflow</h3><p>Set the tolerance, run Nova Nesting, then check placement and the final document.</p></article>
-          <article className="guides-step"><span>03 / REVIEW</span><h3>Check before production</h3><p>Inspect the geometry and layer contents, then save the Illustrator file manually.</p></article>
+          <article className="guides-step"><span>01 / SET UP</span><h3>Install and scan</h3><p>Install the panel, activate it or start the trial, then scan the pieces of each size.</p></article>
+          <article className="guides-step"><span>02 / RUN</span><h3>Pair and nest</h3><p>Enter the quantity for each size, pair the sizes and nest the markers across your fabric width.</p></article>
+          <article className="guides-step"><span>03 / REVIEW</span><h3>Check and export</h3><p>Review the markers in Illustrator, read the Check summary, then export the files and the CSV report.</p></article>
         </div>
       </section>
 
@@ -135,7 +121,6 @@ export default function GuidesPage() {
             );
           })}
         </div>
-        <div className="guides-note"><b>Before running Laser Cut:</b> it is optional and starts OFF by default. When enabled, use a dedicated LASER CUT layer because the selected output layer is cleared before new stroke paths are generated.</div>
       </section>
 
       <section className="guides-footer-cta">

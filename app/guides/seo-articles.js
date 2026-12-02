@@ -2,87 +2,57 @@ export const SEO_ARTICLES = [
   {
     "slug": "illustrator-nesting-alternatives",
     "title": "Best Illustrator Plugins for Sublimation Printing: What to Compare",
-    "description": "Compare Illustrator plugins for sublimation printing by artwork placement, contour nesting, jersey orders and production checks.",
+    "description": "Compare Illustrator plugins for sublimation printing by marker making, contour nesting, jersey orders and production checks.",
     "sections": [
       [
         "What does your sublimation shop actually need?",
-        "A sportswear studio may spend time on several different tasks: arranging pattern pieces on a roll, matching artwork to an approved pattern, preparing player names and numbers, and generating cut paths. These jobs are related, but a tool that solves one does not necessarily solve the others."
+        "A sportswear studio may spend time on several different tasks: making markers for each size, arranging pattern pieces on a roll, preparing player names and numbers, and generating cut paths. These jobs are related, but a tool that solves one does not necessarily solve the others."
       ],
       [
         "Compare the actual workflow",
-        "When evaluating AI Nest-Pro or NestPlug, determine whether real-contour packing and material usage are the main requirements. When evaluating PatternFlow or Jersey Engine, check whether your team needs order data and jersey personalization. Nova Nesting focuses on matching existing artwork to prepared garment outlines in Illustrator, aligning the design at 0° or 180°, and optionally preparing laser strokes. This makes it suitable to evaluate when the marker is already prepared and artwork placement is the bottleneck."
+        "When evaluating AI Nest-Pro or NestPlug, determine whether real-contour packing and material usage are the main requirements. When evaluating PatternFlow or Jersey Engine, check whether your team needs order data and jersey personalization. Nova Nesting makes the marker itself in Illustrator: it scans the pattern pieces of each size, pairs the sizes, nests each marker and exports the files with a CSV report. Evaluate it when making markers from your approved sizes and quantities is the bottleneck."
       ],
       [
         "Run a fair trial",
-        "Use a representative order rather than a vendor's sample alone. Keep the artboard, garment pieces, tolerance and output requirements fixed. Record setup time, matching errors, manual corrections and whether the final artwork remains editable. For a material packing comparison, measure fabric length separately; artwork placement time and fabric utilization are different metrics."
+        "Use a representative order rather than a vendor's sample alone. Keep the pieces, sizes, quantities, fabric width and gaps fixed. Record setup time, manual corrections, and the marker length and efficiency that each tool reports for the same order."
       ],
       [
         "Choose according to the bottleneck",
-        "If your primary problem is placing existing jersey graphics inside production outlines, start with the Nova Nesting trial and its getting-started guide. If you need a full pattern-grade or roll-optimization system, evaluate a specialist tool for that requirement."
+        "If your main task is making markers from your approved sizes inside Illustrator, start with the Nova Nesting trial and its getting-started guide. If you need pattern grading, order data or jersey personalization, evaluate a specialist tool for that requirement."
       ]
     ],
     "links": [
       "/tools/nest-pro",
       "/tools/nest-pro/articles/getting-started",
-      "/guides/jersey-artwork-placement",
-      "/guides/marker-making-and-nesting-illustrator"
-    ],
-    "product": "nest"
-  },
-  {
-    "slug": "jersey-artwork-placement",
-    "title": "How to Place Jersey Artwork in Adobe Illustrator",
-    "description": "Prepare jersey artwork, match it to garment pattern outlines and inspect alignment before production.",
-    "sections": [
-      [
-        "Prepare a consistent source file",
-        "A jersey order often contains front, back and sleeve graphics at multiple sizes. Start with approved pattern outlines and keep a backup of the original Illustrator file. Separate the production artboard from candidate artwork so the matching tool can distinguish the intended destination pieces from the source graphics."
-      ],
-      [
-        "Match the silhouettes",
-        "In Nova Nesting, use the documented source preparation and tolerance settings. Review the pattern scan and matching result instead of relying on the appearance of the bounding box alone. A front panel and back panel can share similar dimensions while having different neckline shapes."
-      ],
-      [
-        "Check orientation and placement",
-        "Confirm that each design belongs to the correct size and garment part. Inspect the 0° or 180° orientation chosen by the tool. Pay particular attention to sleeve direction, necklines, logos, names and asymmetric artwork. Do not assume visual similarity means two pattern pieces are interchangeable."
-      ],
-      [
-        "Review before production",
-        "Inspect the complete artboard, resolve unmatched candidates, and check that important artwork features align with the correct pattern boundaries. Save the reviewed Illustrator file manually. If the job also requires laser outlines, use the separate Laser Cut workflow only after placement is correct."
-      ]
-    ],
-    "links": [
-      "/tools/nest-pro",
-      "/tools/nest-pro/articles/getting-started",
-      "/tools/nest-pro/articles/how-silhouette-matching-works",
+      "/guides/marker-making-and-nesting-illustrator",
       "/guides/sportswear-production-workflow"
     ],
     "product": "nest"
   },
   {
     "slug": "sportswear-production-workflow",
-    "title": "How to Automate Sportswear Design Production Without Losing Quality",
-    "description": "Build a repeatable sportswear production workflow with order validation, Illustrator artwork placement and final quality checks.",
+    "title": "Automate Sportswear Design Production Without Losing Quality",
+    "description": "Build a repeatable sportswear production workflow with order validation, marker making in Illustrator and final quality checks.",
     "sections": [
       [
         "Divide the job into stages",
-        "A reliable sportswear process starts with an approved order, confirmed sizes and an approved design. Maintain a roster of sizes, quantities and personalization requirements. Keep artwork creation, pattern grading, marker planning and artwork placement as separate stages so each can be verified."
+        "A reliable sportswear process starts with an approved order, confirmed sizes and an approved design. Maintain a roster of sizes, quantities and personalization requirements. Keep artwork creation, pattern grading, marker planning and marker making as separate stages so each can be verified."
       ],
       [
         "Standardize inputs",
         "Name files consistently, use an approved size library, and preserve original designs. A stable naming convention makes manual review easier even when an automation tool uses geometry rather than filenames to match pieces."
       ],
       [
-        "Automate the repetitive placement step",
-        "When prepared garment outlines and matching artwork are available, Nova Nesting can help align the design silhouettes in Illustrator. Run a small test batch before applying the same process to a large order. Personalization and grading should be handled by tools or procedures confirmed to support those jobs; do not assume Nova Nesting performs them."
+        "Automate the marker step",
+        "When your sizes and quantities are approved, Nova Nesting can pair the sizes, nest each marker and export the files with a CSV report in Illustrator. Run a small test order first and compare the marker length with your current process. Grading and personalization (names and numbers) should be handled by tools or procedures confirmed to support those jobs; do not assume Nova Nesting performs them."
       ],
       [
         "Keep the final quality gate",
-        "Check size, panel orientation, number of pieces, color and cut-path layers. Record common corrections so the next order starts from cleaner inputs. Measure time spent on preparation, processing and review separately. This shows where automation creates real value and where human approval remains necessary."
+        "Check size, panel orientation, number of pieces, color and the marker report. Record common corrections so the next order starts from cleaner inputs. Measure time spent on preparation, processing and review separately. This shows where automation creates real value and where human approval remains necessary."
       ]
     ],
     "links": [
-      "/guides/jersey-artwork-placement",
+      "/guides/marker-making-and-nesting-illustrator",
       "/tools/nest-pro/articles/nesting-workflow",
       "/tools/nest-pro"
     ],
@@ -90,59 +60,30 @@ export const SEO_ARTICLES = [
   },
   {
     "slug": "marker-making-and-nesting-illustrator",
-    "title": "Marker Making and Nesting in Adobe Illustrator: A Practical Guide",
-    "description": "Understand the difference between garment marker making, material nesting and matching artwork to prepared patterns in Illustrator.",
+    "title": "Marker Making and Nesting in Illustrator: A Practical Guide",
+    "description": "A practical guide to marker making and nesting in Adobe Illustrator: scan sizes, pair them, nest on the fabric width, check and export.",
     "sections": [
       [
         "Marker making is a material-planning task",
         "A marker arranges garment pattern pieces within a specified fabric or paper width. Efficiency is the total usable pattern area divided by the marker area, using consistent definitions. Grain, orientation, spacing, fabric direction and cutting constraints matter. An arrangement that looks compact is not automatically valid for production."
       ],
       [
-        "Artwork placement is a different task",
-        "In sublimation printing, the garment marker can be prepared before graphics are placed. Matching artwork to each approved pattern outline is the next step. A nesting or CAD package may optimize fabric use, while an Illustrator production tool can simplify the artwork stage."
+        "Pairing sizes can shorten the order",
+        "In a mixed order, combining sizes in one marker can reduce the total fabric length. Nova Nesting looks for the pairing with the fewest markers and the highest efficiency from the quantity you enter for each size, and you can edit the pairs by hand."
       ],
       [
         "Where Nova Nesting fits",
-        "Nova Nesting scans prepared outlines, compares candidate design silhouettes and moves the existing artwork into alignment. It is designed to work within Illustrator and can add optional laser strokes. Do not interpret this as a guarantee of optimized fabric utilization or independent pattern grading."
+        "Nova Nesting is a marker making and nesting panel for Illustrator. It scans the pattern pieces of each size, pairs the sizes, nests each marker across your fabric width with the Sparrow engine, checks the result and exports .ai marker files with a CSV report. It is not a complete garment CAD system, and its efficiency figures describe your own pieces and settings, not a benchmark against other tools."
       ],
       [
         "A practical workflow",
-        "First validate the marker width and piece orientation with your pattern system. Then prepare the artwork and approved outlines in Illustrator, run the matching step, and check each piece. When needed, generate the cut-path layer and save the production file after approval."
+        "Start with approved pattern pieces and quantities per size. Scan each size, run the pairing, nest, then review the markers in Illustrator and read the Check summary before you export. Compare the marker length and efficiency with your current process on the same order."
       ]
     ],
     "links": [
       "/guides/illustrator-nesting-alternatives",
-      "/guides/jersey-artwork-placement",
+      "/guides/sportswear-production-workflow",
       "/tools/nest-pro/articles/nesting-workflow"
-    ],
-    "product": "nest"
-  },
-  {
-    "slug": "apparel-laser-cut-preparation",
-    "title": "How to Prepare Apparel Designs for Laser Cutting in Illustrator",
-    "description": "Learn how to review apparel artwork and separate optional inside and outside laser strokes from printable artwork.",
-    "sections": [
-      [
-        "Start with an approved silhouette",
-        "Laser output should follow the approved garment geometry. Verify artwork alignment and remove accidental duplicate objects or stray paths before generating an output layer. Work on a copy and retain the original design."
-      ],
-      [
-        "Configure the cut layer",
-        "Nova Nesting offers optional Inside and Outside laser stroke output. The Laser Cut feature is off by default. If enabled, use a dedicated LASER CUT layer and review the documented colors and widths required by the actual downstream workflow. Do not use a layer containing unrelated work as the output target."
-      ],
-      [
-        "Inspect geometry before saving",
-        "Zoom into corners, intersections and narrow elements. Verify that intended inside and outside paths are distinct, and that no unwanted lines pass through printed artwork. Confirm the final layer organization, scale and stroke settings with your cutting operator or production software."
-      ],
-      [
-        "Validate the handoff",
-        "Use a small representative approved sample on your existing production process before committing the entire order. Nova Nesting prepares design geometry; machine setup and material-specific cutting parameters are the responsibility of the trained operator."
-      ]
-    ],
-    "links": [
-      "/tools/nest-pro/articles/laser-stroke-output",
-      "/tools/nest-pro/articles/nesting-workflow",
-      "/tools/nest-pro"
     ],
     "product": "nest"
   },
