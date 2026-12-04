@@ -9,8 +9,8 @@ const SITE = "https://www.ainovanesting.pro";
 const SITE_SCHEMA = {
   "@context": "https://schema.org",
   "@graph": [
-    { "@type": "Organization", "@id": SITE + "/#org", name: "Nova Nesting", url: SITE + "/", logo: SITE + "/media/nova-nesting-logo.webp", email: "support@ainovanesting.pro" },
-    { "@type": "WebSite", "@id": SITE + "/#site", name: "Nova Nesting", url: SITE + "/", publisher: { "@id": SITE + "/#org" } }
+    { "@type": "Organization", "@id": SITE + "/#org", name: "NovaNesting", alternateName: "Nova Nesting", description: "NovaNesting develops software tools for apparel design and production: Nova Marker Making and Nesting for Adobe Illustrator and NOVA Trame for Adobe Photoshop.", url: SITE + "/", logo: SITE + "/media/nova-nesting-logo.webp", email: "support@ainovanesting.pro" },
+    { "@type": "WebSite", "@id": SITE + "/#site", name: "NovaNesting", alternateName: "Nova Nesting", url: SITE + "/", publisher: { "@id": SITE + "/#org" } }
   ]
 };
 

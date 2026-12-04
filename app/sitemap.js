@@ -26,7 +26,7 @@ const PAGES = [
   ["/trame-preview/styles", "monthly", 0.7, "2026-12-02"],
   ["/faq", "monthly", 0.7, "2026-12-02"],
   ["/changelog", "weekly", 0.6, "2026-12-02"],
-  ["/about", "yearly", 0.4, "2026-12-02"],
+  ["/about", "yearly", 0.4, "2026-12-04"],
   ["/support", "yearly", 0.5, "2026-11-20"],
   ["/policies", "yearly", 0.3, "2026-11-20"]
 ];
