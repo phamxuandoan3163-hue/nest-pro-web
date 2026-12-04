@@ -1,7 +1,7 @@
 import ContentPage, { pageMetadata } from "../content-page";
 
 export const metadata = pageMetadata({
-  title: "About NovaNesting | Apparel Production Software",
+  title: "About NovaNesting: Apparel Production Software",
   description: "NovaNesting (Nova Nesting) develops software for apparel design and production: marker making and nesting for Adobe Illustrator and DTF halftones for Photoshop. 7-day free trial.",
   path: "/about"
 });
