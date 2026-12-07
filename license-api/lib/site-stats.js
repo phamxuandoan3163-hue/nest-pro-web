@@ -60,6 +60,15 @@ function headerText(request, name, max) {
   try { return clip(decodeURIComponent(raw), max); } catch { return clip(raw, max); }
 }
 
+// Location of a request from Vercel's IP headers (country code, region, city). No IP is kept.
+export function geoFromRequest(request) {
+  return {
+    country: headerText(request, "x-vercel-ip-country", 2).toUpperCase(),
+    region: headerText(request, "x-vercel-ip-country-region", 40),
+    city: headerText(request, "x-vercel-ip-city", 80)
+  };
+}
+
 // Turns a tracking request into a row, or null when it should be ignored.
 export function eventFromRequest(request, body, now = new Date()) {
   const userAgent = request.headers.get("user-agent") || "";
@@ -83,9 +92,7 @@ export function eventFromRequest(request, body, now = new Date()) {
     path,
     label: clip(body?.label, 80),
     referrer_host: referrerHost,
-    country: headerText(request, "x-vercel-ip-country", 2).toUpperCase(),
-    region: headerText(request, "x-vercel-ip-country-region", 40),
-    city: headerText(request, "x-vercel-ip-city", 80),
+    ...geoFromRequest(request),
     device: deviceOf(userAgent),
     visitor: visitorId(ip, userAgent, now.toISOString().slice(0, 10))
   };

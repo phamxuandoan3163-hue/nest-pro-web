@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { NEST_RENEW_URL, NEST_TRIAL_MS, encryptKey, groupsFor, hashDevice, hashKey, makeGraceToken, makeNestKey, nestDb, signEntitlement } from "../../../../lib/nest";
 import { clientIp, json, options } from "../../../../lib/trame-http";
+import { geoFromRequest } from "../../../../lib/site-stats";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,6 +18,7 @@ export async function POST(request) {
   const key = makeNestKey();
   const keyHash = hashKey(key);
   const expiresAt = new Date(Date.now() + NEST_TRIAL_MS).toISOString();
+  const geo = geoFromRequest(request);
 
   const created = await sql.begin(async (tx) => {
     const used = await tx`SELECT device_hash FROM nest_trials WHERE device_hash=${deviceHash} LIMIT 1`;
@@ -27,8 +29,8 @@ export async function POST(request) {
     `;
     await tx`INSERT INTO nest_trials(device_hash,key_hash) VALUES (${deviceHash},${keyHash})`;
     await tx`
-      INSERT INTO nest_license_devices(id,key_hash,device_hash,device_name,last_ip)
-      VALUES (${randomUUID()},${keyHash},${deviceHash},${deviceName},${clientIp(request)})
+      INSERT INTO nest_license_devices(id,key_hash,device_hash,device_name,last_ip,country,region,city)
+      VALUES (${randomUUID()},${keyHash},${deviceHash},${deviceName},${clientIp(request)},${geo.country},${geo.region},${geo.city})
     `;
     return true;
   });

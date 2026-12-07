@@ -1,4 +1,4 @@
-import { loadStats, PLAN_LABEL, PLAN_PRICE, TZ } from "../../lib/stats-query";
+import { loadStats, NEST_PLAN_PRICE, PLAN_LABEL, PLAN_PRICE, TZ } from "../../lib/stats-query";
 import { CSS, FONTS } from "./stats-style";
 
 
@@ -77,6 +77,72 @@ function RankList({ rows, value, name, extra, empty }) {
   );
 }
 
+const place = (r) => [r.city, regionName(r.country)].filter(Boolean).join(", ") || "Không rõ";
+const split = (r) => ` · ${num(r.trial)} thử · ${num(r.paid)} license`;
+
+function NestSection({ n }) {
+  if (!n || n.error) {
+    return <section id="nest" className="panel"><h2>Plugin Nova Nesting</h2><p className="empty">Không đọc được dữ liệu plugin: {n && n.error}</p></section>;
+  }
+  const t = n.totals;
+  return (
+    <>
+      <header id="nest" className="sec">
+        <h2>Plugin Nova Nesting</h2>
+        <p className="sub">Lượt dùng thử và kích hoạt license ngay trong panel Illustrator, cùng khoảng thời gian ở trên.</p>
+      </header>
+      <section className="kpis" aria-label="Nova Nesting tổng quan">
+        <div className="kpi"><span>Kích hoạt dùng thử</span><b>{num(t.trials)}</b><small>máy mới bấm dùng thử 7 ngày</small></div>
+        <div className="kpi"><span>Kích hoạt license</span><b>{num(t.activations)}</b><small>máy nhập key đã mua</small></div>
+        <div className="kpi"><span>Dùng thử → mua</span><b>{pct(t.converted, t.trials)}</b><small>{num(t.converted)} / {num(t.trials)} máy dùng thử đã kích hoạt license</small></div>
+        <div className="kpi"><span>Máy đang dùng</span><b>{num(t.activeTrial + t.activePaid)}</b><small>mở plugin trong 7 ngày qua: {num(t.activePaid)} license · {num(t.activeTrial)} thử</small></div>
+        <div className="kpi accent"><span>Lượt mua Nova Nesting</span><b>{num(t.purchases)}</b><small>≈ {usd(t.revenue)} theo giá niêm yết</small></div>
+      </section>
+      <section className="charts">
+        <DayBars series={n.series} field="trials" tone="b" label="Kích hoạt dùng thử theo ngày" />
+        <DayBars series={n.series} field="activations" tone="c" label="Kích hoạt license theo ngày" />
+      </section>
+      <section className="grid2">
+        <div className="panel">
+          <h2>Vị trí kích hoạt: quốc gia</h2>
+          <RankList rows={n.countries} value={(r) => r.n} name={(r) => <><code>{r.country || "??"}</code> {regionName(r.country)}</>} extra={split} empty="Chưa có lượt kích hoạt nào." />
+        </div>
+        <div className="panel">
+          <h2>Vị trí kích hoạt: thành phố</h2>
+          <RankList rows={n.cities} value={(r) => r.n} name={(r) => <>{r.city}<small className="muted"> · {regionName(r.country)}</small></>} extra={split} empty="Chưa có lượt kích hoạt nào có thành phố." />
+        </div>
+      </section>
+      <section className="grid2">
+        <div className="panel">
+          <h2>Kích hoạt gần đây</h2>
+          {n.recent.length ? (
+            <div className="tbl-scroll"><table className="tbl">
+              <thead><tr><th>Thời gian</th><th>Loại</th><th>Máy</th><th>Vị trí</th><th>Mở plugin gần nhất</th></tr></thead>
+              <tbody>{n.recent.map((r, i) => (
+                <tr key={i}>
+                  <td>{dateTime(r.at)}</td>
+                  <td>{r.plan_key === "trial" ? <span className="pill warn nomargin">Dùng thử</span> : PLAN_LABEL[r.plan_key] || r.plan_key}</td>
+                  <td className="mono">{r.device_name || "–"}</td>
+                  <td>{r.country ? place(r) : <span className="muted">chưa có</span>}</td>
+                  <td>{r.deactivated_at ? <span className="pill bad">đã gỡ</span> : dateTime(r.last_seen_at)}</td>
+                </tr>
+              ))}</tbody>
+            </table></div>
+          ) : <p className="empty">Chưa có lượt kích hoạt nào.</p>}
+        </div>
+        <div className="panel">
+          <h2>Lượt mua theo gói</h2>
+          <table className="tbl">
+            <thead><tr><th>Gói</th><th className="r">Lượt mua</th><th className="r">Ước tính</th></tr></thead>
+            <tbody>{n.byPlan.map((p) => <tr key={p.plan}><td>{PLAN_LABEL[p.plan]}</td><td className="r">{num(p.n)}</td><td className="r">{usd(p.n * NEST_PLAN_PRICE[p.plan])}</td></tr>)}</tbody>
+          </table>
+          <p className="note">Vị trí lấy theo IP của máy lúc kích hoạt (do Vercel cung cấp, chính xác đến thành phố). Máy kích hoạt trước khi có tính năng này sẽ được bổ sung vị trí ở lần plugin kiểm tra license tiếp theo (mỗi ngày một lần).</p>
+        </div>
+      </section>
+    </>
+  );
+}
+
 export default async function StatsPage({ searchParams }) {
   const sp = (await searchParams) || {};
   const days = RANGES.includes(Number(sp.days)) ? Number(sp.days) : 30;
@@ -105,6 +171,7 @@ export default async function StatsPage({ searchParams }) {
           </p>
         </div>
         <nav className="range" aria-label="Khoảng thời gian">
+          <a href="#nest">Plugin ↓</a>
           {RANGES.map((r) => <a key={r} href={`?days=${r}`} aria-current={r === days ? "page" : undefined}>{r} ngày</a>)}
         </nav>
       </header>
@@ -113,15 +180,21 @@ export default async function StatsPage({ searchParams }) {
         <div className="kpi"><span>Lượt truy cập</span><b>{num(t.visitors)}</b><small>khách mỗi ngày, cộng dồn</small></div>
         <div className="kpi"><span>Lượt xem trang</span><b>{num(t.pageviews)}</b><small>{t.visitors ? (t.pageviews / t.visitors).toFixed(1) : "0"} trang / lượt truy cập</small></div>
         <div className="kpi"><span>Bấm tải plugin</span><b>{num(t.downloads)}</b><small>{num(t.downloaders)} người · {pct(t.downloaders, t.visitors)} lượt truy cập</small></div>
-        <div className="kpi accent"><span>Lượt mua</span><b>{num(t.purchases)}</b><small>≈ {usd(t.revenue)} theo giá niêm yết</small></div>
-        <div className="kpi"><span>Dùng thử 7 ngày</span><b>{num(t.trials)}</b><small>kích hoạt trong plugin</small></div>
+        <div className="kpi accent"><span>Lượt mua Trame</span><b>{num(t.purchases)}</b><small>≈ {usd(t.revenue)} theo giá niêm yết</small></div>
+        <div className="kpi"><span>Dùng thử Trame</span><b>{num(t.trials)}</b><small>kích hoạt trong plugin NOVA Trame</small></div>
       </section>
 
       <section className="charts">
         <DayBars series={s.series} field="visitors" tone="a" label="Lượt truy cập theo ngày" />
         <DayBars series={s.series} field="downloads" tone="b" label="Bấm tải plugin theo ngày" />
-        <DayBars series={s.series} field="purchases" tone="c" label="Lượt mua theo ngày" />
+        <DayBars series={s.series} field="purchases" tone="c" label="Lượt mua Trame theo ngày" />
       </section>
+
+      <NestSection n={s.nest} />
+
+      <header className="sec">
+        <h2>Website &amp; NOVA Trame</h2>
+      </header>
 
       <section className="grid2">
         <div className="panel">

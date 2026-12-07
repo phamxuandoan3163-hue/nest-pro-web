@@ -56,6 +56,9 @@ code.path{background:none;padding:0}
 .pill.ok{color:var(--ok);margin-left:0}.pill.bad{color:var(--bad);margin-left:0}.pill.warn{color:var(--warn)}
 .empty{color:var(--muted);margin:0}
 .note{color:var(--muted);font-size:12px;margin:8px 0 0}
+.sec{margin-top:18px;padding-top:18px;border-top:1px solid var(--line)}
+.sec h2{font-size:20px;margin:0 0 2px;letter-spacing:-.01em}
+.pill.nomargin{margin-left:0}
 .foot{color:var(--muted);font-size:12px;max-width:80ch}
 
 .skel{background:var(--track);border-radius:6px;animation:pulse 1.2s ease-in-out infinite}
