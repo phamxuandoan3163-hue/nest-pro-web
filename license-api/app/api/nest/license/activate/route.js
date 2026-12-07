@@ -1,6 +1,7 @@
 import { randomUUID } from "node:crypto";
 import { hashDevice, hashKey, nestDb } from "../../../../../lib/nest";
 import { clientIp, json, options } from "../../../../../lib/trame-http";
+import { geoFromRequest } from "../../../../../lib/site-stats";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -17,6 +18,7 @@ export async function POST(request) {
   const sql = await nestDb();
   const keyHash = hashKey(key);
   const deviceHash = hashDevice(deviceId);
+  const geo = geoFromRequest(request);
   const result = await sql.begin(async (tx) => {
     const rows = await tx`SELECT * FROM nest_licenses WHERE key_hash=${keyHash} FOR UPDATE`;
     const license = rows[0];
@@ -35,11 +37,11 @@ export async function POST(request) {
     `;
     if (Number(count[0].n) >= Number(license.max_devices)) return { error: "activation_limit_reached" };
     if (existing[0]) {
-      await tx`UPDATE nest_license_devices SET deactivated_at=NULL, activated_at=NOW(), last_seen_at=NOW(), device_name=${deviceName} WHERE id=${existing[0].id}`;
+      await tx`UPDATE nest_license_devices SET deactivated_at=NULL, activated_at=NOW(), last_seen_at=NOW(), device_name=${deviceName}, last_ip=${clientIp(request)}, country=${geo.country}, region=${geo.region}, city=${geo.city} WHERE id=${existing[0].id}`;
     } else {
       await tx`
-        INSERT INTO nest_license_devices(id,key_hash,device_hash,device_name,last_ip)
-        VALUES (${randomUUID()},${keyHash},${deviceHash},${deviceName},${clientIp(request)})
+        INSERT INTO nest_license_devices(id,key_hash,device_hash,device_name,last_ip,country,region,city)
+        VALUES (${randomUUID()},${keyHash},${deviceHash},${deviceName},${clientIp(request)},${geo.country},${geo.region},${geo.city})
       `;
     }
     return { license };

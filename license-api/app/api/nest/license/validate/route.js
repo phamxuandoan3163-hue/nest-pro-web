@@ -1,5 +1,6 @@
 import { NEST_RENEW_URL, groupsFor, hashDevice, hashKey, makeGraceToken, nestDb, signEntitlement } from "../../../../../lib/nest";
 import { clientIp, json, options } from "../../../../../lib/trame-http";
+import { geoFromRequest } from "../../../../../lib/site-stats";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -35,7 +36,14 @@ export async function POST(request) {
   `;
   if (!found[0]) return json(request, { ok: false, state: "DEVICE_NOT_ACTIVATED" });
 
-  await sql`UPDATE nest_license_devices SET last_seen_at=NOW(), last_ip=${clientIp(request)} WHERE id=${found[0].id}`;
+  // Computers activated before locations were recorded get theirs at the next daily check.
+  const geo = geoFromRequest(request);
+  await sql`
+    UPDATE nest_license_devices SET last_seen_at=NOW(), last_ip=${clientIp(request)},
+      country=CASE WHEN country='' THEN ${geo.country} ELSE country END,
+      region=CASE WHEN country='' THEN ${geo.region} ELSE region END,
+      city=CASE WHEN country='' THEN ${geo.city} ELSE city END
+    WHERE id=${found[0].id}`;
 
   const issuedAt = now;
   const payload = {

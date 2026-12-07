@@ -1,5 +1,6 @@
 import { db } from "./db";
 import { ensureSiteEvents } from "./site-stats";
+import { nestDb } from "./nest";
 
 export const TZ = "Asia/Ho_Chi_Minh";
 
@@ -78,6 +79,74 @@ function statsQuery(sql, sinceTs) {
     ) AS data`;
 }
 
+// Nova Nesting panel: trials, license activations, where they happened, who still uses it.
+// Separate statement so the website figures still load if the nest_* tables have a problem.
+export const NEST_PLAN_PRICE = { monthly: 9.9, yearly: 63.9, yearly_pro: 95.9 };
+function nestQuery(sql, sinceTs) {
+  const tz = TZ;
+  return sql`
+    WITH dv AS (
+           SELECT d.*, l.plan_key, t.created_at AS trial_at
+           FROM nest_license_devices d
+           JOIN nest_licenses l ON l.key_hash = d.key_hash
+           LEFT JOIN nest_trials t ON t.key_hash = d.key_hash AND t.device_hash = d.device_hash),
+         ev AS (
+           SELECT 'trial' AS kind, trial_at AS at, device_hash, country, region, city FROM dv WHERE trial_at >= ${sinceTs}
+           UNION ALL
+           SELECT 'paid', activated_at, device_hash, country, region, city FROM dv WHERE plan_key <> 'trial' AND activated_at >= ${sinceTs})
+    SELECT json_build_object(
+      'daily', (SELECT COALESCE(json_agg(t), '[]') FROM (
+          SELECT to_char(at AT TIME ZONE ${tz}, 'YYYY-MM-DD') AS d, kind, COUNT(*)::int AS n FROM ev GROUP BY 1, 2) t),
+      'countries', (SELECT COALESCE(json_agg(t ORDER BY t.n DESC), '[]') FROM (
+          SELECT country, COUNT(*)::int AS n, COUNT(*) FILTER (WHERE kind = 'trial')::int AS trial,
+                 COUNT(*) FILTER (WHERE kind = 'paid')::int AS paid
+          FROM ev GROUP BY country ORDER BY n DESC LIMIT 15) t),
+      'cities', (SELECT COALESCE(json_agg(t ORDER BY t.n DESC), '[]') FROM (
+          SELECT country, region, city, COUNT(*)::int AS n, COUNT(*) FILTER (WHERE kind = 'trial')::int AS trial,
+                 COUNT(*) FILTER (WHERE kind = 'paid')::int AS paid
+          FROM ev WHERE city <> '' GROUP BY 1, 2, 3 ORDER BY n DESC LIMIT 12) t),
+      'active', (SELECT json_build_object(
+          'trial', COUNT(DISTINCT device_hash) FILTER (WHERE plan_key = 'trial'),
+          'paid', COUNT(DISTINCT device_hash) FILTER (WHERE plan_key <> 'trial'))
+          FROM dv WHERE deactivated_at IS NULL AND last_seen_at >= NOW() - INTERVAL '7 days'),
+      'converted', (SELECT COUNT(*)::int FROM nest_trials t WHERE t.created_at >= ${sinceTs}
+          AND EXISTS (SELECT 1 FROM dv WHERE dv.device_hash = t.device_hash AND dv.plan_key <> 'trial')),
+      'purchases', (SELECT COALESCE(json_agg(t), '[]') FROM (
+          SELECT plan_key, COUNT(*)::int AS n FROM nest_licenses
+          WHERE paddle_transaction_id IS NOT NULL AND plan_key <> 'trial' AND created_at >= ${sinceTs} GROUP BY 1) t),
+      'recent', (SELECT COALESCE(json_agg(t ORDER BY t.at DESC), '[]') FROM (
+          SELECT COALESCE(trial_at, activated_at) AS at, plan_key, device_name, country, region, city,
+                 last_seen_at, deactivated_at
+          FROM dv ORDER BY 1 DESC LIMIT 15) t)
+    ) AS data`;
+}
+
+async function computeNest(sinceTs, keys) {
+  const sql = await withTimeout(nestDb(), 15000, "Preparing the nest_* tables");
+  const rows = await withTimeout(nestQuery(sql, sinceTs), 20000, "The Nova Nesting query");
+  const { daily, countries, cities, active, converted, purchases, recent } = rows[0].data;
+  const pick = (d, kind) => (daily.find((r) => r.d === d && r.kind === kind) || {}).n || 0;
+  const series = keys.map((d) => ({ d, trials: pick(d, "trial"), activations: pick(d, "paid") }));
+  const byPlan = Object.keys(NEST_PLAN_PRICE).map((plan) => ({ plan, n: (purchases.find((r) => r.plan_key === plan) || {}).n || 0 }));
+  const trials = series.reduce((s, r) => s + r.trials, 0);
+  return {
+    totals: {
+      trials,
+      activations: series.reduce((s, r) => s + r.activations, 0),
+      converted,
+      activeTrial: Number(active?.trial) || 0,
+      activePaid: Number(active?.paid) || 0,
+      purchases: byPlan.reduce((s, r) => s + r.n, 0),
+      revenue: byPlan.reduce((s, r) => s + r.n * NEST_PLAN_PRICE[r.plan], 0)
+    },
+    series,
+    byPlan,
+    countries,
+    cities,
+    recent
+  };
+}
+
 // Recent results per range, so switching 7 / 30 / 90 days or reloading is instant for a short while.
 const CACHE_MS = 60 * 1000;
 const cache = new Map();
@@ -96,6 +165,9 @@ async function computeStats(days) {
   const since = keys[0];
   // Midnight Vietnam time (UTC+7, no daylight saving) at the start of the range.
   const sinceTs = new Date(since + "T00:00:00+07:00");
+
+  // Runs alongside the website query; an error here only hides the Nova Nesting section.
+  const nestPromise = computeNest(sinceTs, keys).catch((e) => ({ error: String((e && e.message) || e) }));
 
   let rows;
   try {
@@ -152,6 +224,7 @@ async function computeStats(days) {
     },
     series,
     byPlan,
+    nest: await nestPromise,
     countries,
     cities,
     pages,

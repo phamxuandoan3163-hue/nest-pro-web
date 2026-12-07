@@ -87,7 +87,11 @@ CREATE TABLE IF NOT EXISTS nest_webhook_events (
   event_id TEXT PRIMARY KEY,
   event_type TEXT NOT NULL,
   received_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
-);`;
+);
+-- Where each computer was activated (from Vercel's IP location headers), shown on /stats.
+ALTER TABLE nest_license_devices ADD COLUMN IF NOT EXISTS country TEXT NOT NULL DEFAULT '';
+ALTER TABLE nest_license_devices ADD COLUMN IF NOT EXISTS region TEXT NOT NULL DEFAULT '';
+ALTER TABLE nest_license_devices ADD COLUMN IF NOT EXISTS city TEXT NOT NULL DEFAULT '';`;
 
 let schemaReady = null;
 export async function nestDb() {
