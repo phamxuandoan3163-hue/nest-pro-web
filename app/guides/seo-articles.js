@@ -49,6 +49,14 @@ export const SEO_ARTICLES = [
       [
         "Keep the final quality gate",
         "Check size, panel orientation, number of pieces, color and the marker report. Record common corrections so the next order starts from cleaner inputs. Measure time spent on preparation, processing and review separately. This shows where automation creates real value and where human approval remains necessary."
+      ],
+      [
+        "Keep order data separate from nesting",
+        "Maintain one approved roster for style, size, quantity, names and numbers, and record the pattern revision used for the job. Marker making arranges pattern pieces; it does not grade patterns or automatically personalize jerseys. Verify those steps with the tools and staff responsible before work reaches the marker."
+      ],
+      [
+        "Measure the workflow with a repeat order",
+        "Choose a representative order and compare preparation, marker generation and manual correction time separately. Keep the size quantities and fabric width the same, then record marker length, piece-count errors and corrections. Repeat the comparison on another order before changing the shop-wide process."
       ]
     ],
     "links": [
@@ -78,6 +86,14 @@ export const SEO_ARTICLES = [
       [
         "A practical workflow",
         "Start with approved pattern pieces and quantities per size. Scan each size, run the pairing, nest, then review the markers in Illustrator and read the Check summary before you export. Compare the marker length and efficiency with your current process on the same order."
+      ],
+      [
+        "Compare markers under the same constraints",
+        "To compare two layouts fairly, keep the pattern revision, fabric width, gap, rotation rules and size quantities fixed. Record marker length, efficiency and piece count. A shorter marker made under different constraints is not evidence that one workflow is more efficient."
+      ],
+      [
+        "Run a final production check",
+        "Before cutting, compare each marker against the approved pattern set and order quantities. Confirm piece count, scale, orientation, fabric direction and required allowances. Review the CSV against the exported marker files, then keep the Illustrator source and report together for the job record."
       ]
     ],
     "links": [
@@ -225,6 +241,14 @@ export const SEO_ARTICLES = [
       [
         "Compare with a representative test",
         "Choose one image and physical size, follow each supplier's approved production settings and compare the final fabric texture, detail and durability. Use the tool that matches the shop's actual print process and validate results before scaling production."
+      ],
+      [
+        "Check the file at the handoff",
+        "Confirm the output canvas, physical dimensions, transparent areas and any required color or underbase layers with the printer. Open the exported file in the RIP and verify that it has not been flattened against the preview color or unintentionally rescaled. A correct-looking Photoshop layer is not a substitute for checking the file used by the RIP."
+      ],
+      [
+        "Use the tool that fits the print process",
+        "Use a DTF halftone tool to prepare artwork for DTF, then validate it with the printer's settings. DTG and screen printing have different ink, fabric and separation requirements. Keep their screens and separations in the appropriate RIP or production software instead of treating one Photoshop effect as a complete output workflow."
       ]
     ],
     "links": [
