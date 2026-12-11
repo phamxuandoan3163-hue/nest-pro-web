@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 const PRODUCTS = {
   "nest-pro": {
     title: "Illustrator Nesting Plugin for Apparel",
-    description: "Make apparel markers in Illustrator: scan sizes, pair quantities, nest across fabric width, check each marker and export .ai files with a CSV report. Try 7 days free."
+    description: "Marker making and nesting in Illustrator: scan sizes, pair quantities, nest across fabric width and export .ai files with a CSV report. Try free for 7 days."
   },
   "sticker-layout": {
     soon: true,
