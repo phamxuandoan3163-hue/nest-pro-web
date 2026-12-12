@@ -318,7 +318,7 @@ export default function NestingFlow() {
   return (
     <section className="nf" aria-label="Nova Nesting flow: pattern and sizes, scan, nest, export">
       <style>{CSS}</style>
-      <div className="nf-frame">
+      <h2 style={{margin:"0 4px 14px",fontSize:"1.35rem",lineHeight:1.2,color:"#f2f2ef"}}>Four steps in marker making</h2><div className="nf-frame">
         <Stage onPhase={setPhase} />
         <ol className="nf-legend">
           {STEPS.map(([num, title, copy], i) => (

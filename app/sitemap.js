@@ -8,7 +8,7 @@ const BASE = "https://www.ainovanesting.pro";
 const PAGES = [
   ...VIDEO_DEMOS.map(a => ["/guides/"+a.slug, "monthly", 0.7, "2026-12-01"]),
   ["/", "weekly", 1.0, "2026-12-02"],
-  ["/tools/nest-pro", "weekly", 0.9, "2026-11-28"],
+  ["/tools/nest-pro", "weekly", 0.9, "2026-12-11"],
   ["/trame-preview", "weekly", 0.9, "2026-11-28"],
   ["/guides", "weekly", 0.8, "2026-12-01"],
   ["/guides/sportswear-production-workflow", "monthly", 0.7, "2026-12-02"],

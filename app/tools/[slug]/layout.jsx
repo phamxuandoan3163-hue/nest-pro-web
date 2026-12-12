@@ -7,8 +7,8 @@ import { notFound } from "next/navigation";
 // but are kept out of search (noindex) and out of the sitemap until the tool launches.
 const PRODUCTS = {
   "nest-pro": {
-    title: "Illustrator Marker Making & Nesting Tool",
-    description: "Scan each size, pair sizes into the fewest markers, nest on your fabric width and export marker .ai files with a CSV report in Illustrator. 7-day free trial."
+    title: "Illustrator Nesting Plugin for Apparel",
+    description: "Marker making and nesting in Illustrator: scan sizes, pair quantities, nest across fabric width and export .ai files with a CSV report. Try free for 7 days."
   },
   "sticker-layout": {
     soon: true,
