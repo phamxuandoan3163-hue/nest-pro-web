@@ -22,6 +22,7 @@ const NESTING = [
   ["2.6.5", "2026-11-26", ["Each time the panel opens it starts on the Scan step with no results from the previous order (the size list is kept).", "Result tables scroll sideways instead of wrapping file names letter by letter."]]
 ];
 const TRAME = [
+  ["1.4.0", ["26 new styles, 156 in total: 16 Vintage Distressed styles (aged crackle, washed, scratched, squeegee drag, flaking ink, canvas, worn stamp, heavy wear, sun faded and more) and 10 streetwear styles (big pop dots, scanlines, glitch lines, spray paint, drip, ink bleed, bleach wash, torn xerox, gritty dots, grunge stencil).", "New 1-color print switch for every style: multi-color art is halftoned in one ink, and one-color art (logos, text) keeps its color with a built-in tone (vertical, horizontal, radial, dense edges or mottle).", "Fade, distress and negative dots now work with every style in 1-color mode."]],
   ["1.3.2", ["When working offline, if the computer's date and time have been set back, the panel shows \"Wrong date/time\" and pauses until it is corrected. No new activation is needed.", "Fixed offline activation being lost after reopening Photoshop.", "A panel left open now re-checks the license each time you click Apply."]],
   ["1.3.1", ["Larger logo in the panel header."]],
   ["1.3.0", ["The Update button now downloads, checks and installs the new version for you. Quit Photoshop completely and reopen it afterwards."]],

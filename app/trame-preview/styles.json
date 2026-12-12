@@ -206,6 +206,66 @@
    "desc": "Pencil outlines plus cross-hatching in dark areas, like a hand sketch."
   },
   {
+   "id": "s_bigdot",
+   "group": "street",
+   "name": "Big pop dots",
+   "desc": "Large round dots that read from a distance, a pop/streetwear look. Lower LPI = bigger dots."
+  },
+  {
+   "id": "s_scanline",
+   "group": "street",
+   "name": "Scanlines",
+   "desc": "Horizontal lines that thicken with darkness, like an old CRT screen."
+  },
+  {
+   "id": "s_glitch",
+   "group": "street",
+   "name": "Glitch lines",
+   "desc": "Horizontal lines with bands shifted sideways, like a screen with a broken signal."
+  },
+  {
+   "id": "s_spray",
+   "group": "street",
+   "name": "Spray paint",
+   "desc": "Fine random paint specks with overspray past the edges, like graffiti spray paint."
+  },
+  {
+   "id": "s_drip",
+   "group": "street",
+   "name": "Drip",
+   "desc": "Hard black and white with long drips running down from the lower edges, like dripping paint. The Threshold slider sets the darkness."
+  },
+  {
+   "id": "s_bleed",
+   "group": "street",
+   "name": "Ink bleed",
+   "desc": "Edges ripple and spread like ink soaking into fabric, losing the crisp look as in hand printing."
+  },
+  {
+   "id": "s_bleach",
+   "group": "street",
+   "name": "Bleach wash",
+   "desc": "White dot holes in solid ink, washed out in patches like a bleached shirt. Print in white ink on black shirts."
+  },
+  {
+   "id": "s_xerox",
+   "group": "street",
+   "name": "Torn xerox",
+   "desc": "Harsh photocopy with chipped patches and horizontal streaks, like a torn wall poster."
+  },
+  {
+   "id": "s_gritdots",
+   "group": "street",
+   "name": "Gritty dots",
+   "desc": "Round dots with pitted edges and grit, like hand screen printing on heavy fabric."
+  },
+  {
+   "id": "s_stencilgrunge",
+   "group": "street",
+   "name": "Grunge stencil",
+   "desc": "3-tone stencil with pitted edges and dust, like spray paint through an old paper stencil."
+  },
+  {
    "id": "roundsq",
    "group": "shape",
    "name": "Rounded square",
@@ -600,6 +660,102 @@
    "group": "trend",
    "name": "Spray paint",
    "desc": "Edges dissolve into paint mist with drips running down, graffiti style."
+  },
+  {
+   "id": "d_crackle",
+   "group": "vintage",
+   "name": "Aged crackle",
+   "desc": "Solid ink cracked into a web of fine lines, like a plastisol print washed for years."
+  },
+  {
+   "id": "d_crackdots",
+   "group": "vintage",
+   "name": "Cracked dots",
+   "desc": "Round dots crossed by cracks with fine dust, like a vintage tee."
+  },
+  {
+   "id": "d_washed",
+   "group": "vintage",
+   "name": "Washed dots",
+   "desc": "Large patches fade like a washed-out shirt; dots shrink where it is worn."
+  },
+  {
+   "id": "d_scratch",
+   "group": "vintage",
+   "name": "Scratched",
+   "desc": "Fine vertical scratches cut through the image, like an old print rubbed over time."
+  },
+  {
+   "id": "d_drag",
+   "group": "vintage",
+   "name": "Squeegee drag",
+   "desc": "Thin broken horizontal streaks, like a screen print starved of ink on the squeegee pull."
+  },
+  {
+   "id": "d_flake",
+   "group": "vintage",
+   "name": "Flaking ink",
+   "desc": "Ink flakes off in chips to show the shirt, with small cracks."
+  },
+  {
+   "id": "d_dusty",
+   "group": "vintage",
+   "name": "Dusty",
+   "desc": "Solid ink with fine dust holes and lightly pitted edges, a gentle aged print."
+  },
+  {
+   "id": "d_canvas",
+   "group": "vintage",
+   "name": "Canvas print",
+   "desc": "The weave of crossing threads shows through, like printing on rough canvas."
+  },
+  {
+   "id": "d_rough",
+   "group": "vintage",
+   "name": "Rough edges",
+   "desc": "Edges eaten away and ragged while the inside stays solid. Good for text and logos."
+  },
+  {
+   "id": "d_stamp",
+   "group": "vintage",
+   "name": "Worn stamp",
+   "desc": "Uneven pressure drops ink in patches with pitted edges, like an old rubber stamp."
+  },
+  {
+   "id": "d_heavy",
+   "group": "vintage",
+   "name": "Heavy wear",
+   "desc": "Washed out, cracked, scratched and dusty: a thrift tee worn for decades."
+  },
+  {
+   "id": "d_sunfade",
+   "group": "vintage",
+   "name": "Sun faded",
+   "desc": "Dots fade out toward one side with blotches, like a shirt left in the sun. Set the fade direction under Extra effects."
+  },
+  {
+   "id": "d_grainwash",
+   "group": "vintage",
+   "name": "Worn grain",
+   "desc": "Clumpy grain with faded patches and light cracks, a vintage streetwear look."
+  },
+  {
+   "id": "d_copywear",
+   "group": "vintage",
+   "name": "Worn photocopy",
+   "desc": "Harsh photocopy with vertical scratches and dust, like a flyer copied many times."
+  },
+  {
+   "id": "d_linewear",
+   "group": "vintage",
+   "name": "Worn lines",
+   "desc": "Thick-to-thin lines with faded patches and scratches, a 70s-80s surf or band tee look."
+  },
+  {
+   "id": "d_negwear",
+   "group": "vintage",
+   "name": "Worn negative dots",
+   "desc": "Dot holes in solid ink, cracked and dusty. Printed in white ink on black shirts, the holes show the shirt."
   },
   {
    "id": "v_sepia",

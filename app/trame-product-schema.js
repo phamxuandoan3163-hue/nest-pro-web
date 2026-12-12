@@ -7,7 +7,7 @@ export const TRAME_SCHEMA = {
       name: "NOVA Trame",
       applicationCategory: "DesignApplication",
       operatingSystem: "Windows, macOS",
-      description: "Photoshop plugin with 130 halftone styles for DTF printing on black and white shirts.",
+      description: "Photoshop plugin with 156 halftone styles for DTF printing on black and white shirts.",
       url: SITE + "/trame-preview",
       publisher: { "@id": SITE + "/#org" },
       offers: [

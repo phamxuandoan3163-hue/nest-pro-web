@@ -2,7 +2,7 @@ import ContentPage, { pageMetadata } from "../../content-page";
 import data from "../styles.json";
 
 export const metadata = pageMetadata({
-  title: "130 DTF Halftone Styles: Full List",
+  title: "156 DTF Halftone Styles: Full List",
   description: "Every halftone style in NOVA Trame for DTF printing on black and white shirts, grouped by type, with the plan that unlocks each group.",
   path: "/trame-preview/styles"
 });
@@ -14,7 +14,7 @@ const PLAN = { basic: "Free trial and all plans", street: "Monthly and above", s
 export default function StylesPage() {
   const groups = data.groups.map((g) => ({ ...g, label: LABELS[g.id] || g.id, styles: data.styles.filter((s) => s.group === g.id) }));
   return (
-    <ContentPage path="/trame-preview/styles" crumb="NOVA Trame styles" eyebrow="STYLE LIBRARY" title="130 DTF halftone styles in NOVA Trame" intro={`NOVA Trame has ${data.styles.length} halftone styles in ${groups.length} groups for DTF printing on black and white shirts. Try the Basic group free for 7 days; the other groups are unlocked by the plan shown on each group.`}>
+    <ContentPage path="/trame-preview/styles" crumb="NOVA Trame styles" eyebrow="STYLE LIBRARY" title="156 DTF halftone styles in NOVA Trame" intro={`NOVA Trame has ${data.styles.length} halftone styles in ${groups.length} groups for DTF printing on black and white shirts. Try the Basic group free for 7 days; the other groups are unlocked by the plan shown on each group.`}>
       {groups.map((g) => (
         <section className="article-section" key={g.id} id={g.id}>
           <div>

@@ -98,7 +98,7 @@ export const SEO_ARTICLES = [
       ],
       [
         "Test competing approaches",
-        "DTPrep, ToneSmith, Chromalith and Halftone+ represent different approaches to print preparation or creative halftone effects. NOVA Trame provides 130 halftone styles, separate black and white shirt modes, print-size-based LPI and a live preview. Its black-shirt workflow includes white underbase controls. Compare current features and prices directly on each vendor site; a creative effect and a complete color separation workflow are not interchangeable."
+        "DTPrep, ToneSmith, Chromalith and Halftone+ represent different approaches to print preparation or creative halftone effects. NOVA Trame provides 156 halftone styles, separate black and white shirt modes, print-size-based LPI and a live preview. Its black-shirt workflow includes white underbase controls. Compare current features and prices directly on each vendor site; a creative effect and a complete color separation workflow are not interchangeable."
       ],
       [
         "Use one image and one size",
