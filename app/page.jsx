@@ -25,7 +25,7 @@ const NESTING_FEATURES=[
 ];
 // Features tab: NOVA Trame (Adobe Photoshop).
 const TRAME_FEATURES=[
-  [Grid3x3,"STYLES","156 halftone styles","Dot, line, shape, pattern, grunge, vintage and color styles, each with its own icon and a short description."],
+  [Grid3x3,"STYLES","180 halftone styles","Dot, line, shape, pattern, grunge, vintage and color styles, each with its own icon and a short description."],
   [Ruler,"PRINT SIZE","Frequency set from your print size","The LPI is calculated from the document’s longest side, so the dots suit the size you print. You can still change it by hand."],
   [Shirt,"SHIRTS","Black and white shirts","A separate mode for each. On black shirts a white underbase is added, with an adjustable choke."]
 ];
@@ -45,7 +45,7 @@ const NESTING_STEPS=[
 ];
 const TRAME_STEPS=[
   ["01","Open the artwork","Set the real print size in the document and choose a black or white shirt."],
-  ["02","Pick a style","Choose from 156 halftone styles. The frequency is set from your print size."],
+  ["02","Pick a style","Choose from 180 halftone styles. The frequency is set from your print size."],
   ["03","Check the preview","Adjust the settings and watch the live preview, in full view or at 100% close-up."],
   ["04","Apply and export","Apply the halftone, hide the preview layer and export a transparent PNG for your RIP."]
 ];
@@ -136,7 +136,7 @@ const FAQ=[
   ["What does Nova Nesting do in Illustrator?","Nova Nesting is a marker making and nesting panel for Adobe Illustrator. You scan the pattern pieces of each size and enter the quantity per size. It pairs the sizes into the fewest markers, nests each marker across your fabric width with the Sparrow engine, checks the result and exports the marker files with a CSV report."],
   ["Does Nova Nesting save or export my file automatically?","It never overwrites your pattern file. When you scan a size, the design is saved in the Nova Nest library, so you can close the pattern file afterwards. If a file has unsaved changes, it is saved as a new file instead of being overwritten. The marker files and the CSV report are exported only when you click Export and choose a folder."],
   ["What does the Check step do?","After nesting, the markers open in Illustrator for you to review. The panel checks the piece count, the gaps and the marker scale, and that every piece still carries the design that was scanned. Errors stop the export until you fix them; warnings tell you what to inspect."],
-  ["What is NOVA Trame?","NOVA Trame is a Photoshop plugin with 156 halftone styles for DTF printing on black and white shirts. The dot frequency (LPI) is set from your print size, and a live preview shows the result before you apply it."],
+  ["What is NOVA Trame?","NOVA Trame is a Photoshop plugin with 180 halftone styles for DTF printing on black and white shirts. The dot frequency (LPI) is set from your print size, and a live preview shows the result before you apply it."],
   ["Can I try the tools before I buy?","Yes. Both tools start with a 7-day free trial, so you can test them on your own patterns and artwork."],
   ["How do I get help?","Read the step-by-step guides, or email support@ainovanesting.pro. License periods, prices, refund policy and terms are listed on the site."]
 ];

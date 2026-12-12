@@ -22,7 +22,7 @@ export const metadata = {
 // Competitor descriptions come from each supplier's own published product page, not from independent tests.
 // Re-check the links and wording before each update of this page.
 const options = [
-  ["NOVA Trame", "/trame-preview", "156 halftone styles, black and white shirt modes, print-size LPI, live preview and adjustable white underbase choke."],
+  ["NOVA Trame", "/trame-preview", "180 halftone styles, black and white shirt modes, print-size LPI, live preview and adjustable white underbase choke."],
   ["DTPrep", "https://lightningplugins.com/dtprep/", "DTF and DTG artwork preparation, knockout and halftones."],
   ["ToneSmith", "https://tonesmith.makerfoundryco.com/", "Halftone controls, garment-color knockout and preview."],
   ["Chromalith", "https://chromalith.com/", "Garment-color knockout, screening and print-aware analysis."],

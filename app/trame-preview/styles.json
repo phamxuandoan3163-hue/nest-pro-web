@@ -266,6 +266,72 @@
    "desc": "3-tone stencil with pitted edges and dust, like spray paint through an old paper stencil."
   },
   {
+   "id": "g_splatdots",
+   "group": "street",
+   "name": "Splatter dots",
+   "desc": "Round dots punched through by paint splats and flying droplets, a graffiti look."
+  },
+  {
+   "id": "g_brushdots",
+   "group": "street",
+   "name": "Dry-brush dots",
+   "desc": "Round dots streaked by slightly diagonal dry-brush strokes, like paint on a wall."
+  },
+  {
+   "id": "g_gritblock",
+   "group": "street",
+   "name": "Grunge block",
+   "desc": "Solid ink covered with patchy grit, a grunge streetwear look."
+  },
+  {
+   "id": "g_slicedots",
+   "group": "street",
+   "name": "Sliced dots",
+   "desc": "Round dots with horizontal bands shifted left and right like a glitched signal."
+  },
+  {
+   "id": "g_sliceblock",
+   "group": "street",
+   "name": "Sliced threshold",
+   "desc": "Hard black and white, sliced, shifted and gapped with horizontal lines: heavy glitch."
+  },
+  {
+   "id": "g_dripgrunge",
+   "group": "street",
+   "name": "Grunge drip",
+   "desc": "Long paint drips at the bottom edge, gritty fills and splatter holes."
+  },
+  {
+   "id": "g_spraygrit",
+   "group": "street",
+   "name": "Dirty spray",
+   "desc": "Fine spray-paint grain with grit and scratches, like graffiti on an old wall."
+  },
+  {
+   "id": "g_brushline",
+   "group": "street",
+   "name": "Brush lines",
+   "desc": "Horizontal lines that thicken with density, broken by dry-brush streaks."
+  },
+  {
+   "id": "g_stripedots",
+   "group": "street",
+   "name": "Gap-line dots",
+   "desc": "Round dots with short and long horizontal gaps like a broken screen."
+  },
+  {
+   "id": "g_scratchdots",
+   "group": "street",
+   "name": "Scratched dots",
+   "desc": "Round dots with vertical scratches and grit, an old skate tee look."
+  },
+  {
+   "id": "g_wild",
+   "group": "street",
+   "name": "Wild mix",
+   "desc": "Splatter, grit, line gaps, scratches and slices combined: a full streetwear poster look."
+  },
+  {
    "id": "roundsq",
    "group": "shape",
    "name": "Rounded square",
@@ -660,6 +726,84 @@
    "group": "trend",
    "name": "Spray paint",
    "desc": "Edges dissolve into paint mist with drips running down, graffiti style."
+  },
+  {
+   "id": "c_grunge",
+   "group": "trend",
+   "name": "Full-color grunge",
+   "desc": "Keeps the design colors and adds grunge grit. Strength sets the amount of wear."
+  },
+  {
+   "id": "c_splat",
+   "group": "trend",
+   "name": "Full-color splatter",
+   "desc": "Keeps the colors; paint splats and droplets punch through the art."
+  },
+  {
+   "id": "c_drybrush",
+   "group": "trend",
+   "name": "Full-color dry brush",
+   "desc": "Keeps the colors with slightly diagonal dry-brush streaks, like hand painting."
+  },
+  {
+   "id": "c_scratchy",
+   "group": "trend",
+   "name": "Full-color scratches",
+   "desc": "Keeps the colors and adds vertical scratches and grit, like an old print."
+  },
+  {
+   "id": "c_crack",
+   "group": "trend",
+   "name": "Full-color crackle",
+   "desc": "Keeps the colors; the ink cracks into a fine network like old plastisol."
+  },
+  {
+   "id": "c_stripegap",
+   "group": "trend",
+   "name": "Full-color line gaps",
+   "desc": "Keeps the colors with horizontal line gaps like a signal error."
+  },
+  {
+   "id": "c_worn",
+   "group": "trend",
+   "name": "Streetwear wear",
+   "desc": "Keeps the colors with flaking, grit and light scratches: a well-worn streetwear tee."
+  },
+  {
+   "id": "c_streetmix",
+   "group": "trend",
+   "name": "Full-color street mix",
+   "desc": "Keeps the colors with splatter, grit and line gaps like a graffiti poster."
+  },
+  {
+   "id": "c_flake",
+   "group": "trend",
+   "name": "Full-color peeling",
+   "desc": "Keeps the colors; paint peels in flakes with pitted edges like an old wall."
+  },
+  {
+   "id": "c_dirty",
+   "group": "trend",
+   "name": "Dirty texture",
+   "desc": "Keeps the colors under a heavy dirty texture, great for streetwear characters."
+  },
+  {
+   "id": "c_rgbsplit",
+   "group": "trend",
+   "name": "Pink/teal split",
+   "desc": "Keeps the colors and adds pink/teal offset ghosts at the edges plus a few shifted glitch bands."
+  },
+  {
+   "id": "c_slice",
+   "group": "trend",
+   "name": "Slice glitch",
+   "desc": "Cuts the art into strongly shifted bands with pink/teal/white bars."
+  },
+  {
+   "id": "c_noisebars",
+   "group": "trend",
+   "name": "Color noise bars",
+   "desc": "Keeps the art and scatters short pink/teal/white noise bars sticking out of the edges like a streetwear poster."
   },
   {
    "id": "d_crackle",

@@ -16,8 +16,8 @@ const GROUPS = [
     ["Can I edit the size pairs?", "Yes. After the simulation, you can edit the pairs by hand, one file per line (for example S_M 100), and approve the pairing."]
   ]],
   ["NOVA Trame for Photoshop", [
-    ["What does NOVA Trame do?", "NOVA Trame is a Photoshop panel for DTF halftones. It has 156 halftone styles for black and white shirts, sets the dot frequency (LPI) from your print size, shows a live preview and adds a white underbase on black shirts. You export a transparent PNG for your RIP."],
-    ["Which styles are in the free trial?", "The 7-day trial opens the Basic group, which has 21 styles. Monthly includes 85 styles, Yearly includes 104 styles and Yearly Pro includes all 156. The full list is on the style library page."],
+    ["What does NOVA Trame do?", "NOVA Trame is a Photoshop panel for DTF halftones. It has 180 halftone styles for black and white shirts, sets the dot frequency (LPI) from your print size, shows a live preview and adds a white underbase on black shirts. You export a transparent PNG for your RIP."],
+    ["Which styles are in the free trial?", "The 7-day trial opens the Basic group, which has 21 styles. Monthly includes 96 styles, Yearly includes 128 styles and Yearly Pro includes all 180. The full list is on the style library page."],
     ["Why is there a \"preview solid\" layer?", "After you apply a halftone, the result gets a bottom layer named \"preview solid\" in black or white, matching the shirt tab, so you can see it as on the shirt. Turn that layer off before you export the print file."],
     ["Which Photoshop versions work?", "NOVA Trame works with Photoshop CC 2015 and later, on Windows and macOS, and does not need Creative Cloud to install."]
   ]],

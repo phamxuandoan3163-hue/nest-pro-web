@@ -1,15 +1,15 @@
 export const metadata = {
   title: "NOVA Trame: DTF Halftone Plugin for Photoshop",
-  description: "156 halftone styles for DTF printing on black and white shirts. LPI set from your print size, live preview and white underbase. Free 7-day trial.",
+  description: "180 halftone styles for DTF printing on black and white shirts. LPI set from your print size, live preview and white underbase. Free 7-day trial.",
   alternates: { canonical: "/trame-preview" },
   openGraph: {
     title: "NOVA Trame: DTF Halftone Plugin for Photoshop",
-    description: "156 halftone styles for DTF printing on black and white shirts, with print-size LPI and a live preview.",
+    description: "180 halftone styles for DTF printing on black and white shirts, with print-size LPI and a live preview.",
     type: "website",
     url: "/trame-preview",
     images: [{ url: "/media/og-home.png", width: 1200, height: 630, alt: "NOVA Trame DTF halftone plugin for Photoshop" }]
   },
-  twitter: { card: "summary_large_image", title: "NOVA Trame: DTF Halftone Plugin for Photoshop", description: "156 halftone styles for DTF printing on black and white shirts, in Photoshop.", images: ["/media/og-home.png"] }
+  twitter: { card: "summary_large_image", title: "NOVA Trame: DTF Halftone Plugin for Photoshop", description: "180 halftone styles for DTF printing on black and white shirts, in Photoshop.", images: ["/media/og-home.png"] }
 };
 
 
