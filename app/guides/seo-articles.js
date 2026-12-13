@@ -25,7 +25,8 @@ export const SEO_ARTICLES = [
       "/tools/nest-pro",
       "/tools/nest-pro/articles/getting-started",
       "/guides/marker-making-and-nesting-illustrator",
-      "/guides/sportswear-production-workflow"
+      "/guides/sportswear-production-workflow",
+      "/guides/sublimation-jersey-nesting-illustrator"
     ],
     "product": "nest"
   },
@@ -54,7 +55,8 @@ export const SEO_ARTICLES = [
     "links": [
       "/guides/marker-making-and-nesting-illustrator",
       "/tools/nest-pro/articles/nesting-workflow",
-      "/tools/nest-pro"
+      "/tools/nest-pro",
+      "/guides/plan-markers-mixed-size-orders"
     ],
     "product": "nest"
   },
@@ -83,7 +85,8 @@ export const SEO_ARTICLES = [
     "links": [
       "/guides/illustrator-nesting-alternatives",
       "/guides/sportswear-production-workflow",
-      "/tools/nest-pro/articles/nesting-workflow"
+      "/tools/nest-pro/articles/nesting-workflow",
+      "/guides/sublimation-jersey-nesting-illustrator"
     ],
     "product": "nest"
   },
@@ -110,7 +113,8 @@ export const SEO_ARTICLES = [
       "/trame-preview/guide",
       "/guides/dtf-halftone-print-preparation",
       "/guides/black-shirt-halftones",
-      "/trame-preview/styles"
+      "/trame-preview/styles",
+      "/guides/nova-trame-vs-dtprep"
     ],
     "product": "trame"
   },
@@ -141,7 +145,8 @@ export const SEO_ARTICLES = [
       "/guides/black-shirt-halftones",
       "/guides/white-shirt-halftones",
       "/trame-preview#effects",
-      "/guides/dtf-dtg-screen-printing-halftones"
+      "/guides/dtf-dtg-screen-printing-halftones",
+      "/guides/dtf-halftone-lpi-by-print-size"
     ],
     "product": "trame"
   },
@@ -172,7 +177,9 @@ export const SEO_ARTICLES = [
       "/trame-preview/guide",
       "/guides/white-shirt-halftones",
       "/guides/dtf-dtg-screen-printing-halftones",
-      "/trame-preview/styles"
+      "/trame-preview/styles",
+      "/guides/fix-white-haze-dtf-prints",
+      "/guides/tach-trame-dtf-ao-den-photoshop"
     ],
     "product": "trame"
   },
@@ -203,7 +210,8 @@ export const SEO_ARTICLES = [
       "/trame-preview/guide",
       "/guides/black-shirt-halftones",
       "/guides/dtf-dtg-screen-printing-halftones",
-      "/trame-preview/styles"
+      "/trame-preview/styles",
+      "/guides/dtf-halftone-lpi-by-print-size"
     ],
     "product": "trame"
   },
@@ -240,5 +248,247 @@ export const SEO_ARTICLES = [
       "/trame-preview/styles"
     ],
     "product": "trame"
+  },
+  {
+    "slug": "fix-white-haze-dtf-prints",
+    "product": "trame",
+    "title": "How to Fix White Haze on DTF Prints",
+    "description": "Why semi-transparent pixels leave a white haze on DTF transfers, and how halftones, underbase choke and a test print remove it.",
+    "sections": [
+      [
+        "What white haze is",
+        "White haze is a pale, cloudy layer around soft edges, shadows and glows on a DTF transfer. It shows most on black shirts. It usually comes from pixels that are partly transparent: the printer lays white ink under them, so a soft fade becomes a grey or white veil on the fabric."
+      ],
+      [
+        "Why halftones remove it",
+        "A halftone turns every soft tone into dots that are either fully printed or not printed at all. There are no half-transparent pixels left for white ink to sit under, so fades read as dots instead of haze. In NOVA Trame, choose DTF black shirt: light parts of the image become dots and a white underbase is built under them."
+      ],
+      [
+        "Check the underbase and choke",
+        "On dark fabric the white underbase keeps colors bright, but if it spreads past the color layer it can show as a white rim. NOVA Trame has an adjustable choke that pulls the white layer in from the edges. Look at the 100% close-up preview before you apply, because that view shows the dots and edges as they will print."
+      ],
+      [
+        "Test before a full run",
+        "Export a transparent PNG, hide the preview solid layer first, and run it through your RIP as usual. Print one sample on the real shirt color. If haze remains, lower the minimum dot size or raise the solid percentage so tiny dots do not print as a fog, then test again."
+      ]
+    ],
+    "faq": [
+      [
+        "Does white haze only happen on black shirts?",
+        "It is most visible on dark shirts, because the white underbase shows through. Soft, semi-transparent edges can also print unevenly on light shirts."
+      ],
+      [
+        "Can I fix haze without a plugin?",
+        "Yes. You can build a halftone by hand in Photoshop with bitmap mode and masks. A plugin such as NOVA Trame does the same steps from one panel with a live preview."
+      ]
+    ],
+    "links": [
+      "/trame-preview",
+      "/guides/black-shirt-halftones",
+      "/guides/dtf-halftone-print-preparation",
+      "/trame-preview/guide",
+      "/guides/tach-trame-dtf-ao-den-photoshop"
+    ]
+  },
+  {
+    "slug": "dtf-halftone-lpi-by-print-size",
+    "product": "trame",
+    "title": "Choosing the LPI for DTF Halftones by Print Size",
+    "description": "How lines per inch change the look of a DTF halftone, why the print size matters, and how to test LPI before production.",
+    "sections": [
+      [
+        "What LPI controls",
+        "LPI, lines per inch, sets how many rows of dots fit in one inch. A lower LPI gives larger, more visible dots and a bolder, graphic look. A higher LPI gives smaller dots and a smoother tone, but very small dots are harder to transfer cleanly."
+      ],
+      [
+        "Why print size comes first",
+        "The same artwork looks different at a chest logo size and at a full back print. Set the real print size in the Photoshop document before you halftone it. NOVA Trame calculates the frequency from the document's longest side, so the dots suit the size you print. You can still change it by hand, and the Recommended button returns to the automatic value."
+      ],
+      [
+        "Style changes the right LPI",
+        "Shape dots such as stars or clovers need a low LPI to be seen; NOVA Trame's own notes suggest 10–25 for star dots. Grain and grunge styles grow coarser as the LPI drops. Classic round dots work across a wider range."
+      ],
+      [
+        "Test on your own printer",
+        "Film, powder, ink and heat press settings all change how small dots survive. Print a strip of the same design at two or three LPI values, press it on the real fabric, and keep the setting that holds detail without losing dots."
+      ]
+    ],
+    "faq": [
+      [
+        "Is there one LPI that works for every DTF print?",
+        "No. The right value depends on print size, style and your own printer and film. Use the automatic value as a starting point and test."
+      ],
+      [
+        "Why do my small dots disappear after pressing?",
+        "Dots below what your film and powder can hold may not transfer. Raise the minimum dot size or lower the LPI."
+      ]
+    ],
+    "links": [
+      "/trame-preview",
+      "/trame-preview/styles",
+      "/guides/dtf-halftone-print-preparation",
+      "/guides/dtf-dtg-screen-printing-halftones"
+    ]
+  },
+  {
+    "slug": "nova-trame-vs-dtprep",
+    "product": "trame",
+    "title": "NOVA Trame vs DTPrep: Choosing a DTF Halftone Plugin",
+    "description": "A fair comparison of two DTF halftone tools for Photoshop: workflow, apps supported, style libraries and how to test both on your artwork.",
+    "sections": [
+      [
+        "Two tools for the same job",
+        "Both NOVA Trame and DTPrep prepare artwork for DTF printing by turning soft tones into halftone dots, so prints avoid haze and feel softer. They take different routes, so the best choice depends on the apps you use and the looks you print."
+      ],
+      [
+        "Where DTPrep fits",
+        "DTPrep, from Lightning Plugins, is a Photoshop plugin with real-time halftones and color knockouts. It also has a web version for designers who work in Affinity Designer, Canva or Procreate and do not use Photoshop. Check DTPrep's own site for its current features and prices."
+      ],
+      [
+        "Where NOVA Trame fits",
+        "NOVA Trame is a Photoshop panel built around a style library: 180 halftone styles in groups such as Basic, Grunge, Shapes, Patterns, Trends, Vintage and Color. It has separate modes for black and white shirts, a white underbase with adjustable choke, LPI set from the print size and a live preview. Plans start at $5 a month, with a 7-day free trial that includes 21 styles."
+      ],
+      [
+        "How to decide",
+        "If you do not use Photoshop, a web tool is the practical route. If you work in Photoshop and want many distinct halftone looks for streetwear and vintage designs, try NOVA Trame. Either way, run the same design through each trial, print both on the same shirt and compare."
+      ]
+    ],
+    "faq": [
+      [
+        "Does NOVA Trame work outside Photoshop?",
+        "No. NOVA Trame is a Photoshop panel."
+      ],
+      [
+        "Can I try NOVA Trame before buying?",
+        "Yes. The free trial runs for 7 days with 21 classic styles."
+      ]
+    ],
+    "links": [
+      "/trame-preview",
+      "/trame-preview/styles",
+      "/guides/dtf-halftone-plugin-alternatives",
+      "/guides/fix-white-haze-dtf-prints"
+    ]
+  },
+  {
+    "slug": "sublimation-jersey-nesting-illustrator",
+    "product": "nest",
+    "title": "How to Nest Sublimation Jersey Patterns in Illustrator",
+    "description": "A step-by-step way to nest printed jersey pattern pieces in Illustrator for sublimation: prepare sizes, pair them, nest on the roll width and export.",
+    "sections": [
+      [
+        "Start from approved pieces",
+        "Sublimation jerseys are printed before they are cut, so every pattern piece carries its own artwork. Begin with approved pattern pieces for each size and the quantity of each size in the order. Fix the roll width and the gap between pieces before you nest."
+      ],
+      [
+        "Scan each size",
+        "Nova Nesting scans the pattern pieces of each size in Illustrator and saves the design that sits on each piece. Its pattern check later compares every piece's design with the scanned piece, so a changed design is caught before export."
+      ],
+      [
+        "Pair sizes and nest",
+        "Enter the quantity for each size. Nova Nesting looks for the pairing with the fewest markers and the highest efficiency, and you can edit the pairs by hand. It then nests each marker across the roll width with the Sparrow engine."
+      ],
+      [
+        "Check and export",
+        "Read the Check summary, review the markers in Illustrator, then export the .ai marker files with a CSV report. Compare the marker length with your current method on the same order before you change your workflow."
+      ]
+    ],
+    "faq": [
+      [
+        "Does Illustrator have built-in nesting?",
+        "No. Illustrator has no built-in nesting, so shops use a plugin or a separate CAD program."
+      ],
+      [
+        "Can I rotate pieces during nesting?",
+        "Nova Nesting supports 0° or 180° orientation where the pattern workflow needs directional placement."
+      ]
+    ],
+    "links": [
+      "/tools/nest-pro",
+      "/tools/nest-pro/articles/getting-started",
+      "/guides/marker-making-and-nesting-illustrator",
+      "/guides/nova-nesting-video-demo"
+    ]
+  },
+  {
+    "slug": "plan-markers-mixed-size-orders",
+    "product": "nest",
+    "title": "Planning Markers for a Mixed-Size Team Order",
+    "description": "How to turn a team order with many sizes into the fewest markers: count by size, pair sizes, set the fabric width and compare results.",
+    "sections": [
+      [
+        "Write down the order by size",
+        "A team order might need a few S, many M and L, and a few XXL. List the quantity of each size and the fabric or paper width you print on. These two inputs decide how many markers you need."
+      ],
+      [
+        "Why pairing sizes saves fabric",
+        "Putting a large size and a small size in one marker often fills the width better than nesting each size alone. Nova Nesting searches for the pairing with the fewest markers and the highest efficiency from the quantities you enter, and you can change any pair by hand."
+      ],
+      [
+        "Keep production limits in view",
+        "A compact marker is only useful if it can be cut. Keep grain direction, piece orientation and the gap your cutter needs fixed for every test. Nova Nesting reports efficiency for your own pieces and settings; it is not a benchmark against other tools."
+      ],
+      [
+        "Compare with your current method",
+        "Run the same order through your usual process and through the trial. Record setup time, total marker length and the number of manual fixes, then decide with your own numbers."
+      ]
+    ],
+    "faq": [
+      [
+        "How many sizes can Nova Nesting handle in one order?",
+        "It scans the pattern pieces of each size you include and pairs them from the quantities you enter."
+      ],
+      [
+        "Is there a free trial?",
+        "Yes. Nova Nesting has a 7-day free trial."
+      ]
+    ],
+    "links": [
+      "/tools/nest-pro",
+      "/guides/sportswear-production-workflow",
+      "/guides/sublimation-jersey-nesting-illustrator",
+      "/tools/nest-pro/articles/nesting-workflow"
+    ]
+  },
+  {
+    "slug": "tach-trame-dtf-ao-den-photoshop",
+    "product": "trame",
+    "lang": "vi",
+    "title": "Tách trame in DTF áo đen bằng Photoshop",
+    "description": "Cách làm trame (halftone) cho file in DTF áo đen trong Photoshop: đặt đúng kích thước in, chọn kiểu trame, chỉnh lót trắng và in thử.",
+    "sections": [
+      [
+        "Vì sao áo đen cần trame",
+        "Những vùng mờ, bóng đổ và viền mềm trong thiết kế có nhiều điểm ảnh bán trong suốt. Khi in DTF, máy vẫn phủ mực trắng dưới các điểm ảnh này, nên trên áo đen chúng thành một lớp mờ trắng. Trame biến các vùng mờ thành chấm in đủ hoặc không in, nên bản in sạch và mềm hơn."
+      ],
+      [
+        "Đặt đúng kích thước in trước",
+        "Mở file trong Photoshop và đặt kích thước tài liệu bằng kích thước in thật. NOVA Trame tính tần số trame (LPI) theo cạnh dài nhất của tài liệu, nên kích thước đúng thì chấm trame mới hợp với khổ in. Chọn một layer thường chứa thiết kế, không dùng layer Background."
+      ],
+      [
+        "Chọn chế độ áo đen và kiểu trame",
+        "Chọn DTF black shirt ở đầu tab DTF halftone. Với áo đen, phần sáng của hình thành chấm và plugin tự tạo lớp lót trắng bên dưới. Sau đó chọn một nhóm kiểu như Basic, Grunge, Shapes hay Vintage và bấm vào kiểu muốn dùng."
+      ],
+      [
+        "Chỉnh lót trắng, xem trước và xuất file",
+        "Chỉnh Underbase và Choke để lớp trắng không lòi ra ngoài viền màu. Xem ở chế độ 100% để thấy chấm đúng như khi in. Bấm Apply halftone, ẩn layer nền xem trước, rồi xuất PNG trong suốt cho phần mềm RIP. In thử một mẫu trên đúng màu áo trước khi in số lượng lớn."
+      ]
+    ],
+    "faq": [
+      [
+        "NOVA Trame chạy trên Photoshop bản nào?",
+        "NOVA Trame là panel cho Photoshop và hỗ trợ từ Photoshop CC 2015 trở lên."
+      ],
+      [
+        "Có dùng thử miễn phí không?",
+        "Có. Bản dùng thử 7 ngày có 21 kiểu trame cơ bản."
+      ]
+    ],
+    "links": [
+      "/trame-preview",
+      "/trame-preview/guide",
+      "/trame-preview/install",
+      "/guides/black-shirt-halftones"
+    ]
   }
 ];
