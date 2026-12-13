@@ -8,6 +8,7 @@ const names = {
   "/trame-preview": "Explore NOVA Trame",
   "/trame-preview#effects": "View 24 halftone examples",
   "/trame-preview/guide": "NOVA Trame usage guide",
+  "/trame-preview/styles": "All 180 DTF halftone styles",
   "/tools/nest-pro/articles/getting-started": "Getting started with Nova Nesting",
   "/tools/nest-pro/articles/nesting-workflow": "Nova Nesting workflow: scan to export",
   ...Object.fromEntries(SEO_ARTICLES.map(a => ["/guides/" + a.slug, a.title]))

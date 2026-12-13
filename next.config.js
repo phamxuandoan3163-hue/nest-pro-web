@@ -7,6 +7,10 @@ module.exports = {
   // Permanent redirects keep old links and search results working after a URL is renamed.
   async redirects() {
     return [
+      // One address per page for Google: the bare domain and the vercel.app address both
+      // serve the same site, so they send visitors and crawlers to www permanently.
+      { source: "/:path*", has: [{ type: "host", value: "ainovanesting.pro" }], destination: "https://www.ainovanesting.pro/:path*", permanent: true },
+      { source: "/:path*", has: [{ type: "host", value: "nest-pro-web.vercel.app" }], destination: "https://www.ainovanesting.pro/:path*", permanent: true },
       // Articles that described the old matching and laser workflow now point to the current workflow guide.
       { source: "/tools/nest-pro/articles/scan-modes", destination: "/tools/nest-pro/articles/nesting-workflow", permanent: true },
       { source: "/tools/nest-pro/articles/how-silhouette-matching-works", destination: "/tools/nest-pro/articles/nesting-workflow", permanent: true },

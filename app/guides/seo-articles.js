@@ -109,7 +109,8 @@ export const SEO_ARTICLES = [
       "/trame-preview",
       "/trame-preview/guide",
       "/guides/dtf-halftone-print-preparation",
-      "/guides/black-shirt-halftones"
+      "/guides/black-shirt-halftones",
+      "/trame-preview/styles"
     ],
     "product": "trame"
   },
@@ -139,7 +140,8 @@ export const SEO_ARTICLES = [
       "/trame-preview/guide",
       "/guides/black-shirt-halftones",
       "/guides/white-shirt-halftones",
-      "/trame-preview#effects"
+      "/trame-preview#effects",
+      "/guides/dtf-dtg-screen-printing-halftones"
     ],
     "product": "trame"
   },
@@ -168,7 +170,9 @@ export const SEO_ARTICLES = [
     "links": [
       "/trame-preview#effects",
       "/trame-preview/guide",
-      "/guides/white-shirt-halftones"
+      "/guides/white-shirt-halftones",
+      "/guides/dtf-dtg-screen-printing-halftones",
+      "/trame-preview/styles"
     ],
     "product": "trame"
   },
@@ -197,7 +201,9 @@ export const SEO_ARTICLES = [
     "links": [
       "/trame-preview#effects",
       "/trame-preview/guide",
-      "/guides/black-shirt-halftones"
+      "/guides/black-shirt-halftones",
+      "/guides/dtf-dtg-screen-printing-halftones",
+      "/trame-preview/styles"
     ],
     "product": "trame"
   },
@@ -230,7 +236,8 @@ export const SEO_ARTICLES = [
     "links": [
       "/guides/dtf-halftone-print-preparation",
       "/guides/dtf-halftone-plugin-alternatives",
-      "/trame-preview"
+      "/trame-preview",
+      "/trame-preview/styles"
     ],
     "product": "trame"
   }

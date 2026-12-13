@@ -38,6 +38,12 @@ export const metadata = {
     description: "Apparel nesting for Illustrator and DTF halftones for Photoshop. Try either free for 7 days.",
     images: ["/media/og-home.png"]
   },
+  // Search Console and Bing Webmaster verification. Paste each code (only the content value of the
+  // meta tag they give you) into Vercel > Settings > Environment Variables, then redeploy.
+  verification: {
+    ...(process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : {}),
+    ...(process.env.BING_SITE_VERIFICATION ? { other: { "msvalidate.01": process.env.BING_SITE_VERIFICATION } } : {})
+  },
   robots: {
     index: true,
     follow: true,
