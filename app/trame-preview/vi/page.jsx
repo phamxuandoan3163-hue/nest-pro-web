@@ -2,6 +2,7 @@ import NavLinks from "../../nav-links";
 import HeroVideo from "../../hero-video";
 import JsonLd from "../../json-ld";
 import data from "../styles.json";
+import SignupForm from "../../signup-form";
 
 // Vietnamese version of the NOVA Trame page. Content mirrors the English page (/trame-preview);
 // checkout stays on the English page, where Paddle is loaded.
@@ -70,6 +71,8 @@ export default function TrameVi() {
       </div>
       <div className="tool-preview tool-video-preview trame-video"><div className="tool-video-frame"><HeroVideo poster="/trame/nova-trame-video-poster.webp" src="/trame/nova-trame-video.mp4" label="Video giới thiệu NOVA Trame"/></div></div>
     </section>
+
+    <SignupForm product="trame" lang="vi"/>
 
     <section className="tool-features shell">
       <div className="tool-section-head"><p className="eyebrow">TÍNH NĂNG</p><h2>Làm cho những chiếc áo bạn in mỗi ngày.</h2><p>Mọi phần của plugin xoay quanh bản in DTF trên vải tối và vải sáng.</p></div>

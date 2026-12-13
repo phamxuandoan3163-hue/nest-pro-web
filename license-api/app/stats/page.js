@@ -182,6 +182,7 @@ export default async function StatsPage({ searchParams }) {
         <div className="kpi"><span>Bấm tải plugin</span><b>{num(t.downloads)}</b><small>{num(t.downloaders)} người · {pct(t.downloaders, t.visitors)} lượt truy cập</small></div>
         <div className="kpi accent"><span>Lượt mua Trame</span><b>{num(t.purchases)}</b><small>≈ {usd(t.revenue)} theo giá niêm yết</small></div>
         <div className="kpi"><span>Dùng thử Trame</span><b>{num(t.trials)}</b><small>kích hoạt trong plugin NOVA Trame</small></div>
+        <div className="kpi"><span>Email đăng ký</span><b>{s.subscribers == null ? "–" : num(s.subscribers)}</b><small>đang nhận tin · <a href="/stats/subscribers.csv">tải CSV</a></small></div>
       </section>
 
       <section className="charts">
