@@ -23,7 +23,7 @@ export default function ContentPage({ path, crumb, eyebrow, title, intro, childr
     <main className="article-page">
       <JsonLd data={crumbs} />
       {schema && <JsonLd data={schema} />}
-      <header className="nav-wrap"><nav className="nav shell"><a href="/" className="brand brand-mark-link" aria-label="Nova Nesting home" title="Nova Nesting"><img src="/media/nova-nesting-logo.webp" className="brand-mark-img" alt="NOVA NESTING AI logo" width={120} height={100} /></a><NavLinks /></nav></header>
+      <header className="nav-wrap"><nav className="nav shell"><a href="/" className="brand brand-mark-link" aria-label="Nova Nesting home" title="Nova Nesting"><img src="/media/nova-nesting-logo-200.webp" className="brand-mark-img" alt="NOVA NESTING AI logo" width={120} height={100} /></a><NavLinks /></nav></header>
       <div className="shell article-breadcrumb"><a href="/">Home</a><span>/</span><span>{crumb}</span></div>
       <article className="article-body shell">
         {eyebrow && <span className="status-label"><i /> {eyebrow}</span>}

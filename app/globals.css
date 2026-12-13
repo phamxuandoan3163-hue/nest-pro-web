@@ -1675,3 +1675,8 @@ body{
 @media(max-width:600px){.hero-tagline{font-size:42px;letter-spacing:-1.8px}}
 .product-card .card-action,.card-action{font-size:13px}
 .trame-badge{font-size:12px}
+
+/* Accessibility: hidden headings for screen readers, and tap targets of at least 24px for small text links. */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.footer-legal a,.footer a,.tool-resources li a,.article-section li a,.guides-related li a{display:inline-block;min-height:24px;padding:4px 0;line-height:16px}
+.tool-resources li,.article-section li{margin:4px 0}

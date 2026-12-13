@@ -42,7 +42,7 @@ const CRUMBS = {
 export default function Comparison() {
   return <main className="guides-page">
     <JsonLd data={CRUMBS} />
-    <header className="nav-wrap"><nav className="nav shell"><a href="/" className="brand brand-mark-link" aria-label="Nova Nesting home" title="Nova Nesting"><img src="/media/nova-nesting-logo.webp" alt="Nova Nesting" className="brand-mark-img" width={120} height={100}/></a><NavLinks/></nav></header>
+    <header className="nav-wrap"><nav className="nav shell"><a href="/" className="brand brand-mark-link" aria-label="Nova Nesting home" title="Nova Nesting"><img src="/media/nova-nesting-logo-200.webp" alt="Nova Nesting" className="brand-mark-img" width={120} height={100}/></a><NavLinks/></nav></header>
     <article className="shell" style={{padding:"60px 0",maxWidth:900}}>
       <p className="eyebrow">BUYING GUIDE · APPAREL PRODUCTION</p>
       <h1>Illustrator nesting plugin alternatives for apparel and sublimation</h1>

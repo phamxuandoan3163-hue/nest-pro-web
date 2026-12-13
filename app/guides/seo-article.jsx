@@ -32,7 +32,7 @@ export default function SeoArticle({ article: a }) {
   ]};
   return <main className="article-page">
     <JsonLd data={schema}/>
-    <header className="nav-wrap"><nav className="nav shell"><a href="/" className="brand brand-mark-link" aria-label="Nova Nesting home"><img src="/media/nova-nesting-logo.webp" alt="Nova Nesting" className="brand-mark-img" width={120} height={100}/></a><NavLinks/></nav></header>
+    <header className="nav-wrap"><nav className="nav shell"><a href="/" className="brand brand-mark-link" aria-label="Nova Nesting home"><img src="/media/nova-nesting-logo-200.webp" alt="Nova Nesting" className="brand-mark-img" width={120} height={100}/></a><NavLinks/></nav></header>
     <div className="shell article-breadcrumb"><a href="/">Home</a><span>/</span><a href="/guides">Guides</a><span>/</span><span>{a.title}</span></div>
     <article className="article-body shell"><span className="status-label"><i/> PRACTICAL GUIDE</span><h1>{a.title}</h1><p className="article-intro">{a.description}</p><ArticleSections article={a}/><div className="guides-hero-actions"><a className="button dark" href={product}>{names[product]}</a><a className="button outline" href="/guides">All guides</a></div></article>
     <footer className="footer shell"><a href="/">Nova Nesting</a><a href="/guides">All guides</a><a href="/support">Support</a></footer>

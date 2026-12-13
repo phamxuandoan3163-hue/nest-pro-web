@@ -318,6 +318,7 @@ export default function NestingFlow() {
   return (
     <section className="nf" aria-label="Nova Nesting flow: pattern and sizes, scan, nest, export">
       <style>{CSS}</style>
+      <h2 className="sr-only">How Nova Nesting works, step by step</h2>
       <div className="nf-frame">
         <Stage onPhase={setPhase} />
         <ol className="nf-legend">
