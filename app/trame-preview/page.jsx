@@ -9,6 +9,7 @@ import { useMemo, useState, useEffect } from "react";
 import { ArrowRight, Check, ChevronDown, Download, Sparkles, Zap } from "lucide-react";
 import data from "./styles.json";
 import { track } from "../site-tracker";
+import SignupForm from "../signup-form";
 
 // Live in production (NEXT_PUBLIC_PADDLE_ENV=live), sandbox everywhere else.
 const PADDLE_ENV = process.env.NEXT_PUBLIC_PADDLE_ENV || "sandbox";
@@ -147,6 +148,8 @@ export default function TramePreviewPage() {
         <div className="tool-video-frame"><HeroVideo poster="/trame/nova-trame-video-poster.webp" src="/trame/nova-trame-video.mp4" label="NOVA Trame product video"/></div>
       </div>
     </section>
+
+    <SignupForm product="trame" lang="en"/>
 
     <section id="features" className="tool-features shell">
       <div className="tool-section-head"><p className="eyebrow">KEY CAPABILITIES</p><h2>Made for the shirts<br/>you print every day.</h2><p>Each part of the plugin is built around DTF output on dark and light fabric.</p></div>

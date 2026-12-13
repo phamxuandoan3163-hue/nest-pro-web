@@ -1,6 +1,7 @@
 import { db } from "./db";
 import { ensureSiteEvents } from "./site-stats";
 import { nestDb } from "./nest";
+import { subscriberCount } from "./subscribers";
 
 export const TZ = "Asia/Ho_Chi_Minh";
 
@@ -167,6 +168,7 @@ async function computeStats(days) {
   const sinceTs = new Date(since + "T00:00:00+07:00");
 
   // Runs alongside the website query; an error here only hides the Nova Nesting section.
+  const subsPromise = subscriberCount();
   const nestPromise = computeNest(sinceTs, keys).catch((e) => ({ error: String((e && e.message) || e) }));
 
   let rows;
@@ -225,6 +227,7 @@ async function computeStats(days) {
     series,
     byPlan,
     nest: await nestPromise,
+    subscribers: await subsPromise,
     countries,
     cities,
     pages,

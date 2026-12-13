@@ -30,6 +30,7 @@ const sections = [
     "Purchase and support workflows may require information such as your email address, order reference, product/license status and messages you send to support. This information should be used only for purposes such as delivering a purchase, managing a license, preventing fraud, maintaining the service and responding to support requests.",
     "Payments should be handled by the payment provider used at checkout. Do not send payment-card details, account passwords or license secrets through public channels.",
     "NOVA Trame payments are processed by Paddle, which emails your license key to you after purchase.",
+    "If you sign up with the optional email form on a product page, we store your email address, the product and the page you signed up on, and use them only to send setup tips and update notes for that product. Every email has an unsubscribe link, and you can also ask support to delete your address. We do not sell or share the list.",
     "For any privacy question, contact support@ainovanesting.pro. Applicable privacy rights depend on the law that governs your purchase and location."
   ]}
 ];
