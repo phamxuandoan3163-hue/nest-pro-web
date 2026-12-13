@@ -485,7 +485,7 @@ export const SEO_ARTICLES = [
       ]
     ],
     "links": [
-      "/trame-preview",
+      "/trame-preview/vi",
       "/trame-preview/guide",
       "/trame-preview/install",
       "/guides/black-shirt-halftones"

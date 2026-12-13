@@ -27,6 +27,7 @@ const PAGES = [
   ["/guides/tach-trame-dtf-ao-den-photoshop", "monthly", 0.7, "2026-12-13"],
   ["/tools/nest-pro/articles/getting-started", "monthly", 0.8, "2026-12-02"],
   ["/tools/nest-pro/articles/nesting-workflow", "monthly", 0.7, "2026-12-02"],
+  ["/trame-preview/vi", "monthly", 0.8, "2026-12-13"],
   ["/trame-preview/install", "monthly", 0.8, "2026-11-28"],
   ["/trame-preview/guide", "monthly", 0.8, "2026-11-28"],
   ["/trame-preview/styles", "monthly", 0.7, "2026-12-02"],

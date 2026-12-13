@@ -11,6 +11,7 @@ const names = {
   "/trame-preview/guide": "NOVA Trame usage guide",
   "/trame-preview/styles": "All 180 DTF halftone styles",
   "/trame-preview/install": "Install NOVA Trame in Photoshop",
+  "/trame-preview/vi": "NOVA Trame (tiếng Việt)",
   ...Object.fromEntries(VIDEO_DEMOS.map(v => ["/guides/" + v.slug, v.name])),
   "/tools/nest-pro/articles/getting-started": "Getting started with Nova Nesting",
   "/tools/nest-pro/articles/nesting-workflow": "Nova Nesting workflow: scan to export",
@@ -32,7 +33,7 @@ export function articleMetadata(a) {
 }
 export default function SeoArticle({ article: a }) {
   const url = SITE + "/guides/" + a.slug;
-  const product = a.product === "nest" ? "/tools/nest-pro" : "/trame-preview";
+  const product = a.product === "nest" ? "/tools/nest-pro" : (a.lang === "vi" ? "/trame-preview/vi" : "/trame-preview");
   const schema = {"@context":"https://schema.org","@graph":[
     {"@type":"Article",headline:a.title,...(a.lang?{inLanguage:a.lang}:{}),description:a.description,mainEntityOfPage:url,publisher:{"@id":SITE+"/#org"},image:SITE+"/media/og-home.png"},
     ...(a.faq && a.faq.length ? [{"@type":"FAQPage",mainEntity:a.faq.map(([q, ans]) => ({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:ans}}))}] : []),
