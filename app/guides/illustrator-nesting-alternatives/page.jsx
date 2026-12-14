@@ -20,13 +20,13 @@ export const metadata = {
 };
 
 // Competitor descriptions come from each supplier's own published product page, not from independent tests.
-// Re-check the links and wording before each update of this page.
+// Re-check the links and wording before each update of this page. Last checked against each official page: 2026-12-14.
 const options = [
   ["Nova Nesting", "/tools/nest-pro", "Scans pattern pieces by size, pairs sizes into the fewest markers, nests them with the Sparrow engine and exports marker .ai files with a CSV report in Adobe Illustrator."],
-  ["AI Nest-Pro", "https://ainest-pro.com/en/", "Contour nesting and preservation of document layer relationships for printing and cutting."],
+  ["AI Nest-Pro", "https://ainest-pro.com/en/", "Rectangle or outline nesting in Illustrator that keeps the artwork and cut-line layers unchanged for printing and cutting."],
   ["NestPlug", "https://nestingplugin.com/", "True-shape packing, rotation control, spacing and multiple sheet layout options."],
-  ["PatternFlow", "https://www.patternflow.fit/", "Jersey production workflow with sizing, names, numbers, nesting and print exports."],
-  ["Jersey Engine", "https://jerseyengine.cc/", "Jersey order list processing and layout of panels and sleeves on a roll."]
+  ["PatternFlow", "https://www.patternflow.fit/", "Jersey print workflow: places sizes, names and numbers, nests the roll and exports print files. Illustrator extension for Windows, plus a browser nest tool."],
+  ["Jersey Engine", "https://jerseyengine.cc/", "Illustrator extension that reads a jersey order list and nests every panel and sleeve onto the roll."]
 ];
 
 const CRUMBS = {

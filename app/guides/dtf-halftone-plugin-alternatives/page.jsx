@@ -20,13 +20,13 @@ export const metadata = {
 };
 
 // Competitor descriptions come from each supplier's own published product page, not from independent tests.
-// Re-check the links and wording before each update of this page.
+// Re-check the links and wording before each update of this page. Last checked against each official page: 2026-12-14.
 const options = [
   ["NOVA Trame", "/trame-preview", "180 halftone styles, black and white shirt modes, print-size LPI, live preview and adjustable white underbase choke."],
-  ["DTPrep", "https://lightningplugins.com/dtprep/", "DTF and DTG artwork preparation, knockout and halftones."],
-  ["ToneSmith", "https://tonesmith.makerfoundryco.com/", "Halftone controls, garment-color knockout and preview."],
-  ["Chromalith", "https://chromalith.com/", "Garment-color knockout, screening and print-aware analysis."],
-  ["Halftone+", "https://sesohq.com/products/halftone", "Creative halftone styles and editable effects in Photoshop."]
+  ["DTPrep", "https://lightningplugins.com/dtprep/", "Photoshop plugin for DTF and DTG artwork prep: real-time halftones (round dots or lines) and color knockouts. A web version works without Photoshop."],
+  ["ToneSmith", "https://tonesmith.makerfoundryco.com/", "Browser halftone app with an optional Photoshop plugin: shirt color, LPI, angle and dot shape with a live preview, plus a matching white underbase."],
+  ["Chromalith", "https://chromalith.com/", "Photoshop plugin that builds a halftone knockout matched to the garment color, with underbase controls and print measurements."],
+  ["Halftone+", "https://sesohq.com/products/halftone", "Real-time, non-destructive halftone effects in Photoshop, each on its own layer, with shared community presets."]
 ];
 
 const CRUMBS = {
@@ -49,7 +49,7 @@ export default function Comparison() {
       <p className="guides-lead">Looking for a DTPrep alternative, ToneSmith alternative or creative halftone plugin? Compare the workflow and the final print before choosing.</p>
       <h2>What does a DTF halftone plugin do?</h2>
       <p>A halftone converts tonal areas into a pattern of dots, lines or shapes. For direct-to-film printing, the print size, shirt color and transparency of the resulting artwork matter. The best practical test is to prepare the same image at the same physical dimensions and check the result in your RIP and on fabric.</p>
-      <h2>Compare five Photoshop halftone tools</h2>
+      <h2>Compare five DTF halftone tools</h2>
       <div className="guides-library-grid">{options.map(([name,href,description])=><section className="guides-card" key={name}><h3><a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{name}</a></h3><p>{description}</p></section>)}</div>
       <p>Descriptions reflect published product information, not an independent comparison of print durability, speed or quality.</p>
       <h2>What to compare, and how to test it</h2>
