@@ -1680,3 +1680,8 @@ body{
 .sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 .footer-legal a,.footer a,.tool-resources li a,.article-section li a,.guides-related li a{display:inline-block;min-height:24px;padding:4px 0;line-height:16px}
 .tool-resources li,.article-section li{margin:4px 0}
+
+.tool-audience{margin-top:12px}.tool-audience a{color:#e8e8e3;text-decoration:underline;text-underline-offset:3px}
+.guides-new{margin-top:28px}.guides-new ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.guides-new a{text-decoration:underline;text-underline-offset:3px}
+.compare-scroll{overflow-x:auto;margin:12px 0 24px}.compare-table{width:100%;border-collapse:collapse;font-size:14px;line-height:1.5}.compare-table th,.compare-table td{text-align:left;vertical-align:top;padding:10px 12px 10px 0;border-bottom:1px solid rgba(127,127,127,.3)}.compare-table th{font-weight:600}.compare-table td:first-child{font-weight:600;width:24%}
+.compare-proscons{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;margin:12px 0 20px}.compare-proscons ul{margin:6px 0 0;padding-left:18px}
