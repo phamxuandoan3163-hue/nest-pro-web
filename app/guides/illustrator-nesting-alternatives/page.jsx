@@ -52,6 +52,24 @@ export default function Comparison() {
       <h2>Compare five Illustrator workflow tools</h2>
       <div className="guides-library-grid">{options.map(([name,href,description])=><section className="guides-card" key={name}><h3><a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{name}</a></h3><p>{description}</p></section>)}</div>
       <p>Competitor descriptions are based on their published product pages, not independent speed or material-efficiency tests. Verify current pricing and compatibility with each supplier.</p>
+      <h2>What to compare, and how to test it</h2>
+      <div className="compare-scroll"><table className="compare-table">
+        <thead><tr><th scope="col">Criterion</th><th scope="col">Why it matters</th><th scope="col">How to test it</th></tr></thead>
+        <tbody>
+          <tr><td>Main job</td><td>Marker making, true-shape packing and jersey order automation are different tasks.</td><td>Write down the one task that takes your team the most time today.</td></tr>
+          <tr><td>Where it runs</td><td>A tool inside Illustrator keeps your pattern files where they already are.</td><td>Check the host application and versions on each supplier&apos;s page.</td></tr>
+          <tr><td>Sizes and quantities</td><td>Team orders mix many sizes; pairing sizes changes how many markers you cut.</td><td>Use one real order with its sizes, quantities and fabric width.</td></tr>
+          <tr><td>Checks before export</td><td>Missing or overlapping pieces are expensive once fabric is cut.</td><td>Count the pieces in each exported marker against the order.</td></tr>
+          <tr><td>Output</td><td>Your printer, plotter or cutting room needs a specific file.</td><td>Open the exported file in your RIP or cutting software.</td></tr>
+          <tr><td>Price and trial</td><td>Licences differ by period and number of computers.</td><td>Read the current prices on each supplier&apos;s own site.</td></tr>
+        </tbody>
+      </table></div>
+      <h2>Nova Nesting: strengths and limits</h2>
+      <div className="compare-proscons">
+        <section><h3>Good fit when</h3><ul><li>Your pattern pieces are already in Adobe Illustrator.</li><li>You make markers for several sizes from one order and want the sizes paired into fewer markers.</li><li>You want a check of piece count, gaps and scale before export, and a CSV report of fabric consumption.</li></ul></section>
+        <section><h3>Not the right tool when</h3><ul><li>You need pattern drafting or grading: use garment CAD software.</li><li>You need player names and numbers generated from an order list.</li><li>You do not use Adobe Illustrator.</li></ul></section>
+      </div>
+      <p>Read more: <a href="/guides/sublimation-jersey-nesting-illustrator">nesting sublimation jersey patterns in Illustrator</a> and <a href="/guides/plan-markers-mixed-size-orders">planning markers for a mixed-size order</a>.</p>
       <h2>Which sublimation workflow fits your shop?</h2>
       <p>If you already have approved patterns and need markers for several sizes, test Nova Nesting on a real order. If you need pattern grading, compare dedicated garment CAD software. If you need automated player names and numbers, evaluate jersey order automation tools separately.</p>
       <h2>Try Nova Nesting on a real order</h2>

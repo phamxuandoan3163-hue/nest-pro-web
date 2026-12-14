@@ -52,6 +52,24 @@ export default function Comparison() {
       <h2>Compare five Photoshop halftone tools</h2>
       <div className="guides-library-grid">{options.map(([name,href,description])=><section className="guides-card" key={name}><h3><a href={href} {...(href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{name}</a></h3><p>{description}</p></section>)}</div>
       <p>Descriptions reflect published product information, not an independent comparison of print durability, speed or quality.</p>
+      <h2>What to compare, and how to test it</h2>
+      <div className="compare-scroll"><table className="compare-table">
+        <thead><tr><th scope="col">Criterion</th><th scope="col">Why it matters</th><th scope="col">How to test it</th></tr></thead>
+        <tbody>
+          <tr><td>Shirt colour</td><td>Black shirts need a white underbase; white shirts do not.</td><td>Prepare one design for a black and for a white shirt.</td></tr>
+          <tr><td>Dot size at print size</td><td>Dots that are too fine are lost on film; too coarse looks rough.</td><td>Set the real print width and inspect the preview at 100%.</td></tr>
+          <tr><td>Style range</td><td>Streetwear and vintage looks need more than a plain dot screen.</td><td>Try the same artwork with several styles.</td></tr>
+          <tr><td>Export</td><td>Your RIP needs a clean transparent file.</td><td>Export a PNG and open it in your RIP.</td></tr>
+          <tr><td>Host app</td><td>A Photoshop panel needs Photoshop; a web tool does not.</td><td>Check the host application on each supplier&apos;s page.</td></tr>
+          <tr><td>Price and trial</td><td>Plans differ by period and features.</td><td>Read the current prices on each supplier&apos;s own site.</td></tr>
+        </tbody>
+      </table></div>
+      <h2>NOVA Trame: strengths and limits</h2>
+      <div className="compare-proscons">
+        <section><h3>Good fit when</h3><ul><li>You work in Photoshop and print DTF on black and white shirts.</li><li>You want many halftone looks: 180 styles across groups such as Grunge, Vintage and Patterns.</li><li>You want the LPI set from the print size and a live preview before you apply.</li></ul></section>
+        <section><h3>Not the right tool when</h3><ul><li>You do not use Photoshop: NOVA Trame is a Photoshop panel.</li><li>You want a web tool that works without installing a plugin.</li></ul></section>
+      </div>
+      <p>Read more: <a href="/guides/dtf-halftone-lpi-by-print-size">choosing the LPI by print size</a>, <a href="/guides/fix-white-haze-dtf-prints">fixing white haze on DTF prints</a> and <a href="/guides/nova-trame-vs-dtprep">NOVA Trame vs DTPrep</a>.</p>
       <h2>Halftone artwork for black and white shirts</h2>
       <p>NOVA Trame offers separate modes for black and white shirts, with adjustable white underbase choke in black-shirt mode. Choose from dot, line, shape, pattern, grunge, vintage and color styles, check the live preview at actual print size, then apply the effect and export a transparent PNG for your RIP workflow.</p>
       <h2>Test the effect before printing</h2>

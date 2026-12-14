@@ -52,6 +52,15 @@ export default function GuidesPage() {
           <a className="button dark" href="/tools/nest-pro/articles/getting-started">Start with the basics <ArrowRight size={15}/></a>
           <a className="button outline" href="#guide-library"><BookOpen size={15}/> Browse all guides</a>
         </div>
+        <nav className="guides-new" aria-label="New guides">
+          <p className="eyebrow">NEW GUIDES</p>
+          <ul>
+            <li><a href="/guides/sublimation-jersey-nesting-illustrator">How to nest sublimation jersey patterns in Illustrator</a></li>
+            <li><a href="/guides/plan-markers-mixed-size-orders">Planning markers for a mixed-size team order</a></li>
+            <li><a href="/guides/dtf-halftone-lpi-by-print-size">Choosing the LPI for DTF halftones by print size</a></li>
+            <li><a href="/guides/nova-trame-vs-dtprep">NOVA Trame vs DTPrep: choosing a DTF halftone plugin</a></li>
+          </ul>
+        </nav>
       </section>
 
       <section className="guides-start shell">
