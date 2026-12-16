@@ -8,6 +8,7 @@ export const metadata = pageMetadata({
 
 // Condensed from each product's own release notes (README inside the download package). Dates are the days the release was published.
 const NESTING = [
+  ["2.6.17", "2026-12-16", ["Fixed markers not keeping the ICC color profile of the scanned design file. The marker and the exported .ai files now use and embed the same profile as the design file, so colors no longer shift in the RIP. Scan the sizes again to record their profile.", "The Log shows the profile of each marker and warns when a file ends up with another profile or the sizes come from files with different profiles."]],
   ["2.6.16", "2026-11-29", ["New pattern check in the Check step: every piece's design is compared with the scanned piece. If the design changed, the marker cannot be exported. A rotated or scaled pattern that comes from another pattern file gets a warning, because its print may shift."]],
   ["2.6.15", "2026-11-29", ["Fixed the print of pieces with a rotated or scaled Pattern swatch shifting in the marker. The marker file is now built from a copy of the pattern file, so the print stays exactly as scanned.", "Fixed an Illustrator error when a pattern file's ruler origin lies far from its artboard."]],
   ["2.6.14", "2026-11-29", ["The design is no longer expanded: a Pattern swatch stays a Pattern swatch in the marker.", "Fixed the print of a Pattern swatch shifting against the outline when a piece is copied into the marker.", "Fixed garbled text in the panel."]],
