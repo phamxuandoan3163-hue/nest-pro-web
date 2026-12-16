@@ -37,15 +37,17 @@ const STEPS = [
 ];
 const PLANS = [
   { name: "Dùng thử", price: "$0", period: "trong 7 ngày", text: "Thử NOVA Trame với 21 kiểu trame cơ bản trên chính thiết kế của bạn.", features: ["21 kiểu trame", "Trame chấm và hạt cổ điển", "7 ngày dùng thử", "Xem trước trực tiếp"], trial: true },
-  { name: "Tháng", price: "$5", period: "mỗi tháng", text: "96 kiểu cho một đợt sản xuất hoặc tháng nhiều đơn.", features: ["96 kiểu trame", "Thêm streetwear, chấm đặc biệt, nét", "30 ngày sử dụng", "LPI theo khổ in", "Cập nhật phiên bản mới"] },
-  { name: "Năm", price: "$50", period: "mỗi năm", text: "128 kiểu cho công việc hằng ngày, rẻ hơn trả theo tháng.", features: ["128 kiểu trame", "Thêm hiệu ứng áo thun xu hướng", "12 tháng sử dụng", "LPI theo khổ in", "Cập nhật phiên bản mới"] },
-  { name: "Năm Pro", price: "$60", period: "mỗi năm", text: "Đủ 180 kiểu cho sản xuất đòi hỏi cao.", features: ["180 kiểu trame", "Thêm vintage, hiệu ứng cũ, màu CMYK / spot", "Mọi thứ của gói Năm", "Cập nhật phiên bản mới"], pro: true }
+  { name: "Tháng", price: "$5", period: "mỗi tháng", billing: "Thuê bao — tự gia hạn mỗi tháng với giá 5 US$/tháng cộng thuế (nếu có) cho đến khi hủy. Hủy bất cứ lúc nào; bạn vẫn dùng đến hết kỳ đã trả.", text: "96 kiểu cho một đợt sản xuất hoặc tháng nhiều đơn.", features: ["96 kiểu trame", "Thêm streetwear, chấm đặc biệt, nét", "Tính tiền theo tháng, hủy bất cứ lúc nào", "LPI theo khổ in", "Cập nhật phiên bản mới"] },
+  { name: "Năm", price: "$50", period: "mỗi năm", billing: "Thuê bao — tự gia hạn mỗi năm với giá 50 US$/năm cộng thuế (nếu có) cho đến khi hủy. Hủy bất cứ lúc nào; bạn vẫn dùng đến hết kỳ đã trả.", text: "128 kiểu cho công việc hằng ngày, rẻ hơn trả theo tháng.", features: ["128 kiểu trame", "Thêm hiệu ứng áo thun xu hướng", "Tính tiền theo năm, hủy bất cứ lúc nào", "LPI theo khổ in", "Cập nhật phiên bản mới"] },
+  { name: "Năm Pro", price: "$60", period: "mỗi năm", billing: "Thuê bao — tự gia hạn mỗi năm với giá 60 US$/năm cộng thuế (nếu có) cho đến khi hủy. Hủy bất cứ lúc nào; bạn vẫn dùng đến hết kỳ đã trả.", text: "Đủ 180 kiểu cho sản xuất đòi hỏi cao.", features: ["180 kiểu trame", "Thêm vintage, hiệu ứng cũ, màu CMYK / spot", "Mọi thứ của gói Năm", "Cập nhật phiên bản mới"], pro: true }
 ];
 const FAQ = [
   ["NOVA Trame chạy trên Photoshop bản nào?", "Photoshop CC 2015 trở lên, trên Windows và macOS, cài không cần Creative Cloud."],
   ["Dùng thử có cần thanh toán không?", "Không. Bản dùng thử 7 ngày bắt đầu ngay trong plugin, không cần nhập thẻ."],
   ["Mua xong nhận key thế nào?", "Key bản quyền được gửi qua email sau khi thanh toán. Dán key vào panel NOVA Trame trong Photoshop để kích hoạt."],
-  ["Thanh toán bằng gì?", "Thanh toán qua Paddle bằng thẻ quốc tế, giá tính bằng USD."]
+  ["Thanh toán bằng gì?", "Thanh toán qua Paddle bằng thẻ quốc tế. Giá tính bằng USD, chưa gồm VAT; thuế được tính theo quốc gia của bạn và hiện ở bước thanh toán trước khi trả tiền."],
+  ["Gói trả phí có tự gia hạn không?", "Có. Gói Tháng tự gia hạn mỗi tháng, gói Năm và Năm Pro tự gia hạn mỗi năm, cùng mức giá, cho đến khi bạn hủy."],
+  ["Hủy gia hạn thế nào?", "Bấm link quản lý thuê bao trong email biên nhận của Paddle, hoặc email support@ainovanesting.pro. Bạn vẫn dùng được đến hết kỳ đã trả tiền."]
 ];
 
 const SCHEMA = { "@context": "https://schema.org", "@graph": [
@@ -67,7 +69,7 @@ export default function TrameVi() {
         <h1>NOVA Trame<span className="h1-sub">Plugin tách trame in DTF cho Photoshop</span></h1>
         <p className="tool-intro">Thư viện kiểu trame làm riêng cho in DTF trên áo đen và áo trắng.</p>
         <p className="tool-description">Chọn trong {data.styles.length} kiểu trame, LPI tự tính theo khổ in, xem trước trực tiếp rồi mới áp dụng.</p>
-        <div className="tool-hero-actions"><a className="button dark" href={ZIP} download>Tải về và dùng thử miễn phí</a><a className="button outline" href="#bang-gia">Xem bảng giá</a></div>
+        <div className="tool-hero-actions"><a className="button dark" href={ZIP} download>Tải về và dùng thử miễn phí</a><a className="button outline" href="#bang-gia">Từ $5/tháng — Xem bảng giá</a></div>
       </div>
       <div className="tool-preview tool-video-preview trame-video"><div className="tool-video-frame"><HeroVideo poster="/trame/nova-trame-video-poster.webp" src="/trame/nova-trame-video.mp4" label="Video giới thiệu NOVA Trame"/></div></div>
     </section>
@@ -86,16 +88,23 @@ export default function TrameVi() {
     </div></section>
 
     <section id="bang-gia" className="trame-pricing shell">
-      <div className="tool-section-head"><p className="eyebrow">BẢNG GIÁ</p><h2>Giá NOVA Trame.</h2><p>Giá tính bằng USD, thanh toán qua Paddle trên trang tiếng Anh.</p></div>
+      <div className="tool-section-head"><p className="eyebrow">BẢNG GIÁ</p><h2>Giá NOVA Trame.</h2><p>Giá tính bằng USD, chưa gồm VAT. Gói trả phí là thuê bao tự gia hạn cho đến khi bạn hủy. Thanh toán qua Paddle trên trang tiếng Anh.</p></div>
       <div className="trame-plans">{PLANS.map(p => <article key={p.name} className={"trame-plan" + (p.pro ? " trame-plan-pro" : "")}>
         {p.pro && <span className="trame-badge">NÊN CHỌN</span>}
         <h3>{p.name}</h3>
         <p className="trame-price"><b>{p.price}</b><span>{p.period}</span></p>
+        {p.billing && <p className="trame-billing">{p.billing}</p>}
         <p className="trame-plan-text">{p.text}</p>
         <ul>{p.features.map(f => <li key={f}>✓ {f}</li>)}</ul>
         {p.trial ? <a className="trame-cta" href={ZIP} download>Dùng thử miễn phí</a> : <a className="trame-cta" href="/trame-preview#pricing">Mua gói {p.name}</a>}
       </article>)}</div>
-      <p className="trame-note">Sau khi thanh toán, key bản quyền được gửi qua email. Bản dùng thử 7 ngày bắt đầu ngay trong plugin, không cần thanh toán.</p>
+      <ul className="trame-terms">
+        <li><b>Thanh toán:</b> qua Paddle. Key bản quyền được gửi qua email ngay sau khi thanh toán.</li>
+        <li><b>Gia hạn:</b> gói Tháng tự gia hạn mỗi tháng, gói Năm / Năm Pro tự gia hạn mỗi năm, cùng mức giá, cho đến khi bạn hủy. Hủy bằng link trong email biên nhận Paddle hoặc email <a href="mailto:support@ainovanesting.pro">support@ainovanesting.pro</a>; bạn vẫn dùng đến hết kỳ đã trả.</li>
+        <li><b>Thuế:</b> giá chưa gồm VAT và thuế địa phương. Thuế được tính theo quốc gia của bạn và hiện ở bước thanh toán trước khi trả tiền.</li>
+        <li><b>Dùng thử:</b> 7 ngày, bắt đầu ngay trong plugin, không cần thẻ và không cần email.</li>
+      </ul>
+      <p className="trame-note"><a href="/policies#license">Điều khoản thuê bao (tiếng Anh)</a> · <a href="/policies#refunds">Hoàn tiền</a> · <a href="/support">Hỗ trợ</a></p>
     </section>
 
     <section className="tool-resources shell">
@@ -129,6 +138,9 @@ export default function TrameVi() {
       .trame-plan-pro .trame-cta{background:#b9ecd0;color:#0d1f16;border-color:#b9ecd0}
       .trame-badge{position:absolute;top:18px;right:18px;background:#b9ecd0;color:#0d1f16;border-radius:999px;padding:4px 10px;font-size:.7rem;font-weight:700}
       .trame-note{opacity:.6;font-size:.85rem;margin-top:20px}
+      .trame-note a,.trame-terms a{text-decoration:underline;text-underline-offset:3px}
+      .trame-billing{font-size:.82rem;color:#b9ecd0;opacity:.85;margin:-4px 0 10px}
+      .trame-terms{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px;font-size:.88rem;opacity:.8;line-height:1.5}
     `}</style>
   </main>;
 }

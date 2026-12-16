@@ -22,10 +22,12 @@ const GROUPS = [
     ["Which Photoshop versions work?", "NOVA Trame works with Photoshop CC 2015 and later, on Windows and macOS, and does not need Creative Cloud to install."]
   ]],
   ["Trial, licenses and billing", [
-    ["How does the free trial work?", "Both tools start with a 7-day free trial, once per computer. The trial is started from inside the panel, with no payment needed."],
+    ["How does the free trial work?", "Both tools start with a 7-day free trial, once per computer. The trial is started from inside the panel. No card, payment or email is needed."],
     ["How many computers can I use?", "For Nova Nesting, Annual covers 1 computer and Annual Pro is designed for up to 2 computers. The pricing section of each product page lists the plans and limits."],
     ["How do I get my license key?", "Pay at the secure Paddle checkout. Your license key is emailed to you straight away. Paste it into the panel and activate."],
-    ["Does a plan renew automatically?", "A time-limited license ends at the end of the period you bought and does not renew automatically, unless checkout clearly shows a recurring subscription and asks for your consent. See the policies page for the details."],
+    ["Does a plan renew automatically?", "It depends on the product. Nova Nesting licenses are one-time payments: they end at the end of the period you bought and never renew. NOVA Trame plans are subscriptions: Monthly renews every month and Yearly / Yearly Pro renew every year until you cancel. See the policies page for the details."],
+    ["How do I cancel a NOVA Trame subscription?", "Use the subscription link in your Paddle receipt email, or email support@ainovanesting.pro. You keep access until the end of the period already paid."],
+    ["Do prices include VAT?", "No. Prices are in USD and exclude VAT and local taxes. Taxes are calculated at checkout based on your country and shown before you pay."],
     ["Can I work offline?", "The panel checks the license online. After a successful check it keeps working offline for up to 24 hours. If the network is blocked, use offline activation: open the activation page in a browser, enter your key and device code, and paste the code it returns. If the computer's clock is set back, the panel pauses until the date and time are correct."],
     ["What about refunds?", "Read the refund policy on the policies page. It explains when a refund request is reviewed and what to include."]
   ]],

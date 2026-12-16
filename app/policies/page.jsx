@@ -16,8 +16,10 @@ const sections = [
   ]},
   { id: "license", eyebrow: "02 / LICENSES", title: "License period, renewals and cancellation", paragraphs: [
     "The license period, included product, activation instructions and any usage limits are the ones stated on the official checkout screen and in the purchase confirmation. Keep your receipt and license email for reference.",
-    "Unless checkout clearly identifies a recurring subscription and asks for your consent, a time-limited license expires at the end of the purchased period and does not automatically renew.",
-    "If a recurring subscription is offered in the future, its price, billing interval and cancellation method must be shown before payment. Use the subscription or payment-provider controls identified in your receipt to stop the next renewal. Cancellation does not normally shorten a period already paid for unless applicable law or the purchase terms require otherwise.",
+    ["Subscriptions (NOVA Trame)", "NOVA Trame plans are subscriptions that renew automatically at the end of each billing period (monthly or yearly) at the then-current price plus applicable taxes, until you cancel. You can cancel at any time from the link in your Paddle receipt email, or by contacting support@ainovanesting.pro. Cancelling stops future renewals; your license stays active until the end of the period you already paid for."],
+    // TODO [owner to confirm]: add "We will email a reminder before a yearly renewal is charged." only if Paddle renewal reminder emails are enabled.
+    ["One-time licenses (Nova Nesting)", "Nova Nesting plans are one-time payments for the stated access period. They never auto-renew and no further charge is made when the period ends."],
+    ["Taxes", "Prices in USD, excluding VAT and local taxes. Taxes are calculated at checkout based on your country and shown before you pay."],
     "License transfers, device changes, resets and re-activation may depend on the product's published activation rules. Contact support before sharing credentials or attempting to transfer a license."
   ]},
   { id: "refunds", eyebrow: "03 / REFUNDS", title: "Refunds and payment issues", paragraphs: [
@@ -29,7 +31,7 @@ const sections = [
   { id: "privacy", eyebrow: "04 / PRIVACY", title: "Privacy overview", paragraphs: [
     "Purchase and support workflows may require information such as your email address, order reference, product/license status and messages you send to support. This information should be used only for purposes such as delivering a purchase, managing a license, preventing fraud, maintaining the service and responding to support requests.",
     "Payments should be handled by the payment provider used at checkout. Do not send payment-card details, account passwords or license secrets through public channels.",
-    "NOVA Trame payments are processed by Paddle, which emails your license key to you after purchase.",
+    "Nova Nesting and NOVA Trame payments are processed by Paddle, which emails your license key to you after purchase.",
     "If you sign up with the optional email form on a product page, we store your email address, the product and the page you signed up on, and use them only to send setup tips and update notes for that product. Every email has an unsubscribe link, and you can also ask support to delete your address. We do not sell or share the list.",
     "For any privacy question, contact support@ainovanesting.pro. Applicable privacy rights depend on the law that governs your purchase and location."
   ]}
@@ -40,10 +42,10 @@ export default function PoliciesPage() {
     <header className="nav-wrap"><nav className="nav shell"><a href="/" className="brand brand-mark-link" aria-label="Nova Nesting home" title="Nova Nesting"><img src="/media/nova-nesting-logo-200.webp" className="brand-mark-img" alt="NOVA NESTING AI logo" width={120} height={100}/></a><NavLinks/><a href="/support" className="nav-buy">Support <span aria-hidden="true">↗</span></a></nav></header>
     <div className="shell utility-shell">
       <div className="utility-breadcrumb"><Link href="/">Home</Link><span>/</span><span>Policies</span></div>
-      <header className="utility-hero"><p className="eyebrow">POLICIES & CUSTOMER INFORMATION</p><h1>Clear terms.<br/><em>Fair expectations.</em></h1><p>Review the baseline policies for using Nova Nesting, managing a license and resolving a purchase issue.</p><p className="policy-updated">Last updated: November 20, 2026</p></header>
+      <header className="utility-hero"><p className="eyebrow">POLICIES & CUSTOMER INFORMATION</p><h1>Clear terms.<br/><em>Fair expectations.</em></h1><p>Review the baseline policies for using Nova Nesting, managing a license and resolving a purchase issue.</p><p className="policy-updated">Last updated: December 16, 2026</p></header>
       <nav className="policy-jump" aria-label="Policy sections"><a href="#terms">Terms of use</a><a href="#license">License & renewal</a><a href="#refunds">Refunds</a><a href="#privacy">Privacy</a></nav>
       <div className="policy-content">
-        {sections.map((section) => <section id={section.id} key={section.id} className="policy-section"><p className="eyebrow">{section.eyebrow}</p><h2>{section.title}</h2>{section.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}</section>)}
+        {sections.map((section) => <section id={section.id} key={section.id} className="policy-section"><p className="eyebrow">{section.eyebrow}</p><h2>{section.title}</h2>{section.paragraphs.map((paragraph, i) => Array.isArray(paragraph) ? <div key={i}><h3 className="policy-subhead">{paragraph[0]}</h3><p>{paragraph[1]}</p></div> : <p key={i}>{paragraph}</p>)}</section>)}
       </div>
       <aside className="policy-note"><strong>Need help with an order?</strong><p>Use the support instructions in your purchase confirmation and include the order reference. Do not post license keys or payment details publicly.</p><Link className="button dark" href="/support">Visit support <span aria-hidden="true">→</span></Link></aside>
     </div>
