@@ -159,7 +159,7 @@ function Home(){
         <h1 className="hero-h1-seo">Apparel nesting and DTF halftone tools for Illustrator and Photoshop</h1>
         <p className="hero-tagline">Less manual work.<br/><em>Full control.</em></p>
         <p className="directory-lead">Nova Nesting makes your markers in Illustrator: scan each size, pair sizes, nest on the fabric width and export the files. NOVA Trame turns artwork into DTF-ready halftones in Photoshop. Try either one free for 7 days, on your own files.</p>
-        <div className="directory-actions"><a className="button dark" href="/nest-pro/NOVA-NESTING-AI-Setup_v2.6.16.zip" download><Download size={16}/> Free trial for Illustrator</a><a className="button outline" href="/trame/NOVA-NESTING-TRAME-SET_UP.zip" download><Download size={15}/> Free trial for Photoshop</a></div>
+        <div className="directory-actions"><a className="button dark" href="/nest-pro/NOVA-NESTING-AI-Setup_v2.6.17.zip" download><Download size={16}/> Free trial for Illustrator</a><a className="button outline" href="/trame/NOVA-NESTING-TRAME-SET_UP.zip" download><Download size={15}/> Free trial for Photoshop</a></div>
         <p style={{margin:"16px 0 0",fontSize:14,color:"#9a9f9f"}}><a href="#tools" style={{textDecoration:"underline",textUnderlineOffset:3}}>Explore tools</a> &nbsp;·&nbsp; <a href="#workflow" style={{textDecoration:"underline",textUnderlineOffset:3}}>See the workflow</a></p>
         <ul style={{display:"flex",flexWrap:"wrap",gap:"8px 22px",listStyle:"none",padding:0,margin:"26px 0 0",fontSize:12,color:"#9a9f9f"}}>{["7-day free trial","Works on your own files","Email support"].map(t=><li key={t} style={{display:"flex",alignItems:"center",gap:7}}><Check size={14} color="#35d07f"/>{t}</li>)}</ul>
       </div>
