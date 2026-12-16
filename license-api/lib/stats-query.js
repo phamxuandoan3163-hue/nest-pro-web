@@ -1,4 +1,4 @@
-import { db } from "./db";
+import { statsDb } from "./db";
 import { ensureSiteEvents } from "./site-stats";
 import { nestDb } from "./nest";
 import { subscriberCount } from "./subscribers";
@@ -39,6 +39,26 @@ function withTimeout(promise, ms, what) {
       }, ms);
     })
   ]).finally(() => clearTimeout(timer));
+}
+
+// Runs fn(tx) in a transaction whose statements the DATABASE stops after `ms`
+// (SET LOCAL statement_timeout), so a slow query never keeps running after the page gave up,
+// even when a cancel request cannot get through the connection pooler.
+// Logs how long each step took, to find the slow one in the Vercel logs.
+async function timed(sql, ms, what, fn) {
+  const started = Date.now();
+  try {
+    const result = await withTimeout(sql.begin(async (tx) => {
+      await tx.unsafe("SET LOCAL statement_timeout = " + Math.floor(ms));
+      return fn(tx);
+    }), ms + 3000, what);
+    console.log("stats: " + what + " " + (Date.now() - started) + "ms");
+    return result;
+  } catch (e) {
+    console.error("stats: " + what + " failed after " + (Date.now() - started) + "ms: " + ((e && e.message) || e));
+    if (e && e.code === "57014") throw new Error(what + " took longer than " + ms / 1000 + "s");
+    throw e;
+  }
 }
 
 // Website figures come from a daily rollup instead of the raw site_events rows:
@@ -89,18 +109,19 @@ const ROLLUP_CHUNK_DAYS = 7;
 async function fillRollup(sql, keys) {
   const finished = keys.slice(0, -1);
   if (!finished.length) return;
-  const done = await withTimeout(sql`SELECT to_char(d, 'YYYY-MM-DD') AS d FROM site_daily_done WHERE d >= ${finished[0]}`, 15000, "Reading the daily summary");
+  const done = await timed(sql, 15000, "Reading the daily summary",
+    (tx) => tx`SELECT to_char(d, 'YYYY-MM-DD') AS d FROM site_daily_done WHERE d >= ${finished[0]}`);
   const have = new Set(done.map((r) => r.d));
   const missing = finished.filter((d) => !have.has(d));
   for (let i = 0; i < missing.length; i += ROLLUP_CHUNK_DAYS) {
     const chunk = missing.slice(i, i + ROLLUP_CHUNK_DAYS);
     const next = new Date(vnMidnight(chunk[chunk.length - 1]).getTime() + 86400000);
     // Days already summarised in between are skipped by ON CONFLICT, so a chunk may span a gap.
-    await withTimeout(sql.begin(async (tx) => {
+    await timed(sql, 25000, "Summarising " + chunk[0] + " to " + chunk[chunk.length - 1], async (tx) => {
       await tx`SET LOCAL work_mem = '32MB'`;
       await tx`INSERT INTO site_daily (d, dim, a, b, c, n, v) ${rollupRows(tx, vnMidnight(chunk[0]), next)} ON CONFLICT DO NOTHING`;
       await tx`INSERT INTO site_daily_done ${tx(chunk.map((d) => ({ d })), "d")} ON CONFLICT DO NOTHING`;
-    }), 25000, "Summarising " + chunk[0] + " to " + chunk[chunk.length - 1]);
+    });
   }
 }
 
@@ -194,8 +215,8 @@ function nestQuery(sql, sinceTs) {
 }
 
 async function computeNest(sinceTs, keys) {
-  const sql = await withTimeout(nestDb(), 15000, "Preparing the nest_* tables");
-  const rows = await withTimeout(nestQuery(sql, sinceTs), 20000, "The Nova Nesting query");
+  await withTimeout(nestDb(), 15000, "Preparing the nest_* tables");
+  const rows = await timed(statsDb(), 20000, "The Nova Nesting query", (tx) => nestQuery(tx, sinceTs));
   const { daily, countries, cities, active, converted, purchases, recent } = rows[0].data;
   const pick = (d, kind) => (daily.find((r) => r.d === d && r.kind === kind) || {}).n || 0;
   const series = keys.map((d) => ({ d, trials: pick(d, "trial"), activations: pick(d, "paid") }));
@@ -232,7 +253,7 @@ export async function loadStats(days, { fresh = false } = {}) {
 }
 
 async function computeStats(days) {
-  const sql = db();
+  const sql = statsDb();
   const keys = dayKeys(days);
   const since = keys[0];
   // Midnight Vietnam time (UTC+7, no daylight saving) at the start of the range.
@@ -246,7 +267,7 @@ async function computeStats(days) {
   const loadWebsite = async () => {
     await withTimeout(ensureRollup(sql), 15000, "Preparing the site_daily table");
     await fillRollup(sql, keys);
-    return withTimeout(statsQuery(sql, sinceTs, since, today), 20000, "The statistics query");
+    return timed(sql, 20000, "The statistics query", (tx) => statsQuery(tx, sinceTs, since, today));
   };
   let rows;
   try {
