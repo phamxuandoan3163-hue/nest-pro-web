@@ -26,47 +26,118 @@ function maskEmail(email) {
 }
 
 // Fails with a readable error instead of leaving the page loading forever.
+// A postgres.js query passed in is also cancelled on the server, so an abandoned query
+// does not keep the database busy (and slow down the next attempt).
 function withTimeout(promise, ms, what) {
   let timer;
   return Promise.race([
     promise,
-    new Promise((_, reject) => { timer = setTimeout(() => reject(new Error(what + " took longer than " + ms / 1000 + "s")), ms); })
+    new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        if (promise && typeof promise.cancel === "function") promise.cancel();
+        reject(new Error(what + " took longer than " + ms / 1000 + "s"));
+      }, ms);
+    })
   ]).finally(() => clearTimeout(timer));
+}
+
+// Website figures come from a daily rollup instead of the raw site_events rows:
+// a finished day (Vietnam time) never changes, so it is summarised once into site_daily
+// and every later page load only adds up a few hundred small rows. Only today is read live.
+// Visitor ids are salted per day, so daily visitor counts add up across days.
+// Each row: day, dimension, up to three keys (a, b, c), events (n) and distinct visitors (v).
+let rollupReady = null;
+function ensureRollup(sql) {
+  if (!rollupReady) {
+    rollupReady = sql.unsafe(`
+      CREATE TABLE IF NOT EXISTS site_daily (
+        d DATE NOT NULL,
+        dim TEXT NOT NULL,
+        a TEXT NOT NULL DEFAULT '',
+        b TEXT NOT NULL DEFAULT '',
+        c TEXT NOT NULL DEFAULT '',
+        n INTEGER NOT NULL,
+        v INTEGER NOT NULL,
+        PRIMARY KEY (d, dim, a, b, c)
+      );
+      CREATE TABLE IF NOT EXISTS site_daily_done (d DATE PRIMARY KEY);`).catch((e) => { rollupReady = null; throw e; });
+  }
+  return rollupReady;
+}
+
+// The rollup rows for events in [fromTs, toTs).
+function rollupRows(sql, fromTs, toTs) {
+  return sql`
+    WITH s AS MATERIALIZED (
+      SELECT (at AT TIME ZONE ${TZ})::date AS d, type, path, label, referrer_host, country, region, city, device, visitor
+      FROM site_events WHERE at >= ${fromTs} AND at < ${toTs})
+    SELECT d, 'type' AS dim, type AS a, '' AS b, '' AS c, COUNT(*)::int AS n, COUNT(DISTINCT visitor)::int AS v FROM s GROUP BY d, type
+    UNION ALL SELECT d, 'country', country, '', '', COUNT(*), COUNT(DISTINCT visitor) FROM s WHERE type = 'pageview' GROUP BY d, country
+    UNION ALL SELECT d, 'city', country, region, city, COUNT(*), COUNT(DISTINCT visitor) FROM s WHERE type = 'pageview' AND city <> '' GROUP BY d, country, region, city
+    UNION ALL SELECT d, 'page', path, '', '', COUNT(*), COUNT(DISTINCT visitor) FROM s WHERE type = 'pageview' GROUP BY d, path
+    UNION ALL SELECT d, 'referrer', referrer_host, '', '', COUNT(*), COUNT(DISTINCT visitor) FROM s WHERE type = 'pageview' AND referrer_host <> '' GROUP BY d, referrer_host
+    UNION ALL SELECT d, 'device', device, '', '', COUNT(*), COUNT(DISTINCT visitor) FROM s WHERE type = 'pageview' GROUP BY d, device
+    UNION ALL SELECT d, 'download', path, label, '', COUNT(*), COUNT(DISTINCT visitor) FROM s WHERE type = 'download' GROUP BY d, path, label
+    UNION ALL SELECT d, 'checkout', type, label, '', COUNT(*), COUNT(DISTINCT visitor) FROM s WHERE type IN ('checkout_open', 'checkout_done') GROUP BY d, type, label`;
+}
+
+const vnMidnight = (day) => new Date(day + "T00:00:00+07:00");
+const ROLLUP_CHUNK_DAYS = 7;
+
+// Summarises every finished day of the range that is not in site_daily yet, a week per statement.
+// Normally there is nothing to do, or only yesterday.
+async function fillRollup(sql, keys) {
+  const finished = keys.slice(0, -1);
+  if (!finished.length) return;
+  const done = await withTimeout(sql`SELECT to_char(d, 'YYYY-MM-DD') AS d FROM site_daily_done WHERE d >= ${finished[0]}`, 15000, "Reading the daily summary");
+  const have = new Set(done.map((r) => r.d));
+  const missing = finished.filter((d) => !have.has(d));
+  for (let i = 0; i < missing.length; i += ROLLUP_CHUNK_DAYS) {
+    const chunk = missing.slice(i, i + ROLLUP_CHUNK_DAYS);
+    const next = new Date(vnMidnight(chunk[chunk.length - 1]).getTime() + 86400000);
+    // Days already summarised in between are skipped by ON CONFLICT, so a chunk may span a gap.
+    await withTimeout(sql.begin(async (tx) => {
+      await tx`SET LOCAL work_mem = '32MB'`;
+      await tx`INSERT INTO site_daily (d, dim, a, b, c, n, v) ${rollupRows(tx, vnMidnight(chunk[0]), next)} ON CONFLICT DO NOTHING`;
+      await tx`INSERT INTO site_daily_done ${tx(chunk.map((d) => ({ d })), "d")} ON CONFLICT DO NOTHING`;
+    }), 25000, "Summarising " + chunk[0] + " to " + chunk[chunk.length - 1]);
+  }
 }
 
 // Every section of the dashboard in ONE statement (one round trip to the database).
 // The API runs far from the database, so each extra query costs a few hundred ms.
-function statsQuery(sql, sinceTs) {
+function statsQuery(sql, sinceTs, since, today) {
   const tz = TZ;
   return sql`
-    WITH s AS (SELECT * FROM site_events WHERE at >= ${sinceTs}),
-         pv AS (SELECT * FROM s WHERE type = 'pageview'),
+    WITH r AS (
+           SELECT d, dim, a, b, c, n, v FROM site_daily WHERE d >= ${since} AND d < ${today}
+           UNION ALL
+           SELECT * FROM (${rollupRows(sql, vnMidnight(today), new Date(vnMidnight(today).getTime() + 86400000))}) live),
          lic AS (SELECT * FROM trame_licenses WHERE paddle_transaction_id IS NOT NULL AND plan_key <> 'trial')
     SELECT json_build_object(
       'totals', (SELECT COALESCE(json_agg(t), '[]') FROM (
-          SELECT type, COUNT(*)::int AS n, COUNT(DISTINCT visitor)::int AS v FROM s GROUP BY type) t),
+          SELECT a AS type, SUM(n)::int AS n, SUM(v)::int AS v FROM r WHERE dim = 'type' GROUP BY a) t),
       'daily', (SELECT COALESCE(json_agg(t), '[]') FROM (
-          SELECT to_char(at AT TIME ZONE ${tz}, 'YYYY-MM-DD') AS d, type, COUNT(*)::int AS n, COUNT(DISTINCT visitor)::int AS v
-          FROM s GROUP BY 1, 2) t),
+          SELECT to_char(d, 'YYYY-MM-DD') AS d, a AS type, n, v FROM r WHERE dim = 'type') t),
       'countries', (SELECT COALESCE(json_agg(t ORDER BY t.v DESC, t.n DESC), '[]') FROM (
-          SELECT country, COUNT(*)::int AS n, COUNT(DISTINCT visitor)::int AS v FROM pv
-          GROUP BY country ORDER BY v DESC, n DESC LIMIT 15) t),
+          SELECT a AS country, SUM(n)::int AS n, SUM(v)::int AS v FROM r WHERE dim = 'country'
+          GROUP BY a ORDER BY v DESC, n DESC LIMIT 15) t),
       'cities', (SELECT COALESCE(json_agg(t ORDER BY t.v DESC), '[]') FROM (
-          SELECT country, region, city, COUNT(DISTINCT visitor)::int AS v FROM pv WHERE city <> ''
-          GROUP BY 1, 2, 3 ORDER BY v DESC LIMIT 12) t),
+          SELECT a AS country, b AS region, c AS city, SUM(v)::int AS v FROM r WHERE dim = 'city'
+          GROUP BY a, b, c ORDER BY v DESC LIMIT 12) t),
       'pages', (SELECT COALESCE(json_agg(t ORDER BY t.n DESC), '[]') FROM (
-          SELECT path, COUNT(*)::int AS n, COUNT(DISTINCT visitor)::int AS v FROM pv
-          GROUP BY path ORDER BY n DESC LIMIT 10) t),
+          SELECT a AS path, SUM(n)::int AS n, SUM(v)::int AS v FROM r WHERE dim = 'page'
+          GROUP BY a ORDER BY n DESC LIMIT 10) t),
       'referrers', (SELECT COALESCE(json_agg(t ORDER BY t.v DESC), '[]') FROM (
-          SELECT referrer_host AS host, COUNT(DISTINCT visitor)::int AS v FROM pv WHERE referrer_host <> ''
-          GROUP BY 1 ORDER BY v DESC LIMIT 8) t),
+          SELECT a AS host, SUM(v)::int AS v FROM r WHERE dim = 'referrer'
+          GROUP BY a ORDER BY v DESC LIMIT 8) t),
       'devices', (SELECT COALESCE(json_agg(t ORDER BY t.v DESC), '[]') FROM (
-          SELECT device, COUNT(DISTINCT visitor)::int AS v FROM pv GROUP BY device) t),
+          SELECT a AS device, SUM(v)::int AS v FROM r WHERE dim = 'device' GROUP BY a) t),
       'downloads', (SELECT COALESCE(json_agg(t ORDER BY t.n DESC), '[]') FROM (
-          SELECT path, label, COUNT(*)::int AS n, COUNT(DISTINCT visitor)::int AS v FROM s WHERE type = 'download'
-          GROUP BY 1, 2 ORDER BY n DESC LIMIT 8) t),
+          SELECT a AS path, b AS label, SUM(n)::int AS n, SUM(v)::int AS v FROM r WHERE dim = 'download'
+          GROUP BY a, b ORDER BY n DESC LIMIT 8) t),
       'checkouts', (SELECT COALESCE(json_agg(t), '[]') FROM (
-          SELECT type, label, COUNT(*)::int AS n FROM s WHERE type IN ('checkout_open', 'checkout_done') GROUP BY 1, 2) t),
+          SELECT a AS type, b AS label, SUM(n)::int AS n FROM r WHERE dim = 'checkout' GROUP BY a, b) t),
       'first', (SELECT MIN(at) FROM site_events),
       'purchases', (SELECT COALESCE(json_agg(t), '[]') FROM (
           SELECT to_char(created_at AT TIME ZONE ${tz}, 'YYYY-MM-DD') AS d, plan_key, price_id, COUNT(*)::int AS n
@@ -165,20 +236,26 @@ async function computeStats(days) {
   const keys = dayKeys(days);
   const since = keys[0];
   // Midnight Vietnam time (UTC+7, no daylight saving) at the start of the range.
-  const sinceTs = new Date(since + "T00:00:00+07:00");
+  const sinceTs = vnMidnight(since);
 
   // Runs alongside the website query; an error here only hides the Nova Nesting section.
   const subsPromise = subscriberCount();
   const nestPromise = computeNest(sinceTs, keys).catch((e) => ({ error: String((e && e.message) || e) }));
 
+  const today = keys[keys.length - 1];
+  const loadWebsite = async () => {
+    await withTimeout(ensureRollup(sql), 15000, "Preparing the site_daily table");
+    await fillRollup(sql, keys);
+    return withTimeout(statsQuery(sql, sinceTs, since, today), 20000, "The statistics query");
+  };
   let rows;
   try {
-    rows = await withTimeout(statsQuery(sql, sinceTs), 20000, "The statistics query");
+    rows = await loadWebsite();
   } catch (e) {
     // site_events does not exist until the first visit is recorded: create it, then retry once.
     if (e && e.code === "42P01") {
       await withTimeout(ensureSiteEvents(), 15000, "Preparing the site_events table");
-      rows = await withTimeout(statsQuery(sql, sinceTs), 20000, "The statistics query");
+      rows = await loadWebsite();
     } else {
       throw e;
     }
