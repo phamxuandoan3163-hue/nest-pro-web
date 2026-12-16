@@ -1302,6 +1302,7 @@ body{
 .license-price>small{font-size:12px;color:#9ba3a1}
 .license-card-featured .license-price>span{color:#f3f4f1}
 .license-note{margin:20px 0 0;color:#858e8d;font-size:12px;line-height:1.8}
+.license-note a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .license-page .license-card{min-height:480px}
 .license-page .license-card h3{margin-top:25px}
 .license-page .license-card>p{min-height:58px}

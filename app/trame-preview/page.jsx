@@ -38,9 +38,9 @@ const groupPlans = (id) => PLAN_ORDER.filter(name => planRank(name) >= planRank(
 
 const PLANS = [
   { kicker: "START HERE", name: "Free trial", price: "$0", period: "for 7 days", text: "Test NOVA Trame with 21 classic styles on your own artwork before you commit.", features: ["21 halftone styles", "Classic dot and grain halftones", "7-day trial period", "Live preview"] },
-  { kicker: "FLEXIBLE", name: "Monthly", price: "$5", period: "per month", priceId: priceFor("monthly"), text: "96 styles for a production run, a busy month, or occasional jobs.", features: ["96 halftone styles", "Adds streetwear, special dots and line patterns", "30 days of licensed access", "Print-size LPI", "Continuous updates to new versions"] },
-  { kicker: "STANDARD", name: "Yearly", price: "$50", period: "per year", priceId: priceFor("yearly"), text: "128 styles for everyday halftone work, with a full year of access at a lower price than monthly.", features: ["128 halftone styles", "Adds trending tee effects", "12 months of licensed access", "Print-size LPI", "Continuous updates to new versions"] },
-  { kicker: "PRO TIER", name: "Yearly Pro", price: "$60", period: "per year", recommended: true, priceId: priceFor("yearly_pro"), text: "All 180 styles, for demanding production and longer work sessions.", features: ["180 halftone styles", "Adds vintage and distressed styles, CMYK / spot colors", "Everything in Yearly", "Built for demanding production", "Continuous updates to new versions"] }
+  { kicker: "FLEXIBLE", name: "Monthly", price: "$5", period: "per month", billing: "Subscription — renews every month until you cancel", priceId: priceFor("monthly"), text: "96 styles for a production run, a busy month, or occasional jobs.", features: ["96 halftone styles", "Adds streetwear, special dots and line patterns", "Billed monthly, cancel anytime", "Print-size LPI", "Continuous updates to new versions"] },
+  { kicker: "STANDARD", name: "Yearly", price: "$50", period: "per year", billing: "Subscription — renews every year until you cancel", priceId: priceFor("yearly"), text: "128 styles for everyday halftone work, with a full year of access at a lower price than monthly.", features: ["128 halftone styles", "Adds trending tee effects", "Billed yearly, cancel anytime", "Print-size LPI", "Continuous updates to new versions"] },
+  { kicker: "PRO TIER", name: "Yearly Pro", price: "$60", period: "per year", billing: "Subscription — renews every year until you cancel", recommended: true, priceId: priceFor("yearly_pro"), text: "All 180 styles, for demanding production and longer work sessions.", features: ["180 halftone styles", "Adds vintage and distressed styles, CMYK / spot colors", "Everything in Yearly", "Built for demanding production", "Continuous updates to new versions"] }
 ];
 
 const FEATURES = [
@@ -194,12 +194,13 @@ export default function TramePreviewPage() {
     <SystemRequirements data={TRAME_REQUIREMENTS}/>
 
     <section id="pricing" className="trame-pricing shell">
-      <div className="tool-section-head"><p className="eyebrow">PICK YOUR ACCESS</p><h2>NOVA Trame pricing.</h2><p>Choose the access period that fits your production. Prices are in USD.</p></div>
+      <div className="tool-section-head"><p className="eyebrow">PICK YOUR ACCESS</p><h2>NOVA Trame pricing.</h2><p>Choose the plan that fits your production. Paid plans are subscriptions that renew until you cancel. Prices are in USD, excluding VAT.</p></div>
       <div className="trame-plans">{PLANS.map(p => <article key={p.name} className={"trame-plan" + (p.recommended ? " trame-plan-pro" : "")}>
         {p.recommended && <span className="trame-badge">RECOMMENDED</span>}
         <p className="eyebrow">{p.kicker}</p>
         <h3>{p.name}</h3>
         <p className="trame-price"><b>{p.price}</b><span>{p.period}</span></p>
+        {p.billing && <p className="trame-billing">{p.billing}</p>}
         <p className="trame-plan-text">{p.text}</p>
         <ul>{p.features.map(f => <li key={f}><Check size={14}/>{f}</li>)}</ul>
         {p.priceId
@@ -207,7 +208,13 @@ export default function TramePreviewPage() {
           : <a className="trame-cta" href="/trame/NOVA-NESTING-TRAME-SET_UP.zip" download>Free Trial <ArrowRight size={15}/></a>}
       </article>)}</div>
       {notice && <p className="trame-notice">{notice}</p>}
-      <p className="trame-note">After payment, your license key is emailed to you. Paste it into the NOVA Trame panel in Photoshop to activate. The 7-day trial starts from inside the plugin — no payment needed.</p>
+      <ul className="trame-terms">
+        <li><b>Checkout:</b> secure payment by Paddle. Your license key is emailed to you right after payment; paste it into the NOVA Trame panel in Photoshop to activate.</li>
+        <li><b>Renewal:</b> Monthly renews every month and Yearly / Yearly Pro renew every year at the same price until you cancel. Cancel any time with the link in your Paddle receipt email, or email <a href="mailto:support@ainovanesting.pro">support@ainovanesting.pro</a>. You keep access until the end of the period already paid.</li>
+        <li><b>Taxes:</b> prices are in USD, excluding VAT and local taxes. Taxes are calculated at checkout based on your country and shown before you pay.</li>
+        <li><b>Free trial:</b> 7 days, started from inside the plugin. No card and no email needed.</li>
+      </ul>
+      <p className="trame-note"><a href="/policies#license">Subscription &amp; license terms</a> · <a href="/policies#refunds">Refunds</a> · <a href="/support">Support</a></p>
     </section>
 
     <section id="resources" className="tool-resources shell">
@@ -273,6 +280,9 @@ export default function TramePreviewPage() {
       .trame-badge{position:absolute;top:18px;right:18px;background:#b9ecd0;color:#0d1f16;border-radius:999px;padding:4px 10px;font-size:.7rem;font-weight:700;letter-spacing:.06em}
       .trame-notice{margin-top:16px;padding:12px 16px;border:1px solid #8fd4a8;border-radius:10px;background:rgba(143,212,168,.12);color:#bfe8cf;font-size:.95rem}
       .trame-note{opacity:.6;font-size:.85rem;margin-top:20px}
+      .trame-note a,.trame-terms a{text-decoration:underline;text-underline-offset:3px}
+      .trame-billing{font-size:.82rem;color:#b9ecd0;opacity:.85;margin:-4px 0 10px}
+      .trame-terms{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px;font-size:.88rem;opacity:.8;line-height:1.5}
     `}</style>
   </main>;
 }
