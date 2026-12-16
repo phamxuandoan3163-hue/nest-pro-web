@@ -16,10 +16,10 @@ const sections = [
   ]},
   { id: "license", eyebrow: "02 / LICENSES", title: "License period, renewals and cancellation", paragraphs: [
     "The license period, included product, activation instructions and any usage limits are the ones stated on the official checkout screen and in the purchase confirmation. Keep your receipt and license email for reference.",
-    "Subscriptions (NOVA Trame). The NOVA Trame Monthly, Yearly and Yearly Pro plans are subscriptions. Monthly renews automatically every month and Yearly and Yearly Pro renew automatically every year, at the price shown at checkout, until you cancel. The price, billing interval and renewal are shown on the checkout screen before you pay.",
-    "To cancel a NOVA Trame subscription, use the subscription link in your Paddle receipt email, or email support@ainovanesting.pro from the address you used at checkout. Cancellation stops the next renewal; you keep access until the end of the period already paid for, unless applicable law or the purchase terms require otherwise.",
-    "One-time licenses (Nova Nesting). The Nova Nesting Monthly, Annual and Annual Pro licenses are one-time payments for the stated access period. They expire at the end of that period and never renew automatically. To keep using the product, buy a new license.",
-    "Taxes. Prices on the website are in USD and exclude VAT and local taxes. Paddle, our reseller and merchant of record, calculates the tax for your country and shows the total before you pay.",
+    ["Subscriptions (NOVA Trame)", "NOVA Trame plans are subscriptions that renew automatically at the end of each billing period (monthly or yearly) at the then-current price plus applicable taxes, until you cancel. You can cancel at any time from the link in your Paddle receipt email, or by contacting support@ainovanesting.pro. Cancelling stops future renewals; your license stays active until the end of the period you already paid for."],
+    // TODO [owner to confirm]: add "We will email a reminder before a yearly renewal is charged." only if Paddle renewal reminder emails are enabled.
+    ["One-time licenses (Nova Nesting)", "Nova Nesting plans are one-time payments for the stated access period. They never auto-renew and no further charge is made when the period ends."],
+    ["Taxes", "Prices in USD, excluding VAT and local taxes. Taxes are calculated at checkout based on your country and shown before you pay."],
     "License transfers, device changes, resets and re-activation may depend on the product's published activation rules. Contact support before sharing credentials or attempting to transfer a license."
   ]},
   { id: "refunds", eyebrow: "03 / REFUNDS", title: "Refunds and payment issues", paragraphs: [
@@ -45,7 +45,7 @@ export default function PoliciesPage() {
       <header className="utility-hero"><p className="eyebrow">POLICIES & CUSTOMER INFORMATION</p><h1>Clear terms.<br/><em>Fair expectations.</em></h1><p>Review the baseline policies for using Nova Nesting, managing a license and resolving a purchase issue.</p><p className="policy-updated">Last updated: December 16, 2026</p></header>
       <nav className="policy-jump" aria-label="Policy sections"><a href="#terms">Terms of use</a><a href="#license">License & renewal</a><a href="#refunds">Refunds</a><a href="#privacy">Privacy</a></nav>
       <div className="policy-content">
-        {sections.map((section) => <section id={section.id} key={section.id} className="policy-section"><p className="eyebrow">{section.eyebrow}</p><h2>{section.title}</h2>{section.paragraphs.map((paragraph, i) => <p key={i}>{paragraph}</p>)}</section>)}
+        {sections.map((section) => <section id={section.id} key={section.id} className="policy-section"><p className="eyebrow">{section.eyebrow}</p><h2>{section.title}</h2>{section.paragraphs.map((paragraph, i) => Array.isArray(paragraph) ? <div key={i}><h3 className="policy-subhead">{paragraph[0]}</h3><p>{paragraph[1]}</p></div> : <p key={i}>{paragraph}</p>)}</section>)}
       </div>
       <aside className="policy-note"><strong>Need help with an order?</strong><p>Use the support instructions in your purchase confirmation and include the order reference. Do not post license keys or payment details publicly.</p><Link className="button dark" href="/support">Visit support <span aria-hidden="true">→</span></Link></aside>
     </div>

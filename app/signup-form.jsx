@@ -8,14 +8,14 @@ import { track } from "./site-tracker";
 const ENDPOINT = "https://api.ainovanesting.pro/api/subscribe";
 const TEXT = {
   en: {
-    title: "Get setup tips and update notes",
+    title: "Get setup tips and update notes (optional — the free trial needs no email)",
     lead: { trame: "One email to help you get the most from the 7-day trial, then a note when a new version ships.", nest: "One email to help you run your first markers during the 7-day trial, then a note when a new version ships." },
     label: "Email address", button: "Send me tips",
     consent: (p) => `I agree to receive emails about ${p}. I can unsubscribe at any time.`,
     privacy: "Privacy", ok: "Thanks. Check your inbox soon.", errEmail: "Please enter a valid email address.", errConsent: "Please tick the box to agree.", errServer: "Something went wrong. Please try again later."
   },
   vi: {
-    title: "Nhận mẹo cài đặt và tin cập nhật",
+    title: "Nhận mẹo cài đặt và tin cập nhật (không bắt buộc — dùng thử không cần email)",
     lead: { trame: "Một email giúp bạn tận dụng 7 ngày dùng thử, sau đó là tin báo khi có phiên bản mới.", nest: "Một email giúp bạn chạy sơ đồ đầu tiên trong 7 ngày dùng thử, sau đó là tin báo khi có phiên bản mới." },
     label: "Địa chỉ email", button: "Gửi cho tôi",
     consent: (p) => `Tôi đồng ý nhận email về ${p}. Có thể hủy đăng ký bất cứ lúc nào.`,

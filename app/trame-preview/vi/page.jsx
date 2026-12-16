@@ -37,9 +37,9 @@ const STEPS = [
 ];
 const PLANS = [
   { name: "Dùng thử", price: "$0", period: "trong 7 ngày", text: "Thử NOVA Trame với 21 kiểu trame cơ bản trên chính thiết kế của bạn.", features: ["21 kiểu trame", "Trame chấm và hạt cổ điển", "7 ngày dùng thử", "Xem trước trực tiếp"], trial: true },
-  { name: "Tháng", price: "$5", period: "mỗi tháng", billing: "Thuê bao — tự gia hạn mỗi tháng cho đến khi bạn hủy", text: "96 kiểu cho một đợt sản xuất hoặc tháng nhiều đơn.", features: ["96 kiểu trame", "Thêm streetwear, chấm đặc biệt, nét", "Tính tiền theo tháng, hủy bất cứ lúc nào", "LPI theo khổ in", "Cập nhật phiên bản mới"] },
-  { name: "Năm", price: "$50", period: "mỗi năm", billing: "Thuê bao — tự gia hạn mỗi năm cho đến khi bạn hủy", text: "128 kiểu cho công việc hằng ngày, rẻ hơn trả theo tháng.", features: ["128 kiểu trame", "Thêm hiệu ứng áo thun xu hướng", "Tính tiền theo năm, hủy bất cứ lúc nào", "LPI theo khổ in", "Cập nhật phiên bản mới"] },
-  { name: "Năm Pro", price: "$60", period: "mỗi năm", billing: "Thuê bao — tự gia hạn mỗi năm cho đến khi bạn hủy", text: "Đủ 180 kiểu cho sản xuất đòi hỏi cao.", features: ["180 kiểu trame", "Thêm vintage, hiệu ứng cũ, màu CMYK / spot", "Mọi thứ của gói Năm", "Cập nhật phiên bản mới"], pro: true }
+  { name: "Tháng", price: "$5", period: "mỗi tháng", billing: "Thuê bao — tự gia hạn mỗi tháng với giá 5 US$/tháng cộng thuế (nếu có) cho đến khi hủy. Hủy bất cứ lúc nào; bạn vẫn dùng đến hết kỳ đã trả.", text: "96 kiểu cho một đợt sản xuất hoặc tháng nhiều đơn.", features: ["96 kiểu trame", "Thêm streetwear, chấm đặc biệt, nét", "Tính tiền theo tháng, hủy bất cứ lúc nào", "LPI theo khổ in", "Cập nhật phiên bản mới"] },
+  { name: "Năm", price: "$50", period: "mỗi năm", billing: "Thuê bao — tự gia hạn mỗi năm với giá 50 US$/năm cộng thuế (nếu có) cho đến khi hủy. Hủy bất cứ lúc nào; bạn vẫn dùng đến hết kỳ đã trả.", text: "128 kiểu cho công việc hằng ngày, rẻ hơn trả theo tháng.", features: ["128 kiểu trame", "Thêm hiệu ứng áo thun xu hướng", "Tính tiền theo năm, hủy bất cứ lúc nào", "LPI theo khổ in", "Cập nhật phiên bản mới"] },
+  { name: "Năm Pro", price: "$60", period: "mỗi năm", billing: "Thuê bao — tự gia hạn mỗi năm với giá 60 US$/năm cộng thuế (nếu có) cho đến khi hủy. Hủy bất cứ lúc nào; bạn vẫn dùng đến hết kỳ đã trả.", text: "Đủ 180 kiểu cho sản xuất đòi hỏi cao.", features: ["180 kiểu trame", "Thêm vintage, hiệu ứng cũ, màu CMYK / spot", "Mọi thứ của gói Năm", "Cập nhật phiên bản mới"], pro: true }
 ];
 const FAQ = [
   ["NOVA Trame chạy trên Photoshop bản nào?", "Photoshop CC 2015 trở lên, trên Windows và macOS, cài không cần Creative Cloud."],
@@ -69,7 +69,7 @@ export default function TrameVi() {
         <h1>NOVA Trame<span className="h1-sub">Plugin tách trame in DTF cho Photoshop</span></h1>
         <p className="tool-intro">Thư viện kiểu trame làm riêng cho in DTF trên áo đen và áo trắng.</p>
         <p className="tool-description">Chọn trong {data.styles.length} kiểu trame, LPI tự tính theo khổ in, xem trước trực tiếp rồi mới áp dụng.</p>
-        <div className="tool-hero-actions"><a className="button dark" href={ZIP} download>Tải về và dùng thử miễn phí</a><a className="button outline" href="#bang-gia">Xem bảng giá</a></div>
+        <div className="tool-hero-actions"><a className="button dark" href={ZIP} download>Tải về và dùng thử miễn phí</a><a className="button outline" href="#bang-gia">Từ $5/tháng — Xem bảng giá</a></div>
       </div>
       <div className="tool-preview tool-video-preview trame-video"><div className="tool-video-frame"><HeroVideo poster="/trame/nova-trame-video-poster.webp" src="/trame/nova-trame-video.mp4" label="Video giới thiệu NOVA Trame"/></div></div>
     </section>

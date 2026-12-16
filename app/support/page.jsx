@@ -11,8 +11,8 @@ const helpItems = [
   { n: "01", title: "License email has not arrived", text: "Check the email address used at checkout, including spam, junk and promotions folders. Confirm that your payment provider shows the transaction as completed before troubleshooting delivery." },
   { n: "02", title: "Activation does not work", text: "Keep the exact error message, the plugin version, your Adobe Illustrator or Photoshop version and Windows/macOS version ready. Do not post your full license key in a public forum." },
   { n: "03", title: "Payment failed or looks duplicated", text: "Check the payment provider's receipt or transaction status first. For a pending authorization, allow the provider to update its status before starting another purchase." },
-  { n: "04", title: "How do I cancel my NOVA Trame subscription?", text: "NOVA Trame Monthly renews every month and Yearly / Yearly Pro renew every year until you cancel. Use the subscription link in your Paddle receipt email, or email support@ainovanesting.pro from your checkout address. You keep access until the end of the period already paid. Nova Nesting licenses are one-time payments and never renew." },
-  { n: "05", title: "Does the free trial require a card?", text: "No. Both Nova Nesting and NOVA Trame have a 7-day free trial that you start from inside the panel, once per computer. No card, no payment and no email are needed." }
+  { n: "04", title: "How do I cancel my NOVA Trame subscription?", text: "Open your Paddle receipt email and use the \"Manage subscription\" / cancel link, or email support@ainovanesting.pro from the address you paid with. Cancelling stops the next renewal; you keep access until the end of the current paid period." },
+  { n: "05", title: "Does the free trial require a card?", text: "No. Download the trial, install it, and the 7 days start inside the plugin. Nothing is charged unless you choose to purchase." }
 ];
 
 export default function SupportPage() {

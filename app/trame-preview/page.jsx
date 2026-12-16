@@ -38,9 +38,9 @@ const groupPlans = (id) => PLAN_ORDER.filter(name => planRank(name) >= planRank(
 
 const PLANS = [
   { kicker: "START HERE", name: "Free trial", price: "$0", period: "for 7 days", text: "Test NOVA Trame with 21 classic styles on your own artwork before you commit.", features: ["21 halftone styles", "Classic dot and grain halftones", "7-day trial period", "Live preview"] },
-  { kicker: "FLEXIBLE", name: "Monthly", price: "$5", period: "per month", billing: "Subscription — renews every month until you cancel", priceId: priceFor("monthly"), text: "96 styles for a production run, a busy month, or occasional jobs.", features: ["96 halftone styles", "Adds streetwear, special dots and line patterns", "Billed monthly, cancel anytime", "Print-size LPI", "Continuous updates to new versions"] },
-  { kicker: "STANDARD", name: "Yearly", price: "$50", period: "per year", billing: "Subscription — renews every year until you cancel", priceId: priceFor("yearly"), text: "128 styles for everyday halftone work, with a full year of access at a lower price than monthly.", features: ["128 halftone styles", "Adds trending tee effects", "Billed yearly, cancel anytime", "Print-size LPI", "Continuous updates to new versions"] },
-  { kicker: "PRO TIER", name: "Yearly Pro", price: "$60", period: "per year", billing: "Subscription — renews every year until you cancel", recommended: true, priceId: priceFor("yearly_pro"), text: "All 180 styles, for demanding production and longer work sessions.", features: ["180 halftone styles", "Adds vintage and distressed styles, CMYK / spot colors", "Everything in Yearly", "Built for demanding production", "Continuous updates to new versions"] }
+  { kicker: "FLEXIBLE", name: "Monthly", price: "$5", period: "per month", billing: "Subscription — auto-renews monthly at US$5/month plus applicable taxes until cancelled. Cancel anytime; access continues until the end of the paid period.", priceId: priceFor("monthly"), text: "96 styles for a production run, a busy month, or occasional jobs.", features: ["96 halftone styles", "Adds streetwear, special dots and line patterns", "Billed monthly, cancel anytime", "Print-size LPI", "Continuous updates to new versions"] },
+  { kicker: "STANDARD", name: "Yearly", price: "$50", period: "per year", billing: "Subscription — auto-renews yearly at US$50/year plus applicable taxes until cancelled. Cancel anytime; access continues until the end of the paid period.", priceId: priceFor("yearly"), text: "128 styles for everyday halftone work, with a full year of access at a lower price than monthly.", features: ["128 halftone styles", "Adds trending tee effects", "Billed yearly, cancel anytime", "Print-size LPI", "Continuous updates to new versions"] },
+  { kicker: "PRO TIER", name: "Yearly Pro", price: "$60", period: "per year", billing: "Subscription — auto-renews yearly at US$60/year plus applicable taxes until cancelled. Cancel anytime; access continues until the end of the paid period.", recommended: true, priceId: priceFor("yearly_pro"), text: "All 180 styles, for demanding production and longer work sessions.", features: ["180 halftone styles", "Adds vintage and distressed styles, CMYK / spot colors", "Everything in Yearly", "Built for demanding production", "Continuous updates to new versions"] }
 ];
 
 const FEATURES = [
@@ -141,7 +141,8 @@ export default function TramePreviewPage() {
         <h1>NOVA Trame<span className="h1-sub">DTF halftone plugin for Adobe Photoshop</span></h1>
         <p className="tool-intro">Halftone styles built for DTF printing on black and white shirts.</p>
         <p className="tool-description">Pick from {data.styles.length} halftone styles, set the frequency from the print size, and check the result in a live preview before you apply it.</p>
-        <div className="tool-hero-actions"><a className="button dark" href="/trame/NOVA-NESTING-TRAME-SET_UP.zip" download style={{fontSize:16,padding:"18px 30px",gap:10}}><Download size={19}/> Download and Try for free</a><a className="button outline" href="#styles">Browse {data.styles.length} styles <ArrowRight size={16}/></a><a className="button outline" href="#workflow">See the workflow</a></div>
+        <div className="tool-hero-actions"><a className="button dark" href="/trame/NOVA-NESTING-TRAME-SET_UP.zip" download style={{fontSize:16,padding:"18px 30px",gap:10}}><Download size={19}/> Download and Try for free</a><a className="button outline" href="#pricing">From $5/mo — See pricing <ArrowRight size={16}/></a><a className="button outline" href="#styles">Browse {data.styles.length} styles <ArrowRight size={16}/></a></div>
+        <p className="trial-next">Free trial: NOVA Trame 1.5.0, ZIP, 657 KB. Next: extract the ZIP → run INSTALL-Windows.bat or INSTALL-Mac.command → restart Photoshop and open Window &gt; Extensions. <a href="/trame-preview/install">Installation guide</a></p>
         <div className="tool-trust"><span><Check size={14}/> Built for DTF</span><span><Sparkles size={14}/> {data.styles.length} styles</span></div>
       </div>
       <div className="tool-preview tool-video-preview trame-video">
@@ -208,13 +209,11 @@ export default function TramePreviewPage() {
           : <a className="trame-cta" href="/trame/NOVA-NESTING-TRAME-SET_UP.zip" download>Free Trial <ArrowRight size={15}/></a>}
       </article>)}</div>
       {notice && <p className="trame-notice">{notice}</p>}
-      <ul className="trame-terms">
-        <li><b>Checkout:</b> secure payment by Paddle. Your license key is emailed to you right after payment; paste it into the NOVA Trame panel in Photoshop to activate.</li>
-        <li><b>Renewal:</b> Monthly renews every month and Yearly / Yearly Pro renew every year at the same price until you cancel. Cancel any time with the link in your Paddle receipt email, or email <a href="mailto:support@ainovanesting.pro">support@ainovanesting.pro</a>. You keep access until the end of the period already paid.</li>
-        <li><b>Taxes:</b> prices are in USD, excluding VAT and local taxes. Taxes are calculated at checkout based on your country and shown before you pay.</li>
-        <li><b>Free trial:</b> 7 days, started from inside the plugin. No card and no email needed.</li>
-      </ul>
-      <p className="trame-note"><a href="/policies#license">Subscription &amp; license terms</a> · <a href="/policies#refunds">Refunds</a> · <a href="/support">Support</a></p>
+      <div className="trame-terms">
+        <p>Secure checkout by Paddle. Your license key is emailed right after payment. Cancel renewal anytime from your Paddle receipt or by emailing <a href="mailto:support@ainovanesting.pro">support@ainovanesting.pro</a> — no need to cancel before the trial ends, the free trial never asks for a card.</p>
+        <p>Prices in USD, excluding VAT and local taxes. Taxes are calculated at checkout based on your country and shown before you pay.</p>
+      </div>
+      <p className="trame-note"><a href="/policies#license">Subscription terms</a> · <a href="/policies#refunds">Refund policy</a> · <a href="/support">Support</a></p>
     </section>
 
     <section id="resources" className="tool-resources shell">
@@ -282,7 +281,7 @@ export default function TramePreviewPage() {
       .trame-note{opacity:.6;font-size:.85rem;margin-top:20px}
       .trame-note a,.trame-terms a{text-decoration:underline;text-underline-offset:3px}
       .trame-billing{font-size:.82rem;color:#b9ecd0;opacity:.85;margin:-4px 0 10px}
-      .trame-terms{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px;font-size:.88rem;opacity:.8;line-height:1.5}
+      .trame-terms{margin:24px 0 0;display:grid;gap:8px;font-size:.88rem;opacity:.8;line-height:1.5}.trame-terms p{margin:0}
     `}</style>
   </main>;
 }
